@@ -1,12 +1,31 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Carousel from '../components/Carousel';
+import Layout from "../layouts/Layout.astro";
+import Carousel from "../components/Carousel";
+import Card from "../components/Card.astro";
 ---
 
 <Layout>
-	<div class="flex justify-center w-full">
-<Carousel client:load/>
-</div>
-	<!-- <h1>This is the home page</h1>
+    <div class="flex justify-center w-full">
+        <Carousel client:load />
+    </div>
+    
+    <div class="flex justify-center gap-4 p-6 w-full">
+        <Card 
+            title="Card One" 
+            content="This is the first card with some example content. You can customize this text." 
+        />
+        
+        <Card 
+            title="Card Two" 
+            content="This is the second card with some example content. You can customize this text." 
+        />
+        
+        <Card 
+            title="Card Three" 
+            content="This is the third card with some example content. You can customize this text." 
+        />
+    </div>
+    
+    <!-- <h1>This is the home page</h1>
     <a href="/about" >Go to about</h1> -->
 </Layout>
