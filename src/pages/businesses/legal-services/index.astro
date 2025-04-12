@@ -1,0 +1,221 @@
+import BusinessLayout from "../../../layouts/BusinessLayout.astro";
+import { ContactForm } from "../../../components/ui/ContactForm";
+
+const theme = {
+    primary: "#1F2937", // Dark gray
+    secondary: "#4B5563", // Medium gray
+    accent: "#6B7280", // Light gray
+};
+
+// EmailJS configuration
+const emailjsConfig = {
+    serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || "",
+    templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || "",
+    publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "",
+};
+
+<BusinessLayout
+    title="Legal Services | JIVISHGY"
+    description="Professional legal services including practice areas, attorney profiles, and client testimonials."
+    theme={theme}
+>
+    <!-- Hero Section -->
+    <section class="relative h-[600px] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        <div class="absolute inset-0 bg-[url('/images/legal-hero.jpg')] bg-cover bg-center"></div>
+        <div class="relative z-20 text-center text-white px-4">
+            <h1 class="text-5xl font-bold mb-4">Legal Services</h1>
+            <p class="text-xl mb-8">Expert legal representation you can trust</p>
+            <a href="#practice-areas" class="business-button">Explore Our Services</a>
+        </div>
+    </section>
+
+    <!-- Practice Areas -->
+    <section id="practice-areas" class="business-section bg-gray-50">
+        <div class="business-container">
+            <h2 class="business-heading">Practice Areas</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Corporate Law</h3>
+                    <p class="business-text">
+                        Comprehensive legal services for businesses of all sizes, including formation, 
+                        mergers and acquisitions, and regulatory compliance.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Real Estate Law</h3>
+                    <p class="business-text">
+                        Expert guidance for property transactions, leases, zoning issues, and real estate 
+                        development projects.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Employment Law</h3>
+                    <p class="business-text">
+                        Legal support for both employers and employees, covering contracts, disputes, 
+                        compliance, and workplace policies.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Intellectual Property</h3>
+                    <p class="business-text">
+                        Protection for your intellectual assets, including patents, trademarks, copyrights, 
+                        and trade secrets.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Litigation</h3>
+                    <p class="business-text">
+                        Skilled representation in civil and commercial litigation, with a focus on 
+                        efficient resolution and favorable outcomes.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Estate Planning</h3>
+                    <p class="business-text">
+                        Comprehensive estate planning services, including wills, trusts, and asset 
+                        protection strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attorney Profiles -->
+    <section class="business-section">
+        <div class="business-container">
+            <h2 class="business-heading">Our Attorneys</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"></div>
+                    <h3 class="business-subheading text-center">Robert Anderson</h3>
+                    <p class="text-gray-600 text-center mb-2">Managing Partner</p>
+                    <p class="business-text text-center">
+                        Specializing in corporate law with over 20 years of experience.
+                    </p>
+                    <div class="mt-4 text-center">
+                        <a href="#" class="text-gray-600 hover:text-gray-800">View Profile</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"></div>
+                    <h3 class="business-subheading text-center">Jennifer Martinez</h3>
+                    <p class="text-gray-600 text-center mb-2">Senior Partner</p>
+                    <p class="business-text text-center">
+                        Expert in intellectual property and technology law.
+                    </p>
+                    <div class="mt-4 text-center">
+                        <a href="#" class="text-gray-600 hover:text-gray-800">View Profile</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"></div>
+                    <h3 class="business-subheading text-center">David Thompson</h3>
+                    <p class="text-gray-600 text-center mb-2">Partner</p>
+                    <p class="business-text text-center">
+                        Specializing in real estate and construction law.
+                    </p>
+                    <div class="mt-4 text-center">
+                        <a href="#" class="text-gray-600 hover:text-gray-800">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="business-section bg-gray-50">
+        <div class="business-container">
+            <h2 class="business-heading">Client Testimonials</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 mr-4"></div>
+                        <div>
+                            <h3 class="font-semibold">James Wilson</h3>
+                            <p class="text-gray-600">CEO, Tech Innovations Inc.</p>
+                        </div>
+                    </div>
+                    <p class="business-text italic">
+                        "The legal team at JIVISHGY provided exceptional guidance during our company's 
+                        merger. Their expertise and professionalism were invaluable throughout the process."
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 mr-4"></div>
+                        <div>
+                            <h3 class="font-semibold">Sarah Chen</h3>
+                            <p class="text-gray-600">Founder, Chen Properties</p>
+                        </div>
+                    </div>
+                    <p class="business-text italic">
+                        "Working with JIVISHGY's real estate legal team has been a game-changer for our 
+                        property development projects. They navigate complex regulations with ease."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Results -->
+    <section class="business-section">
+        <div class="business-container">
+            <h2 class="business-heading">Notable Case Results</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Corporate Merger</h3>
+                    <p class="business-text">
+                        Successfully facilitated a $50M merger between two technology companies, 
+                        navigating complex regulatory requirements.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Patent Litigation</h3>
+                    <p class="business-text">
+                        Secured a favorable settlement for our client in a high-stakes patent 
+                        infringement case involving cutting-edge technology.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="business-subheading">Real Estate Development</h3>
+                    <p class="business-text">
+                        Successfully represented a developer in obtaining zoning approvals for a 
+                        major mixed-use development project.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="business-section bg-gray-50">
+        <div class="business-container">
+            <h2 class="business-heading">Contact Us</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="business-subheading">Get in Touch</h3>
+                    <p class="business-text">
+                        Need legal assistance? Our team of experienced attorneys is here to help. 
+                        Fill out the form and we'll get back to you as soon as possible.
+                    </p>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-semibold mb-2">Contact Information</h4>
+                        <p class="business-text">Email: legal@jivishgy.com</p>
+                        <p class="business-text">Phone: (555) 456-7890</p>
+                        <p class="business-text">Address: 789 Legal Plaza, Downtown, ST 12345</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <ContactForm 
+                        client:load
+                        businessName="Legal Services"
+                        serviceId={emailjsConfig.serviceId}
+                        templateId={emailjsConfig.templateId}
+                        publicKey={emailjsConfig.publicKey}
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+</BusinessLayout> 

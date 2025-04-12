@@ -1,0 +1,143 @@
+---
+import BusinessLayout from "../layouts/BusinessLayout.astro";
+import BusinessHero from "../components/businesses/BusinessHero";
+import ServiceCard from "../components/businesses/ServiceCard.astro";
+import TeamMember from "../components/businesses/TeamMember.astro";
+import ContactForm from "../components/businesses/ContactForm";
+import TestimonialSlider from "../components/businesses/TestimonialSlider";
+
+const theme = {
+  primary: "#1a1a1a",
+  secondary: "#4a4a4a",
+  accent: "#808080",
+};
+
+const practiceAreas = [
+  {
+    title: "Corporate Law",
+    description: "Comprehensive legal services for businesses of all sizes",
+    icon: "building",
+  },
+  {
+    title: "Real Estate Law",
+    description: "Expert guidance in property transactions and disputes",
+    icon: "home",
+  },
+  {
+    title: "Employment Law",
+    description: "Protecting both employers and employees rights",
+    icon: "users",
+  },
+  {
+    title: "Family Law",
+    description: "Sensitive handling of family legal matters",
+    icon: "heart",
+  },
+];
+
+const attorneys = [
+  {
+    name: "John Smith",
+    role: "Senior Partner",
+    specialization: "Corporate Law",
+    image: "/images/attorney-1.jpg",
+  },
+  {
+    name: "Sarah Johnson",
+    role: "Partner",
+    specialization: "Real Estate Law",
+    image: "/images/attorney-2.jpg",
+  },
+  {
+    name: "Michael Brown",
+    role: "Associate",
+    specialization: "Employment Law",
+    image: "/images/attorney-3.jpg",
+  },
+];
+
+const testimonials = [
+  {
+    name: "David Wilson",
+    role: "CEO, Tech Solutions",
+    content:
+      "Exceptional legal guidance that helped us navigate complex corporate matters.",
+  },
+  {
+    name: "Emily Davis",
+    role: "Property Developer",
+    content:
+      "Their expertise in real estate law made our property transactions seamless.",
+  },
+  {
+    name: "Robert Taylor",
+    role: "Small Business Owner",
+    content:
+      "Professional, responsive, and always looking out for our best interests.",
+  },
+];
+---
+
+<BusinessLayout
+  title="Legal Services | Expert Legal Solutions"
+  description="Professional legal services offering expertise in corporate, real estate, employment, and family law."
+  theme={theme}
+>
+  <BusinessHero
+    title="Expert Legal Solutions"
+    subtitle="Professional legal services tailored to your needs"
+    backgroundImage="/images/legal-hero.jpg"
+    theme={theme}
+  />
+
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Practice Areas</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          practiceAreas.map((area) => (
+            <ServiceCard
+              title={area.title}
+              description={area.description}
+              icon={area.icon}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section bg-gray-50">
+    <div class="business-container">
+      <h2 class="business-heading">Our Attorneys</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {
+          attorneys.map((attorney) => (
+            <TeamMember
+              name={attorney.name}
+              role={attorney.role}
+              specialization={attorney.specialization}
+              image={attorney.image}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Client Testimonials</h2>
+      <TestimonialSlider testimonials={testimonials} />
+    </div>
+  </section>
+
+  <section class="business-section bg-gray-50">
+    <div class="business-container">
+      <h2 class="business-heading">Contact Us</h2>
+      <div class="max-w-2xl mx-auto">
+        <ContactForm serviceType="legal" theme={theme} />
+      </div>
+    </div>
+  </section>
+</BusinessLayout>

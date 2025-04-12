@@ -1,0 +1,37 @@
+:root {
+    /* Farming Theme */
+    --farming-primary: #2c3e50;
+    --farming-secondary: #34495e;
+    --farming-accent: #27ae60;
+
+    /* Real Estate Theme */
+    --real-estate-primary: #1a365d;
+    --real-estate-secondary: #2c5282;
+    --real-estate-accent: #3182ce;
+
+    /* Legal Services Theme */
+    --legal-primary: #1a1a1a;
+    --legal-secondary: #4a4a4a;
+    --legal-accent: #808080;
+}
+
+/* Farming Styles */
+.farming-theme {
+    --primary: var(--farming-primary);
+    --secondary: var(--farming-secondary);
+    --accent: var(--farming-accent);
+}
+
+/* Real Estate Styles */
+.real-estate-theme {
+    --primary: var(--real-estate-primary);
+    --secondary: var(--real-estate-secondary);
+    --accent: var(--real-estate-accent);
+}
+
+/* Legal Services Styles */
+.legal-theme {
+    --primary: var(--legal-primary);
+    --secondary: var(--legal-secondary);
+    --accent: var(--legal-accent);
+}

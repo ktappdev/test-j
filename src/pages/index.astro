@@ -1,31 +1,56 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Carousel from "../components/Carousel";
-import Card from "../components/Card.astro";
+import BusinessHero from "../components/businesses/BusinessHero";
+import FeatureBanners from "../components/businesses/FeatureBanners.astro";
+import NewsSection from "../components/businesses/NewsSection.astro";
+import ServicesSection from "../components/businesses/ServicesSection.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout>
-    <div class="flex justify-center w-full">
-        <Carousel client:load />
-    </div>
-    
-    <div class="flex justify-center gap-4 p-6 w-full">
-        <Card 
-            title="Card One" 
-            content="This is the first card with some example content. You can customize this text." 
+<Layout title="Multi-Business Website | Home">
+    <main>
+        <BusinessHero
+            client:load
+            title="Welcome to Our Multi-Business Platform"
+            subtitle="Discover our diverse range of services including Farming, Real Estate, and Legal Services."
+            backgroundImage="https://picsum.photos/1920/1080?random=1"
+            theme={{
+                primary: "#1a365d",
+                secondary: "#2c5282",
+                accent: "#3182ce",
+            }}
+            slides={[
+                {
+                    title: "Welcome to Our Multi-Business Platform",
+                    subtitle:
+                        "Discover our diverse range of services including Farming, Real Estate, and Legal Services.",
+                    backgroundImage: "https://picsum.photos/1920/1080?random=1",
+                },
+                {
+                    title: "Expert Farming Solutions",
+                    subtitle:
+                        "Sustainable farming practices with modern equipment and expertise.",
+                    backgroundImage: "https://picsum.photos/1920/1080?random=2",
+                },
+                {
+                    title: "Professional Real Estate Services",
+                    subtitle:
+                        "Find your dream property with our experienced real estate team.",
+                    backgroundImage: "https://picsum.photos/1920/1080?random=3",
+                },
+                {
+                    title: "Comprehensive Legal Services",
+                    subtitle:
+                        "Expert legal guidance for all your business and personal needs.",
+                    backgroundImage: "https://picsum.photos/1920/1080?random=4",
+                },
+            ]}
         />
-        
-        <Card 
-            title="Card Two" 
-            content="This is the second card with some example content. You can customize this text." 
-        />
-        
-        <Card 
-            title="Card Three" 
-            content="This is the third card with some example content. You can customize this text." 
-        />
-    </div>
-    
-    <!-- <h1>This is the home page</h1>
-    <a href="/about" >Go to about</h1> -->
+
+        <FeatureBanners />
+        <NewsSection />
+        <ServicesSection />
+    </main>
+
+    <Footer />
 </Layout>
