@@ -1,0 +1,287 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+---
+
+<Layout title="Audit Services | Jivish & Associates">
+    <!-- Hero Section with Background Image -->
+    <div
+        class="relative h-[500px] bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');"
+    >
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="text-center text-white">
+                <h1 class="text-5xl font-bold mb-4">Audit Services</h1>
+                <p class="text-xl max-w-3xl mx-auto">
+                    Comprehensive audit services for businesses of all sizes
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12">
+        <!-- Main Content -->
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div>
+                <h2 class="text-2xl font-semibold mb-4">Our Audit Approach</h2>
+                <p class="text-gray-600 mb-6">
+                    At Jivish & Associates, we provide comprehensive audit
+                    services that help businesses maintain transparency, ensure
+                    compliance, and identify opportunities for improvement. Our
+                    experienced team follows international auditing standards to
+                    deliver accurate and reliable results.
+                </p>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Why Choose Our Audit Services?</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Experienced audit professionals</li>
+                            <li>Comprehensive audit methodology</li>
+                            <li>Industry-specific expertise</li>
+                            <li>Timely and accurate reporting</li>
+                            <li>Value-added recommendations</li>
+                        </ul>
+                    </CardContent>
+                </Card>
+            </div>
+
+            <div>
+                <h2 class="text-2xl font-semibold mb-4">Our Audit Services</h2>
+                <div class="space-y-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Financial Statement Audits</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="Financial Statement Audits"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Comprehensive review of financial
+                                        statements and supporting documentation.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Balance sheet audits</li>
+                                        <li>Income statement reviews</li>
+                                        <li>Cash flow analysis</li>
+                                        <li>Financial ratio analysis</li>
+                                        <li>Compliance verification</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Internal Audits</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="Internal Audits"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Evaluation of internal controls and
+                                        operational processes.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Control environment assessment</li>
+                                        <li>Risk management review</li>
+                                        <li>Process efficiency analysis</li>
+                                        <li>Compliance monitoring</li>
+                                        <li>Fraud prevention</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Compliance Audits</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="Compliance Audits"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Verification of regulatory and statutory
+                                        compliance.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Regulatory compliance review</li>
+                                        <li>
+                                            Statutory requirement verification
+                                        </li>
+                                        <li>Policy compliance assessment</li>
+                                        <li>Documentation review</li>
+                                        <li>Compliance reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industries We Serve -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Industries We Serve</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Manufacturing & Trading</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Manufacturing & Trading"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Specialized audit services for manufacturing and
+                            trading companies, including inventory valuation,
+                            cost accounting, and supply chain audits.
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Construction & Real Estate</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Construction & Real Estate"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Comprehensive audit services for construction and
+                            real estate companies, including project cost
+                            audits, property valuations, and development audits.
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Professional Services</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Professional Services"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Specialized audit services for professional service
+                            firms, including revenue recognition, client
+                            billing, and professional standards compliance.
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <!-- Audit Process Gallery -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Our Audit Process</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Planning"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Planning & Risk Assessment</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Fieldwork"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Fieldwork & Testing</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Analysis"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Analysis & Reporting</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Follow-up"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Follow-up & Support</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="text-center">
+            <h2 class="text-2xl font-semibold mb-4">Ready to Get Started?</h2>
+            <p class="text-gray-600 mb-6">
+                Contact us today to discuss how our audit services can benefit
+                your business.
+            </p>
+            <a
+                href="/contact"
+                class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+                Contact Us
+            </a>
+        </section>
+    </div>
+</Layout>

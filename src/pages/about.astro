@@ -1,7 +1,201 @@
 ---
-import Layout from "../layouts/Layout.astro"
+import Layout from "../layouts/Layout.astro";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 ---
-<Layout>
-    <h1>About</h1>
-    <a href="/" >Go to home page</h1>
+
+<Layout title="About Us | Jivish & Associates">
+    <main class="container mx-auto px-4 py-12">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-bold mb-4">About Jivish & Associates</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Dedicated to delivering customized services backed by integrity
+                and quality, adding value to your business.
+            </p>
+        </div>
+
+        <!-- Company Overview -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Our Story</h2>
+            <div class="prose max-w-none">
+                <p class="mb-4">
+                    Jivish & Associates Professional Services is dedicated to
+                    delivering customized services backed by integrity and
+                    quality, adding value to your business. Our offerings
+                    include Auditing, Taxation, Accounting, Management
+                    Consultancy Services, Outsourcing, Company-related Services,
+                    Financial Planning, and Legal and Corporate Services across
+                    all sectors.
+                </p>
+                <p class="mb-4">
+                    Our Managing Partner brings 25 years of experience from PKF,
+                    Barcellos, Narine & Co. Our competent team ensures prompt,
+                    effective, and highly satisfying services, adhering to the
+                    highest standards and professional ethics.
+                </p>
+                <p class="mb-4">
+                    We serve clients in industries such as manufacturing,
+                    trading, construction, medical, private schools, extractive
+                    industries, and airlines, emphasizing knowledge, research,
+                    experience, and professionalism.
+                </p>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">
+                Why Choose Jivish & Associates?
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Comprehensive Services</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Audit and Accounting</li>
+                            <li>Administrative Works</li>
+                            <li>Internal Audits</li>
+                            <li>VAT Filing</li>
+                            <li>HR Services</li>
+                        </ul>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Expert Team</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>
+                            Our energetic, experienced team is continuously
+                            trained to maintain competence, delivering
+                            professional work within your timeframe and ensuring
+                            full compliance.
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Technology & Security</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>
+                            We employ secure, networked computer systems with
+                            robust data protection and backups to ensure no
+                            downtime. Regular interaction with other
+                            professionals keeps us updated to meet client needs
+                            effectively.
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <!-- Leadership Team -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Our Leadership</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Vishwamint Ramnarine</CardTitle>
+                        <p class="text-sm text-gray-600">Managing Partner</p>
+                    </CardHeader>
+                    <CardContent>
+                        <p class="mb-4">
+                            Mr. Ramnarine began his career at PKF, Barcellos,
+                            Narine & Co in 1998 as a Junior Audit Clerk, rising
+                            to Senior Partner by 2023, with 25 years of
+                            experience.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>
+                                Completed Chartered Accountant examination with
+                                ACCA in 2002
+                            </li>
+                            <li>Became ACCA fellow in 2008</li>
+                            <li>
+                                Earned MSc in Professional Accountancy from
+                                University of London in 2022
+                            </li>
+                            <li>Current President of ICAG</li>
+                            <li>Director at ICAC</li>
+                        </ul>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Sandia Rebekah Harold-Ramnarine</CardTitle>
+                        <p class="text-sm text-gray-600">Associate</p>
+                    </CardHeader>
+                    <CardContent>
+                        <p class="mb-4">
+                            Mrs. Harold-Ramnarine is an ACCA graduate and
+                            Attorney at Law with 10 years of practice.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>
+                                Founder and Senior Director of WIST Ministries
+                                International Inc.
+                            </li>
+                            <li>
+                                Extensive experience at Guyana Revenue Authority
+                            </li>
+                            <li>
+                                Specializes in corporate services and business
+                                development
+                            </li>
+                            <li>
+                                Expert in company establishment and acquisitions
+                            </li>
+                            <li>
+                                Practices in conveyances, probate, and family
+                                matters
+                            </li>
+                        </ul>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section>
+            <h2 class="text-3xl font-semibold mb-6">Our Core Values</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Integrity</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>
+                            We maintain the highest standards of professional
+                            ethics and integrity in all our dealings.
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Quality</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>
+                            We deliver high-quality services that meet and
+                            exceed client expectations.
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Innovation</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>
+                            We continuously update our knowledge and technology
+                            to provide the best solutions.
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
+    </main>
 </Layout>
