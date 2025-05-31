@@ -1,0 +1,295 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+---
+
+<Layout title="Accounting Services | Jivish & Associates">
+    <!-- Hero Section with Background Image -->
+    <div
+        class="relative h-[500px] bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');"
+    >
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="text-center text-white">
+                <h1 class="text-5xl font-bold mb-4">Accounting Services</h1>
+                <p class="text-xl max-w-3xl mx-auto">
+                    Professional accounting services for businesses of all sizes
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12">
+        <!-- Main Content -->
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div>
+                <h2 class="text-2xl font-semibold mb-4">
+                    Our Accounting Approach
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    At Jivish & Associates, we provide comprehensive accounting
+                    services that help businesses maintain accurate financial
+                    records, make informed decisions, and achieve their
+                    financial goals. Our experienced team combines technical
+                    expertise with industry knowledge to deliver high-quality
+                    accounting services.
+                </p>
+                <Card>
+                    <CardHeader>
+                        <CardTitle
+                            >Why Choose Our Accounting Services?</CardTitle
+                        >
+                    </CardHeader>
+                    <CardContent>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Experienced accounting professionals</li>
+                            <li>Comprehensive accounting solutions</li>
+                            <li>Industry-specific expertise</li>
+                            <li>Timely and accurate reporting</li>
+                            <li>Value-added financial insights</li>
+                        </ul>
+                    </CardContent>
+                </Card>
+            </div>
+
+            <div>
+                <h2 class="text-2xl font-semibold mb-4">
+                    Our Accounting Services
+                </h2>
+                <div class="space-y-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>System Design & Implementation</CardTitle
+                            >
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="System Design & Implementation"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Design and implementation of efficient
+                                        accounting systems.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Accounting software selection</li>
+                                        <li>System setup and configuration</li>
+                                        <li>Process automation</li>
+                                        <li>Data migration</li>
+                                        <li>Staff training</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Financial Management</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="Financial Management"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Comprehensive financial management
+                                        services.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Bookkeeping services</li>
+                                        <li>Financial reporting</li>
+                                        <li>Budget preparation</li>
+                                        <li>Cash flow management</li>
+                                        <li>Financial analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Payroll Services</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="md:w-1/3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                                        alt="Payroll Services"
+                                        class="rounded-lg w-full h-48 object-cover"
+                                    />
+                                </div>
+                                <div class="md:w-2/3">
+                                    <p class="mb-4">
+                                        Efficient and compliant payroll
+                                        management.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Payroll processing</li>
+                                        <li>Tax calculations</li>
+                                        <li>Statutory compliance</li>
+                                        <li>Employee benefits</li>
+                                        <li>Payroll reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industries We Serve -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Industries We Serve</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Manufacturing & Trading</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Manufacturing & Trading"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Specialized accounting services for manufacturing
+                            and trading companies, including inventory
+                            management, cost accounting, and supply chain
+                            accounting.
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Construction & Real Estate</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Construction & Real Estate"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Comprehensive accounting services for construction
+                            and real estate companies, including project
+                            accounting, property management, and development
+                            accounting.
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Professional Services</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <img
+                            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                            alt="Professional Services"
+                            class="rounded-lg w-full h-48 object-cover mb-4"
+                        />
+                        <p>
+                            Specialized accounting services for professional
+                            service firms, including revenue recognition, client
+                            billing, and professional standards compliance.
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <!-- Accounting Process Gallery -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold mb-6">Our Accounting Process</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Assessment"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Needs Assessment</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Implementation"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >System Implementation</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Management"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Ongoing Management</span
+                        >
+                    </div>
+                </div>
+                <div class="relative group">
+                    <img
+                        src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Reporting"
+                        class="rounded-lg w-full h-48 object-cover"
+                    />
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center"
+                    >
+                        <span class="text-white font-semibold"
+                            >Financial Reporting</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="text-center">
+            <h2 class="text-2xl font-semibold mb-4">Ready to Get Started?</h2>
+            <p class="text-gray-600 mb-6">
+                Contact us today to discuss how our accounting services can
+                benefit your business.
+            </p>
+            <a
+                href="/contact"
+                class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+                Contact Us
+            </a>
+        </section>
+    </div>
+</Layout>
