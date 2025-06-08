@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import BusinessHero from "../components/businesses/BusinessHero";
+import BusinessHeroAstro from "../components/businesses/BusinessHeroAstro.astro";
 import FeatureBanners from "../components/businesses/FeatureBanners.astro";
 import NewsSection from "../components/businesses/NewsSection.astro";
 import ServicesSection from "../components/businesses/ServicesSection.astro";
@@ -9,8 +9,7 @@ import Footer from "../components/Footer.astro";
 
 <Layout title="Corporate Solutions Group | Enterprise Services">
     <main>
-        <BusinessHero
-            client:load
+        <BusinessHeroAstro
             title="Corporate Solutions Group"
             subtitle="Strategic business services across diverse sectors for enterprise growth and development."
             backgroundImage="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1920&h=1080"
@@ -19,32 +18,6 @@ import Footer from "../components/Footer.astro";
                 secondary: "#1E5288",
                 accent: "#0077B6",
             }}
-            slides={[
-                {
-                    title: "Enterprise Solutions for Business Growth",
-                    subtitle:
-                        "Comprehensive services designed to elevate your business to the next level.",
-                    backgroundImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&h=1080",
-                },
-                {
-                    title: "Strategic Agricultural Investments",
-                    subtitle:
-                        "Innovative farming solutions optimized for sustainable returns and growth.",
-                    backgroundImage: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1920&h=1080",
-                },
-                {
-                    title: "Premium Real Estate Portfolio",
-                    subtitle:
-                        "High-value property acquisition and management services for discerning clients.",
-                    backgroundImage: "https://images.unsplash.com/photo-1565402170291-8491f14678db?q=80&w=1920&h=1080",
-                },
-                {
-                    title: "Corporate Legal Expertise",
-                    subtitle:
-                        "Specialized legal counsel supporting your business operations and expansion.",
-                    backgroundImage: "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=1920&h=1080",
-                },
-            ]}
         />
 
         <FeatureBanners />
