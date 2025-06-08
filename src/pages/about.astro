@@ -1,7 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro"
+import Layout from "../layouts/Layout.astro";
 ---
-<Layout>
-    <h1>About</h1>
-    <a href="/" >Go to home page</h1>
+
+<Layout title="About">
+    <div class="flex flex-col md:flex-row gap-4 bg-blue-300 p-4 h-full w-full">
+        <div class="flex flex-wrap gap-4">
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+            <div class="h-[200px] w-[150px] bg-red-300">hello</div>
+        </div>
+    </div>
+    <div class="flex flex-row">
+        <div class="basis-64">01</div>
+        <div class="basis-64">02</div>
+        <div class="basis-128">03</div>
+    </div>
 </Layout>
