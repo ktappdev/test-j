@@ -1,273 +1,166 @@
 ---
 import BusinessLayout from "../../../layouts/BusinessLayout.astro";
-import { ContactForm } from "../../../components/ui/ContactForm";
+import BusinessHero from "../../../components/businesses/BusinessHero";
+import ServiceCard from "../../../components/businesses/ServiceCard.astro";
+import ContactForm from "../../../components/businesses/ContactForm";
 
 const theme = {
-    primary: "#1F2937", // Dark gray
-    secondary: "#4B5563", // Medium gray
-    accent: "#6B7280", // Light gray
+  primary: "#1a1a1a",
+  secondary: "#4a4a4a",
+  accent: "#808080",
 };
 
-// EmailJS configuration
-const emailjsConfig = {
-    serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || "",
-    templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || "",
-    publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "",
-};
+const auditServices = [
+  {
+    title: "Assurance Services",
+    description: "Comprehensive audits to ensure financial accuracy and regulatory adherence",
+    icon: "shield-check"
+  },
+  {
+    title: "Non-Assurance Services",
+    description: "Reviews and advisory to support business objectives",
+    icon: "clipboard-list"
+  },
+  {
+    title: "Quality Control",
+    description: "Highest standards validated by ACCA reviews for ICAG",
+    icon: "star"
+  },
+  {
+    title: "Industry Expertise",
+    description: "Serving manufacturing, trading, construction, medical, schools, extractive industries, and airlines",
+    icon: "building"
+  }
+];
+
+const accountingServices = [
+  {
+    title: "System Design & Implementation",
+    description: "Custom accounting systems to streamline financial processes",
+    icon: "settings"
+  },
+  {
+    title: "Data Entry & Management",
+    description: "Accurate recording of financial transactions",
+    icon: "database"
+  },
+  {
+    title: "Budgeting & MIS Reports",
+    description: "Tools for effective financial planning and decision-making",
+    icon: "trending-up"
+  },
+  {
+    title: "IFRS Financial Reporting",
+    description: "Compliant and transparent financial statements",
+    icon: "file-text"
+  },
+  {
+    title: "Financial Analysis",
+    description: "Detailed insights including ageing reports",
+    icon: "bar-chart"
+  },
+  {
+    title: "Asset Accounting",
+    description: "Fixed Assets Register, depreciation, and amortization",
+    icon: "package"
+  }
+];
+
+const whyChooseUs = [
+  {
+    title: "Experienced Leadership",
+    description: "25+ years expertise from Vishwamint Ramnarine, Chartered Accountant",
+    icon: "award"
+  },
+  {
+    title: "Professional Team",
+    description: "Energetic, trained professionals ensuring prompt service",
+    icon: "users"
+  },
+  {
+    title: "Technology-Driven",
+    description: "Secure networked systems with backups and zero downtime",
+    icon: "cpu"
+  },
+  {
+    title: "Client-Centric Approach",
+    description: "Long-term relationships through personalized solutions",
+    icon: "heart"
+  }
+];
 ---
 
 <BusinessLayout
-    title="Legal Services | JIVISHGY"
-    description="Professional legal services including practice areas, attorney profiles, and client testimonials."
-    theme={theme}
+  title="Auditing & Accounting Services | Jivish & Associates"
+  description="Professional auditing and accounting solutions ensuring compliance, accuracy, and efficiency"
+  theme={theme}
 >
-    <!-- Hero Section -->
-    <section class="relative h-[600px] flex items-center justify-center">
-        <div class="absolute inset-0 bg-black/60 z-10"></div>
-        <div
-            class="absolute inset-0 bg-[url('/images/legal-hero.jpg')] bg-cover bg-center"
-        >
-        </div>
-        <div class="relative z-20 text-center text-white px-4">
-            <h1 class="text-5xl font-bold mb-4">Legal Services</h1>
-            <p class="text-xl mb-8">
-                Expert legal representation you can trust
-            </p>
-            <a href="#practice-areas" class="business-button"
-                >Explore Our Services</a
-            >
-        </div>
-    </section>
+  <BusinessHero
+    title="Auditing & Accounting Services"
+    subtitle="Ensuring compliance, accuracy and efficiency for your business"
+    backgroundImage="/images/auditing-hero.jpg"
+    theme={theme}
+  />
 
-    <!-- Practice Areas -->
-    <section id="practice-areas" class="business-section bg-gray-50">
-        <div class="business-container">
-            <h2 class="business-heading">Practice Areas</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Corporate Law</h3>
-                    <p class="business-text">
-                        Comprehensive legal services for businesses of all
-                        sizes, including formation, mergers and acquisitions,
-                        and regulatory compliance.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Real Estate Law</h3>
-                    <p class="business-text">
-                        Expert guidance for property transactions, leases,
-                        zoning issues, and real estate development projects.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Employment Law</h3>
-                    <p class="business-text">
-                        Legal support for both employers and employees, covering
-                        contracts, disputes, compliance, and workplace policies.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Intellectual Property</h3>
-                    <p class="business-text">
-                        Protection for your intellectual assets, including
-                        patents, trademarks, copyrights, and trade secrets.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Litigation</h3>
-                    <p class="business-text">
-                        Skilled representation in civil and commercial
-                        litigation, with a focus on efficient resolution and
-                        favorable outcomes.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Estate Planning</h3>
-                    <p class="business-text">
-                        Comprehensive estate planning services, including wills,
-                        trusts, and asset protection strategies.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Audit Services</h2>
+      <p class="mb-6 text-lg">Delivering assurance and non-assurance support backed by 25+ years of expertise</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {auditServices.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <!-- Attorney Profiles -->
-    <section class="business-section">
-        <div class="business-container">
-            <h2 class="business-heading">Our Attorneys</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div
-                        class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"
-                    >
-                    </div>
-                    <h3 class="business-subheading text-center">
-                        Robert Anderson
-                    </h3>
-                    <p class="text-gray-600 text-center mb-2">
-                        Managing Partner
-                    </p>
-                    <p class="business-text text-center">
-                        Specializing in corporate law with over 20 years of
-                        experience.
-                    </p>
-                    <div class="mt-4 text-center">
-                        <a href="#" class="text-gray-600 hover:text-gray-800"
-                            >View Profile</a
-                        >
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div
-                        class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"
-                    >
-                    </div>
-                    <h3 class="business-subheading text-center">
-                        Jennifer Martinez
-                    </h3>
-                    <p class="text-gray-600 text-center mb-2">Senior Partner</p>
-                    <p class="business-text text-center">
-                        Expert in intellectual property and technology law.
-                    </p>
-                    <div class="mt-4 text-center">
-                        <a href="#" class="text-gray-600 hover:text-gray-800"
-                            >View Profile</a
-                        >
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div
-                        class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4"
-                    >
-                    </div>
-                    <h3 class="business-subheading text-center">
-                        David Thompson
-                    </h3>
-                    <p class="text-gray-600 text-center mb-2">Partner</p>
-                    <p class="business-text text-center">
-                        Specializing in real estate and construction law.
-                    </p>
-                    <div class="mt-4 text-center">
-                        <a href="#" class="text-gray-600 hover:text-gray-800"
-                            >View Profile</a
-                        >
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="business-section bg-gray-50">
+    <div class="business-container">
+      <h2 class="business-heading">Accounting Services</h2>
+      <p class="mb-6 text-lg">End-to-end accounting solutions from system design to financial reporting</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {accountingServices.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <!-- Client Testimonials -->
-    <section class="business-section bg-gray-50">
-        <div class="business-container">
-            <h2 class="business-heading">Client Testimonials</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-200 mr-4">
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">James Wilson</h3>
-                            <p class="text-gray-600">
-                                CEO, Tech Innovations Inc.
-                            </p>
-                        </div>
-                    </div>
-                    <p class="business-text italic">
-                        "The legal team at JIVISHGY provided exceptional
-                        guidance during our company's merger. Their expertise
-                        and professionalism were invaluable throughout the
-                        process."
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-200 mr-4">
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">Sarah Chen</h3>
-                            <p class="text-gray-600">
-                                Founder, Chen Properties
-                            </p>
-                        </div>
-                    </div>
-                    <p class="business-text italic">
-                        "Working with JIVISHGY's real estate legal team has been
-                        a game-changer for our property development projects.
-                        They navigate complex regulations with ease."
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Why Choose Us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {whyChooseUs.map((feature) => (
+          <ServiceCard
+            title={feature.title}
+            description={feature.description}
+            icon={feature.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <!-- Case Results -->
-    <section class="business-section">
-        <div class="business-container">
-            <h2 class="business-heading">Notable Case Results</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Corporate Merger</h3>
-                    <p class="business-text">
-                        Successfully facilitated a $50M merger between two
-                        technology companies, navigating complex regulatory
-                        requirements.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Patent Litigation</h3>
-                    <p class="business-text">
-                        Secured a favorable settlement for our client in a
-                        high-stakes patent infringement case involving
-                        cutting-edge technology.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="business-subheading">Real Estate Development</h3>
-                    <p class="business-text">
-                        Successfully represented a developer in obtaining zoning
-                        approvals for a major mixed-use development project.
-                    </p>
-                </div>
-            </div>
+  <section class="business-section bg-gray-50">
+    <div class="business-container">
+      <h2 class="business-heading">Contact Us</h2>
+      <div class="max-w-2xl mx-auto">
+        <ContactForm serviceType="legal" theme={theme} />
+        <div class="mt-6 text-center">
+          <p>Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
+          <p class="mt-2">Phone: +592 502 7145 | Email: jpsoffice@jivishgy.com</p>
+          <p class="mt-2">Website: <a href="http://www.jivishgy.com" class="text-blue-600">www.jivishgy.com</a></p>
         </div>
-    </section>
-
-    <!-- Contact Form -->
-    <section id="contact" class="business-section bg-gray-50">
-        <div class="business-container">
-            <h2 class="business-heading">Contact Us</h2>
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <h3 class="business-subheading">Get in Touch</h3>
-                    <p class="business-text">
-                        Need legal assistance? Our team of experienced attorneys
-                        is here to help. Fill out the form and we'll get back to
-                        you as soon as possible.
-                    </p>
-                    <div class="mt-6">
-                        <h4 class="text-lg font-semibold mb-2">
-                            Contact Information
-                        </h4>
-                        <p class="business-text">Email: legal@jivishgy.com</p>
-                        <p class="business-text">Phone: (555) 456-7890</p>
-                        <p class="business-text">
-                            Address: 789 Legal Plaza, Downtown, ST 12345
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <ContactForm
-                        client:load
-                        businessName="Legal Services"
-                        serviceId={emailjsConfig.serviceId}
-                        templateId={emailjsConfig.templateId}
-                        publicKey={emailjsConfig.publicKey}
-                    />
-                </div>
-            </div>
-        </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </BusinessLayout>
-
+]]>
