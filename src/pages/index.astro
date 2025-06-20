@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import BusinessHeroAstro from "../components/businesses/BusinessHeroAstro.astro";
+import BusinessHeroCarousel from "../components/businesses/BusinessHeroCarousel.tsx";
 import FeatureBanners from "../components/businesses/FeatureBanners.astro";
 import NewsSection from "../components/businesses/NewsSection.astro";
 import ServicesSection from "../components/businesses/ServicesSection.astro";
@@ -9,15 +9,19 @@ import Footer from "../components/Footer.astro";
 
 <Layout title="Corporate Solutions Group | Enterprise Services">
     <main>
-        <BusinessHeroAstro
+        <BusinessHeroCarousel
             title="Corporate Solutions Group"
             subtitle="Strategic business services across diverse sectors for enterprise growth and development."
-            backgroundImage="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1920&h=1080"
             theme={{
                 primary: "#0E2A47",
                 secondary: "#1E5288",
                 accent: "#0077B6",
             }}
+            images={[
+                "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1920&h=1080",
+                "https://picsum.photos/id/10/1920/1080",
+                "https://picsum.photos/id/25/1920/1080"
+            ]}
         />
 
         <FeatureBanners />
