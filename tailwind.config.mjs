@@ -62,12 +62,28 @@ export default {
                     from: { height: "var(--radix-accordion-content-height)" },
                     to: { height: "0" },
                 },
+                "fade-in-down": {
+                    "0%": { opacity: "0", transform: "translateY(-10px)" },
+                    "100%": { opacity: "1", transform: "translateY(0)" },
+                },
+                "fade-in-up": {
+                    "0%": { opacity: "0", transform: "translateY(10px)" },
+                    "100%": { opacity: "1", transform: "translateY(0)" },
+                },
+                "bounce-in": {
+                    "0%, 20%, 50%, 80%, 100%": { transform: "translateY(0)" },
+                    "40%": { transform: "translateY(-30px)" },
+                    "60%": { transform: "translateY(-15px)" },
+                },
             },
             animation: {
                 "accordion-down": "accordion-down 0.2s ease-out",
                 "accordion-up": "accordion-up 0.2s ease-out",
+                "fade-in-down": "fade-in-down 0.8s ease-out",
+                "fade-in-up": "fade-in-up 0.8s ease-out",
+                "bounce-in": "bounce-in 1.2s ease-out",
             },
         },
     },
     plugins: [],
-} 
+}
