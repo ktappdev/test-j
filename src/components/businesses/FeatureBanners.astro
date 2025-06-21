@@ -1,60 +1,14 @@
+---
+import FeatureBannersWithModal from './FeatureBannersWithModal';
+---
+
 <section
-    class="py-12 bg-gradient-to-br from-emerald-500 via-green-400 to-teal-600 backdrop-blur-sm border-y border-emerald-300"
+    class="py-12 bg-gradient-to-br from-emerald-700 via-green-700 to-teal-800 backdrop-blur-sm border-y border-emerald-300"
 >
     <div class="container mx-auto px-4">
         <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">
             Our Leadership & Initiatives
         </h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Banner 1 -->
-            <div
-                class="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 h-40"
-            >
-                <img
-                    src="/images/jivish.png"
-                    alt="CEO Statement"
-                    class="object-fill"
-                />
-            </div>
-
-            <!-- Banner 2 -->
-            <div
-                class="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 h-40"
-            >
-                <img
-                    src="/images/sandia.png"
-                    alt="Group Chairman"
-                    class="object-cover"
-                />
-            </div>
-
-            <!-- Banner 3 -->
-            <div
-                class="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 h-40"
-            >
-                <img
-                    src="https://picsum.photos/600/300?random=12"
-                    alt="Group CSR"
-                    class="w-full h-full object-cover"
-                />
-                <div
-                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
-                >
-                </div>
-                <div
-                    class="absolute inset-0 flex flex-col items-center justify-end p-6 text-white"
-                >
-                    <h3 class="text-2xl font-semibold mb-2">Group CSR</h3>
-                    <p class="text-sm opacity-80 mb-4">
-                        Our commitment to society
-                    </p>
-                    <a
-                        href="/about/csr"
-                        class="text-blue-300 hover:text-blue-200 font-medium transition-colors"
-                        >Read More →</a
-                    >
-                </div>
-            </div>
-        </div>
+        <FeatureBannersWithModal client:load />
     </div>
 </section>
