@@ -25,7 +25,12 @@ const {
 		<title>{propTitle}</title>
 		<ViewTransitions />
 	</head>
-	<body class="min-h-screen flex flex-col bg-gray-50">
+	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative">
+		<!-- Corporate overlay for sophisticated depth -->
+		<div class="absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"></div>
+		<!-- Subtle texture overlay -->
+		<div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px] pointer-events-none"></div>
+		<div class="relative z-10 min-h-screen flex flex-col">
 		<Nav />
 		<main
 			class="flex-grow container mx-auto px-4 py-8"
@@ -33,10 +38,11 @@ const {
 		>
 			<slot />
 		</main>
-		<footer class="bg-white shadow-inner py-6 mt-8">
-			<div class="container mx-auto px-4 text-center text-gray-600">
-				<p>© 2025 JIVISHGY. All rights reserved.</p>
+		<footer class="bg-slate-800/80 backdrop-blur-md shadow-2xl py-8 mt-8 border-t border-slate-600/30">
+			<div class="container mx-auto px-4 text-center">
+				<p class="text-slate-200 font-medium tracking-wide">© 2025 JIVISHGY. All rights reserved.</p>
 			</div>
 		</footer>
+		</div>
 	</body>
 </html>
