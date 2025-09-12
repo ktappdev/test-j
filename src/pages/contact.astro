@@ -1,24 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
+import Reveal from "../components/islands/Reveal";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 ---
 
-<Layout title="Contact Us | Javid Site">
+<Layout title="Contact Us | Javid Site" description="Contact our team for inquiries, quotes, and support. We respond quickly and are here to help." ogImage="/images/image_5.png">
     <main>
-        <section class="bg-blue-700 text-white py-20">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-                <p class="text-xl mb-8 max-w-3xl mx-auto">
-                    We'd love to hear from you. Get in touch with our team for
-                    any inquiries or assistance.
-                </p>
+        <section class="relative overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="/images/image_5.png" alt="Contact background" class="w-full h-[300px] md:h-[360px] object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/40 to-transparent"></div>
+            </div>
+            <div class="relative container mx-auto px-4 py-16 md:py-20 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white">Contact Us</h1>
+                <p class="text-xl mt-3 text-slate-200 max-w-3xl mx-auto">We'd love to hear from you. Get in touch for any inquiries or assistance.</p>
             </div>
         </section>
 
@@ -27,7 +23,10 @@ import {
                 <div class="grid md:grid-cols-2 gap-12">
                     <!-- Contact Information -->
                     <div>
-                        <h2 class="text-3xl font-bold mb-8">Get In Touch</h2>
+<h2 class="text-3xl font-bold mb-8">Get In Touch</h2>
+                        <div class="mt-2">
+                          <a href="https://wa.me/5925027145?text=Hello%2C%20I%27d%20like%20to%20chat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-md bg-green-500 hover:bg-green-600 text-white font-medium">Chat on WhatsApp</a>
+                        </div>
                         <p class="text-gray-600 mb-8">
                             Whether you have a question about our services,
                             pricing, or anything else, our team is ready to
@@ -147,26 +146,27 @@ import {
 
                     <!-- Contact Form -->
                     <div>
-                        <Card className="w-full shadow-lg">
-                            <CardHeader>
-                                <CardTitle>Send Us a Message</CardTitle>
-                                <CardDescription>
-                                    Fill out the form below and we'll get back
-                                    to you as soon as possible.
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <ContactForm
-                                    client:load
-                                    serviceType="legal"
-                                    theme={{
-                                        primary: "#1E40AF",
-                                        secondary: "#3B82F6",
-                                        accent: "#3B82F6",
-                                    }}
-                                />
-                            </CardContent>
-                        </Card>
+                        <Reveal client:visible>
+                          <Card className="w-full shadow-lg">
+                              <CardHeader>
+                                  <CardTitle>Send Us a Message</CardTitle>
+                                  <CardDescription>
+                                      Fill out the form below and we'll get back to you as soon as possible.
+                                  </CardDescription>
+                              </CardHeader>
+                              <CardContent>
+                                  <ContactForm
+                                      client:load
+                                      serviceType="legal"
+                                      theme={{
+                                          primary: "#1E40AF",
+                                          secondary: "#3B82F6",
+                                          accent: "#3B82F6",
+                                      }}
+                                  />
+                              </CardContent>
+                          </Card>
+                        </Reveal>
                     </div>
                 </div>
             </div>
@@ -175,7 +175,9 @@ import {
         <!-- Map Section -->
         <section class="py-16 bg-gray-50">
             <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center mb-12">Find Us</h2>
+                <Reveal client:visible>
+                  <h2 class="text-3xl font-bold text-center mb-12">Find Us</h2>
+                </Reveal>
                 <div class="rounded-lg overflow-hidden shadow-lg">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sus!4v1651234567890!5m2!1sen!2sus"

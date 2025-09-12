@@ -5,28 +5,38 @@ import FeatureBanners from "../components/businesses/FeatureBanners.astro";
 import NewsSection from "../components/businesses/NewsSection.astro";
 import ServicesSection from "../components/businesses/ServicesSection.astro";
 import Footer from "../components/Footer.astro";
+import Reveal from "../components/islands/Reveal";
 ---
 
-<Layout title="Corporate Solutions Group | Enterprise Services">
+<Layout title="Corporate Solutions Group | Enterprise Services" description="Multi-business services with polished experiences across Farming, Real Estate, and Professional Services." ogImage="/images/image_31.jpeg">
     <main>
         <BusinessHeroCarousel
             client:load
             images={[
                 "/images/image_2.jpeg",
-                // "/images/image_29.jpeg",
+                "/images/image_29.jpeg",
+                "/images/image_31.jpeg",
             ]}
         />
 
-        <FeatureBanners />
-        <NewsSection />
-        <ServicesSection />
+        <Reveal client:visible>
+          <FeatureBanners />
+        </Reveal>
+        <Reveal client:visible delayMs={120}>
+          <NewsSection />
+        </Reveal>
+        <Reveal client:visible delayMs={240}>
+          <ServicesSection />
+        </Reveal>
 
         <!-- Social Media Section -->
         <section class="py-12 bg-white">
             <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">
-                    Connect With Us
-                </h2>
+                <Reveal client:visible>
+                  <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">
+                      Connect With Us
+                  </h2>
+                </Reveal>
                 <div class="flex justify-center space-x-6">
                     <a
                         href="https://www.linkedin.com/company/corporate-solutions-group"

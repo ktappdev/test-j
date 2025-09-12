@@ -1,203 +1,140 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
+import Reveal from "../components/islands/Reveal";
+import StatsCounter from "../components/islands/StatsCounter";
+import FarmingGallery from "../components/sections/FarmingGallery";
 ---
 
-<Layout title="Farming Services | Multi-Business Website">
-    <main>
-        <section class="bg-green-700 text-white py-20">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl md:text-5xl font-bold mb-6">
-                    Farming Services
-                </h1>
-                <p class="text-xl mb-8 max-w-3xl mx-auto">
-                    Professional farming services with modern equipment and
-                    sustainable practices.
-                </p>
+<Layout title="Guyanese Farming | Fresh Bora, Cassava, Dairy & Beef" description="Fresh Guyanese produce (bora, cassava) and pasture-raised dairy & beef. Wholesale and retail orders welcome." ogImage="/images/farming.jpg">
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="/images/farming.jpg" alt="Guyanese farm fields" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/50 to-transparent"></div>
+      </div>
+      <div class="relative container mx-auto px-4 py-24 md:py-32 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg">
+          Fresh from Guyana: Bora, Cassava, Dairy & Beef
+        </h1>
+        <p class="mt-4 text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
+          Locally grown produce and pasture-raised livestock. Wholesale and retail orders welcome.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="#orders" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-colors">
+            Place an Order
+          </a>
+          <a href="#produce" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20 transition-colors">
+            See What We Grow
+          </a>
+          <a href="https://wa.me/5925027145?text=I%20want%20to%20order%20bora%2C%20cassava%2C%20milk%2C%20or%20beef" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold transition-colors">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="produce" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-6">
+          <Reveal client:visible>
+            <div class="group bg-emerald-50 border border-emerald-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <h3 class="text-xl font-semibold text-emerald-900">Bora (Long Bean)</h3>
+              <p class="mt-2 text-slate-600">Fresh, long, and crisp. Sold by the bundle or crate for markets and restaurants.</p>
+              <div class="mt-4 h-32 rounded-lg bg-gradient-to-br from-emerald-200 to-emerald-100"></div>
             </div>
-        </section>
-
-        <section class="py-16">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center mb-12">
-                    Our Farming Services
-                </h2>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-64 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                Crop Management
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Expert crop management services to maximize your
-                                yield and ensure healthy growth.
-                            </p>
-                            <ul class="list-disc pl-5 text-gray-600 mb-4">
-                                <li>Soil analysis and preparation</li>
-                                <li>Seed selection and planting</li>
-                                <li>Irrigation management</li>
-                                <li>Pest and disease control</li>
-                                <li>Harvest planning and execution</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-64 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                Equipment Rental
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Access to modern farming equipment for efficient
-                                operations.
-                            </p>
-                            <ul class="list-disc pl-5 text-gray-600 mb-4">
-                                <li>Tractors and implements</li>
-                                <li>Harvesting equipment</li>
-                                <li>Irrigation systems</li>
-                                <li>Precision farming technology</li>
-                                <li>Maintenance and support</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-64 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                Sustainable Farming
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Environmentally conscious farming practices for
-                                long-term sustainability.
-                            </p>
-                            <ul class="list-disc pl-5 text-gray-600 mb-4">
-                                <li>Organic farming methods</li>
-                                <li>Crop rotation strategies</li>
-                                <li>Water conservation techniques</li>
-                                <li>Soil health management</li>
-                                <li>Carbon footprint reduction</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-64 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                Consulting Services
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Expert advice to optimize your farming
-                                operations.
-                            </p>
-                            <ul class="list-disc pl-5 text-gray-600 mb-4">
-                                <li>Farm planning and strategy</li>
-                                <li>Market analysis and pricing</li>
-                                <li>Regulatory compliance</li>
-                                <li>Technology adoption</li>
-                                <li>Risk management</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+          </Reveal>
+          <Reveal client:visible delayMs={120}>
+            <div class="group bg-amber-50 border border-amber-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <h3 class="text-xl font-semibold text-amber-900">Cassava</h3>
+              <p class="mt-2 text-slate-600">Root crop for farine, cassava bread, and fries. Cleaned and packed for delivery.</p>
+              <div class="mt-4 h-32 rounded-lg bg-gradient-to-br from-amber-200 to-amber-100"></div>
             </div>
-        </section>
-
-        <section class="py-16 bg-gray-50">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center mb-12">
-                    Our Farm Locations
-                </h2>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-48 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                North Farm
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Specializing in grain crops and sustainable
-                                farming practices.
-                            </p>
-                            <p class="text-gray-600">
-                                <strong>Address:</strong> 123 North Farm Road, Rural
-                                County
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-48 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                South Farm
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Focused on organic vegetables and fruit
-                                orchards.
-                            </p>
-                            <p class="text-gray-600">
-                                <strong>Address:</strong> 456 South Farm Lane, Rural
-                                County
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-48 bg-green-600"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">
-                                East Farm
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Specializing in livestock and dairy farming.
-                            </p>
-                            <p class="text-gray-600">
-                                <strong>Address:</strong> 789 East Farm Drive, Rural
-                                County
-                            </p>
-                        </div>
-                    </div>
-                </div>
+          </Reveal>
+          <Reveal client:visible delayMs={240}>
+            <div class="group bg-sky-50 border border-sky-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <h3 class="text-xl font-semibold text-sky-900">Dairy Milk</h3>
+              <p class="mt-2 text-slate-600">Daily fresh milk from pasture-raised cattle. Sold by liter with cold-chain handling.</p>
+              <div class="mt-4 h-32 rounded-lg bg-gradient-to-br from-sky-200 to-sky-100"></div>
             </div>
-        </section>
+          </Reveal>
+          <Reveal client:visible delayMs={360}>
+            <div class="group bg-rose-50 border border-rose-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <h3 class="text-xl font-semibold text-rose-900">Beef</h3>
+              <p class="mt-2 text-slate-600">Quality cuts on request. Butchered to order with hygienic standards.</p>
+              <div class="mt-4 h-32 rounded-lg bg-gradient-to-br from-rose-200 to-rose-100"></div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
 
-        <section class="py-16">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center mb-12">
-                    Seasonal Produce
-                </h2>
+    <!-- Capacity & trust -->
+    <section class="py-16 bg-gradient-to-b from-slate-900 to-slate-800">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-6">
+          <StatsCounter client:visible value={20} suffix="+" label="Acres under cultivation" />
+          <StatsCounter client:visible value={60} suffix="+" label="Heads of cattle" />
+          <StatsCounter client:visible value={180} suffix=" L/day" label="Daily milk capacity" />
+          <StatsCounter client:visible value={500} suffix=" kg/mo" label="Cassava output" />
+        </div>
+        <Reveal client:visible as="p" className="mt-8 text-center text-slate-200 max-w-3xl mx-auto">
+          Clean handling, careful sourcing, and sustainable practices. We fulfill bulk and retail orders with on-time delivery.
+        </Reveal>
+      </div>
+    </section>
 
-                <div class="grid md:grid-cols-4 gap-6">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-40 bg-green-600"></div>
-                        <div class="p-4 text-center">
-                            <h3 class="font-semibold">Spring</h3>
-                            <p class="text-gray-600 text-sm">
-                                Fresh vegetables and early fruits
-                            </p>
-                        </div>
-                    </div>
+    <!-- Gallery -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">From Field to Market</h2>
+        <FarmingGallery client:visible images={["/images/farming.jpg","/images/living-room.jpg","/images/image_6.jpeg","/images/image_2.jpeg"]} />
+      </div>
+    </section>
 
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-40 bg-green-600"></div>
-                        <div class="p-4 text-center">
-                            <h3 class="font-semibold">Summer</h3>
-                            <p class="text-gray-600 text-sm">
-                                Bountiful harvest of fruits and vegetables
-                            </p>
-                        </div>
-                    </div>
+    <!-- Services -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Farm Services</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <Reveal client:visible>
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+              <h3 class="text-xl font-semibold">Land Preparation</h3>
+              <p class="mt-2 text-slate-600">Plowing, harrowing, and bed preparation for new plots and crop rotations.</p>
+            </div>
+          </Reveal>
+          <Reveal client:visible delayMs={120}>
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+              <h3 class="text-xl font-semibold">Irrigation Setup</h3>
+              <p class="mt-2 text-slate-600">Efficient irrigation systems sized for your acreage and water access.</p>
+            </div>
+          </Reveal>
+          <Reveal client:visible delayMs={240}>
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+              <h3 class="text-xl font-semibold">Consulting</h3>
+              <p class="mt-2 text-slate-600">Crop planning, pest control, and post-harvest handling guidance.</p>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
 
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="h-40 bg-green-600"></div>
-                        <div class="p-4 text-center">
-                            <h3 class="font-semibold">Fall</h3>
+    <!-- Orders & contact -->
+    <section id="orders" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">Place an Order</h2>
+        <p class="text-center text-slate-600 max-w-2xl mx-auto mb-8">
+          Tell us what you need — bora bundles, cassava crates, daily milk, or custom beef cuts — and we’ll confirm availability and delivery.
+        </p>
+        <div class="max-w-2xl mx-auto">
+          <ContactForm serviceType="farming" theme={{ primary: '#064e3b', secondary: '#047857', accent: '#059669' }} />
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
                             <p class="text-gray-600 text-sm">
                                 Root vegetables and late-season fruits
                             </p>

@@ -2,15 +2,18 @@
 import "../styles/globals.css";
 import Nav from "../components/Nav.astro";
 import { ViewTransitions } from "astro:transitions";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 
 interface Props {
 	title: string;
 	description?: string;
+	ogImage?: string;
 }
 
 const {
 	title: propTitle,
 	description = "Multi-business website with Farming, Real Estate, and Legal Services",
+	ogImage = "/images/image_31.jpeg",
 } = Astro.props;
 ---
 
@@ -23,6 +26,14 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{propTitle}</title>
+		<meta property="og:title" content={propTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={propTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		<ViewTransitions />
 	</head>
 	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative">
@@ -43,6 +54,7 @@ const {
 				<p class="text-slate-200 font-medium tracking-wide">© 2025 JIVISHGY. All rights reserved.</p>
 			</div>
 		</footer>
+		<WhatsAppButton />
 		</div>
 	</body>
 </html>
