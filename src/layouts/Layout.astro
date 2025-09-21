@@ -8,13 +8,15 @@ interface Props {
 	title: string;
 	description?: string;
 	ogImage?: string;
+	backgroundImage?: string; // optional page-wide background image
 }
 
 const {
 	title: propTitle,
 	description = "Multi-business website with Farming, Real Estate, and Legal Services",
 	ogImage = "/images/image_31.jpeg",
-} = Astro.props;
+	backgroundImage,
+} = Astro.props as Props;
 ---
 
 <!doctype html>
@@ -36,11 +38,11 @@ const {
 		<meta name="twitter:image" content={ogImage} />
 		<ViewTransitions />
 	</head>
-	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative">
+	<body class={backgroundImage ? "min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed" : "min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative"} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
 		<!-- Corporate overlay for sophisticated depth -->
-		<div class="absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"></div>
+		<div class={backgroundImage ? "hidden" : "absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"}></div>
 		<!-- Subtle texture overlay -->
-		<div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px] pointer-events-none"></div>
+		<div class={backgroundImage ? "hidden" : "absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px] pointer-events-none"}></div>
 		<div class="relative z-10 min-h-screen flex flex-col">
 		<Nav />
 		<main

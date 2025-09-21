@@ -8,9 +8,9 @@ import {
 import { ChevronDown } from "lucide-react"
 
 const businesses = [
-    { name: "Farming", href: "/businesses/farming" },
-    { name: "Real Estate", href: "/businesses/real-estate" },
-    { name: "Legal Services", href: "/businesses/legal-services" },
+    { name: "Farming", href: "/farming" },
+    { name: "Real Estate", href: "/real-estate" },
+    { name: "Legal Services", href: "/legal-services" },
 ]
 
 export function BusinessDropdown() {
