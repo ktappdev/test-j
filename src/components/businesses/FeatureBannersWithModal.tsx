@@ -61,55 +61,41 @@ const FeatureBannersWithModal: React.FC = () => {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 min-[1920px]:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Banner 1 - CEO */}
         <div
-          className="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-1 hover:scale-105 h-32 sm:h-36 md:h-40 cursor-pointer group"
+          className="relative overflow-hidden rounded-xl shadow-xl bg-gradient-to-br from-emerald-50 to-green-50 hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-1 hover:scale-105 cursor-pointer group"
           onClick={() => handleBannerClick(mockEmployees[0])}
         >
           <img
             src="/images/jivish.png"
             alt="CEO Statement"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-            <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 text-white">
-              <h3 className="font-semibold text-sm sm:text-base md:text-lg">Jivish Patel</h3>
-              <p className="text-xs sm:text-sm opacity-90">Chief Executive Officer</p>
-              <p className="text-xs mt-1 opacity-75 hidden sm:block">Click to view profile</p>
-            </div>
-          </div>
         </div>
 
         {/* Banner 2 - Chairman */}
         <div
-          className="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-1 hover:scale-105 h-32 sm:h-36 md:h-40 cursor-pointer group"
+          className="relative overflow-hidden rounded-xl shadow-xl bg-gradient-to-br from-emerald-50 to-green-50 hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-1 hover:scale-105 cursor-pointer group"
           onClick={() => handleBannerClick(mockEmployees[1])}
         >
           <img
             src="/images/sandia.png"
             alt="Group Chairman"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-            <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 text-white">
-              <h3 className="font-semibold text-sm sm:text-base md:text-lg">Sandia Rodriguez</h3>
-              <p className="text-xs sm:text-sm opacity-90">Group Chairman</p>
-              <p className="text-xs mt-1 opacity-75 hidden sm:block">Click to view profile</p>
-            </div>
-          </div>
         </div>
 
-        {/* Banner 3 - CSR (unchanged) */}
-        <div className="relative overflow-hidden rounded-xl shadow-xl bg-white hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 h-32 sm:h-36 md:h-40 col-span-1 sm:col-span-2 md:col-span-1">
+        {/* Banner 3 - CSR */}
+        <div className="relative overflow-hidden rounded-xl shadow-xl bg-gradient-to-br from-emerald-700 to-green-800 hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 col-span-1 sm:col-span-2 min-[1920px]:col-span-1">
           <img
             src="/images/csr.jpg"
             alt="Group CSR"
-            className="w-full h-full object-cover"
+            className="w-full h-auto object-contain"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-          <div className="absolute inset-0 flex flex-col items-center justify-end p-3 sm:p-4 md:p-6 text-white">
-            <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-1 sm:mb-2">Group CSR</h3>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-60"></div>
+          <div className="absolute inset-0 flex flex-col items-center justify-end p-3 sm:p-4 lg:p-6 text-white">
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-1 sm:mb-2">Group CSR</h3>
             <p className="text-xs sm:text-sm opacity-80 mb-2 sm:mb-4">Coming Soon...</p>
           </div>
         </div>

@@ -1,63 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Reveal from "../components/islands/Reveal";
 ---
 
-<Layout 
-  title="About Us | JIVISHGY - Our Mission & Team" 
-  description="Learn about JIVISHGY's mission to deliver practical, high-quality services across farming, real estate, and legal services with a client-first approach." 
-  ogImage="/images/image_29.jpeg"
+<Layout
+  title="About Us | JIVISHGY"
+  description="Discover the mission that guides JIVISHGY."
   canonicalUrl="/about"
-  structuredData={{
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About JIVISHGY",
-    "description": "Learn about JIVISHGY's mission to deliver practical, high-quality services across farming, real estate, and legal services with a client-first approach",
-    "url": "https://jivishgy.com/about",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "JIVISHGY",
-      "description": "Multi-business corporation offering Farming, Real Estate, and Legal Services",
-      "url": "https://jivishgy.com",
-      "foundingDate": "2025",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "value": "10+"
-      }
-    }
-  }}
 >
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="/images/image_29.jpeg" alt="Team background" class="w-full h-[320px] md:h-[420px] object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/40 to-transparent"></div>
-    </div>
-    <div class="relative container mx-auto px-4 py-16 md:py-24">
-      <h1 class="text-4xl md:text-5xl font-extrabold text-white">About Us</h1>
-      <p class="mt-3 text-slate-200 max-w-2xl">We help clients across multiple verticals with practical expertise and a commitment to quality.</p>
-    </div>
-  </section>
-
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
-      <Reveal client:visible>
-        <div class="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
-          <h2 class="text-2xl font-semibold">Our Mission</h2>
-          <p class="mt-2 text-slate-600">Deliver trustworthy services and tangible outcomes while staying fast, transparent, and client-focused.</p>
-        </div>
-      </Reveal>
-      <Reveal client:visible delayMs={120}>
-        <div class="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
-          <h2 class="text-2xl font-semibold">What We Do</h2>
-          <p class="mt-2 text-slate-600">From farming to real estate and professional services, we build simple, effective experiences that scale.</p>
-        </div>
-      </Reveal>
-      <Reveal client:visible delayMs={240}>
-        <div class="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
-          <h2 class="text-2xl font-semibold">How We Work</h2>
-          <p class="mt-2 text-slate-600">Small, focused teams. Clear communication. Continuous improvement. Results that speak for themselves.</p>
-        </div>
-      </Reveal>
-    </div>
-  </section>
+  <main class="container mx-auto px-4 py-24 text-center">
+    <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Our Mission</h1>
+    <p class="mt-6 text-lg md:text-xl text-slate-700 leading-relaxed max-w-2xl mx-auto">
+      JIVISHGY exists to empower communities by delivering dependable, human-centered services across farming, real estate, and legal support. We strive to make essential resources accessible, nurture lasting relationships, and create meaningful opportunities for every person we serve.
+    </p>
+  </main>
 </Layout>

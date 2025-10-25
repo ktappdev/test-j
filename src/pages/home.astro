@@ -19,88 +19,77 @@ import Layout from "@/layouts/Layout.astro";
     }
   }}
 >
-  <main class="h-screen flex flex-col items-center justify-center overflow-hidden relative">
+  <main class="min-h-screen flex flex-col items-center justify-start overflow-x-hidden relative">
     <!-- Animated Gradient Background -->
-    <div class="animated-bg"></div>
+    <!-- <div class="animated-bg"></div> -->
     
-    <div class="relative w-full flex-1 flex items-center justify-center py-4">
-      <!-- Arrows - Now hidden by default, shown on region hover -->
-      <!-- Arrow 1: Left - About -->
-      <div id="arrow-about" class="arrow-indicator absolute left-[10%] top-[15%] flex items-center gap-3 opacity-0 transition-all duration-500">
-        <span class="text-xl font-bold text-gray-800 drop-shadow-lg">About Us</span>
-        <svg class="w-12 h-12 text-blue-600 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-        </svg>
-      </div>
-
-      <!-- Arrow 2: Right - Farming -->
-      <div id="arrow-farming" class="arrow-indicator absolute right-[10%] top-[32%] flex items-center gap-3 opacity-0 transition-all duration-500">
-        <svg class="w-12 h-12 text-green-600 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
-        </svg>
-        <span class="text-xl font-bold text-gray-800 drop-shadow-lg">Farming</span>
-      </div>
-
-      <!-- Arrow 3: Left - Real Estate -->
-      <div id="arrow-real-estate" class="arrow-indicator absolute left-[10%] top-[50%] flex items-center gap-3 opacity-0 transition-all duration-500">
-        <span class="text-xl font-bold text-gray-800 drop-shadow-lg">Real Estate</span>
-        <svg class="w-12 h-12 text-red-600 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-        </svg>
-      </div>
-
-      <!-- Arrow 4: Right - Legal Services -->
-      <div id="arrow-legal-services" class="arrow-indicator absolute right-[10%] top-[68%] flex items-center gap-3 opacity-0 transition-all duration-500">
-        <svg class="w-12 h-12 text-purple-600 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
-        </svg>
-        <span class="text-xl font-bold text-gray-800 drop-shadow-lg">Legal Services</span>
-      </div>
-
-      <!-- Arrow 5: Left - Contact -->
-      <div id="arrow-contact" class="arrow-indicator absolute left-[10%] bottom-[12%] flex items-center gap-3 opacity-0 transition-all duration-500">
-        <span class="text-xl font-bold text-gray-800 drop-shadow-lg">Contact</span>
-        <svg class="w-12 h-12 text-cyan-600 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-        </svg>
-      </div>
-
-    <div class="relative w-[60vw] h-[60vh] max-h-[70vh] flex items-center justify-center z-10 logo-container">
+    <div class="relative w-full flex start justify-center">
+    <div class="relative w-[65vw] h-[65vh] max-h-[70vh] flex items-center justify-center z-10 logo-container">
       <!-- Base SVG Logo -->
       <svg
         viewBox="0 0 2000 2570"
-        class="w-full h-full drop-shadow-2xl transition-transform duration-300"
+        class="w-full h-full drop-shadow-2xl"
         xmlns="http://www.w3.org/2000/svg"
         xmlns:xlink="http://www.w3.org/1999/xlink"
       >
-        <image href="/logo.svg" width="2000" height="2570" />
+        <!-- Define clip paths for each section -->
+        <defs>
+          <clipPath id="clip-start">
+            <rect x="0" y="0" width="2000" height="515" />
+          </clipPath>
+          <clipPath id="clip-farming">
+            <rect x="0" y="513" width="2000" height="516" />
+          </clipPath>
+          <clipPath id="clip-realestate">
+            <rect x="0" y="1027" width="2000" height="516" />
+          </clipPath>
+          <clipPath id="clip-legal">
+            <rect x="0" y="1541" width="2000" height="516" />
+          </clipPath>
+          <clipPath id="clip-contact">
+            <rect x="0" y="2055" width="2000" height="515" />
+          </clipPath>
+        </defs>
         
-        <!-- Clickable Overlays with Glow Effects -->
-        
-        <!-- Layer 1: About (Top 20%) -->
-        <a href="/about" class="logo-layer" data-label="About Us" data-color="#3b82f6" data-arrow="arrow-about">
-          <rect x="0" y="0" width="2000" height="514" fill="transparent" class="hover-area" />
-        </a>
+        <!-- Layer 1: Start (Top 20%) -->
+        <g class="logo-layer" data-label="Start" data-color="#3b82f6" data-arrow="arrow-start">
+          <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-start)" />
+          <a href="/main">
+            <rect x="0" y="0" width="2000" height="514" fill="transparent" class="hover-area" />
+          </a>
+        </g>
 
         <!-- Layer 2: Farming (20-40%) -->
-        <a href="/farming" class="logo-layer" data-label="Farming" data-color="#22c55e" data-arrow="arrow-farming">
-          <rect x="0" y="514" width="2000" height="514" fill="transparent" class="hover-area" />
-        </a>
+        <g class="logo-layer" data-label="Farming" data-color="#22c55e" data-arrow="arrow-farming">
+          <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-farming)" />
+          <a href="/farming">
+            <rect x="0" y="514" width="2000" height="514" fill="transparent" class="hover-area" />
+          </a>
+        </g>
 
         <!-- Layer 3: Real Estate (40-60%) -->
-        <a href="/real-estate" class="logo-layer" data-label="Real Estate" data-color="#ef4444" data-arrow="arrow-real-estate">
-          <rect x="0" y="1028" width="2000" height="514" fill="transparent" class="hover-area" />
-        </a>
+        <g class="logo-layer" data-label="Real Estate" data-color="#ef4444" data-arrow="arrow-real-estate">
+          <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-realestate)" />
+          <a href="/real-estate">
+            <rect x="0" y="1028" width="2000" height="514" fill="transparent" class="hover-area" />
+          </a>
+        </g>
 
         <!-- Layer 4: Legal Services (60-80%) -->
-        <a href="/legal-services" class="logo-layer" data-label="Legal Services" data-color="#a855f7" data-arrow="arrow-legal-services">
-          <rect x="0" y="1542" width="2000" height="514" fill="transparent" class="hover-area" />
-        </a>
+        <g class="logo-layer" data-label="Legal Services" data-color="#a855f7" data-arrow="arrow-legal-services">
+          <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-legal)" />
+          <a href="/legal-services">
+            <rect x="0" y="1542" width="2000" height="514" fill="transparent" class="hover-area" />
+          </a>
+        </g>
 
         <!-- Layer 5: Contact (Bottom 20%) -->
-        <a href="/contact" class="logo-layer" data-label="Contact" data-color="#06b6d4" data-arrow="arrow-contact">
-          <rect x="0" y="2056" width="2000" height="514" fill="transparent" class="hover-area" />
-        </a>
+        <g class="logo-layer" data-label="Contact" data-color="#06b6d4" data-arrow="arrow-contact">
+          <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-contact)" />
+          <a href="/contact">
+            <rect x="0" y="2056" width="2000" height="514" fill="transparent" class="hover-area" />
+          </a>
+        </g>
       </svg>
 
       <!-- Enhanced Glassmorphic Label Display -->
@@ -111,8 +100,8 @@ import Layout from "@/layouts/Layout.astro";
 
     </div>
     
-    <!-- Enhanced Instructions with Fade Animation -->
-    <div class="instructions">
+    <!-- Floating Hint -->
+    <div id="floating-hint" class="floating-hint">
       <svg class="w-5 h-5 inline-block mr-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
       </svg>
@@ -152,10 +141,9 @@ import Layout from "@/layouts/Layout.astro";
   /* Glassmorphic Label */
   .glass-label {
     position: absolute;
-    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) scale(0.9);
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -163,8 +151,8 @@ import Layout from "@/layouts/Layout.astro";
     padding: 1.5rem 3rem;
     font-size: 2.5rem;
     font-weight: 800;
-    color: #1e293b;
-    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+    color: #1e293b !important;
+    text-shadow: none;
     opacity: 0;
     pointer-events: none;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -182,64 +170,61 @@ import Layout from "@/layouts/Layout.astro";
   /* Logo Layer Hover Effects - Scale on hover */
   .logo-layer {
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
     transform-origin: center;
+    transform-box: fill-box;
   }
 
   .logo-layer .hover-area {
-    transition: all 0.3s ease;
     fill: transparent;
-    stroke: none;
+    cursor: pointer;
   }
 
-  /* Scale up the hovered section */
+  /* Dim all sections when one is hovered */
+  .logo-container svg:has(.logo-layer:hover) .logo-layer {
+    filter: saturate(0.6) brightness(0.7);
+    opacity: 0.5;
+  }
+
+  /* Scale up and brighten the hovered section */
   .logo-layer:hover {
-    transform: scale(1.05);
-  }
-
-  /* Arrow Indicators Enhanced */
-  .arrow-indicator {
-    transform: translateY(10px);
-  }
-
-  .arrow-indicator.active {
+    transform: scale(1.03);
+    filter: saturate(1.2) brightness(1.1) !important;
     opacity: 1 !important;
-    transform: translateY(0);
-    animation: arrowPulse 2s ease-in-out infinite;
   }
 
-  @keyframes arrowPulse {
-    0%, 100% { 
-      transform: translateY(0);
-      opacity: 1;
-    }
-    50% { 
-      transform: translateY(-5px);
-      opacity: 0.8;
-    }
-  }
 
-  /* Instructions Styling */
-  .instructions {
-    position: relative;
-    margin-bottom: 1.5rem;
+
+  /* Floating Hint Styling */
+  .floating-hint {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: #64748b;
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
-    padding: 0.625rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 9999px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    transition: opacity 0.3s ease, transform 0.3s ease;
     animation: fadeInUp 1s ease-out 0.5s both;
+  }
+
+  .floating-hint.hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
   }
 
   /* Mobile Responsive Styles */
   @media (max-width: 768px) {
     .logo-container {
-      width: 75vw !important;
-      height: 65vh !important;
-      max-height: 70vh !important;
+      width: 80vw !important;
+      height: 75vh !important;
+      max-height: 78vh !important;
     }
 
     .glass-label {
@@ -248,17 +233,14 @@ import Layout from "@/layouts/Layout.astro";
       max-width: 85vw;
     }
 
-    .arrow-indicator {
-      display: none !important;
-    }
-
-    .instructions {
+    .floating-hint {
+      bottom: 1rem;
+      left: 1rem;
       font-size: 0.75rem;
       padding: 0.5rem 1.25rem;
-      margin-bottom: 1rem;
     }
 
-    .instructions svg {
+    .floating-hint svg {
       width: 1rem;
       height: 1rem;
     }
@@ -266,9 +248,9 @@ import Layout from "@/layouts/Layout.astro";
 
   @media (max-width: 480px) {
     .logo-container {
-      width: 85vw !important;
-      height: 60vh !important;
-      max-height: 65vh !important;
+      width: 90vw !important;
+      height: 70vh !important;
+      max-height: 73vh !important;
     }
 
     .glass-label {
@@ -277,10 +259,11 @@ import Layout from "@/layouts/Layout.astro";
       border-radius: 12px;
     }
 
-    .instructions {
+    .floating-hint {
+      bottom: 0.75rem;
+      left: 0.75rem;
       font-size: 0.688rem;
       padding: 0.5rem 1rem;
-      margin-bottom: 0.75rem;
     }
   }
 
@@ -311,29 +294,33 @@ import Layout from "@/layouts/Layout.astro";
     // Remove any existing event listeners by cloning elements
     layers.forEach(layer => {
       const color = layer.getAttribute('data-color');
-      const arrowId = layer.getAttribute('data-arrow');
-      const arrow = document.getElementById(arrowId);
       const hoverArea = layer.querySelector('.hover-area');
       
       const showLabel = () => {
         const text = layer.getAttribute('data-label');
         
+        // Hide floating hint when hovering
+        const hint = document.getElementById('floating-hint');
+        if (hint) {
+          hint.classList.add('hidden');
+        }
+        
+        // Calculate position based on the rect element
+        const rect = hoverArea as SVGRectElement;
+        if (rect && label) {
+          const y = parseFloat(rect.getAttribute('y') || '0');
+          const height = parseFloat(rect.getAttribute('height') || '0');
+          const centerY = y + (height / 2);
+          
+          // Convert SVG coordinates to percentage (2570 is the viewBox height)
+          const topPercent = (centerY / 2570) * 100;
+          (label as HTMLElement).style.top = `${topPercent}%`;
+        }
+        
         // Update label
-        if (label && labelText && text && color) {
+        if (label && labelText && text) {
           labelText.textContent = text;
           label.classList.add('active');
-          (label as HTMLElement).style.color = color;
-        }
-        
-        // Show corresponding arrow (desktop only)
-        if (arrow && !isMobile) {
-          arrow.classList.add('active');
-        }
-        
-        // Apply color to hover area for glow effect only
-        if (hoverArea && color) {
-          (hoverArea as HTMLElement).style.stroke = color;
-          (hoverArea as HTMLElement).style.color = color;
         }
       };
       
@@ -342,40 +329,50 @@ import Layout from "@/layouts/Layout.astro";
         if (label) {
           label.classList.remove('active');
         }
-        
-        // Hide arrow
-        if (arrow) {
-          arrow.classList.remove('active');
-        }
       };
       
       // Desktop hover events
       layer.addEventListener('mouseenter', showLabel);
       layer.addEventListener('mouseleave', hideLabel);
       
-      // Mobile touch events
+      // Mobile touch events - tap once to preview, tap again to navigate
       if (isMobile) {
-        layer.addEventListener('touchstart', () => {
-          // Hide all other labels first
+        const linkElement = layer.querySelector('a');
+        let hasBeenTapped = false;
+        
+        layer.addEventListener('touchstart', (e) => {
+          const currentText = labelText?.textContent;
+          const layerText = layer.getAttribute('data-label');
+          
+          // If this section is already showing (tapped once), allow navigation
+          if (hasBeenTapped && currentText === layerText) {
+            return; // Let the link navigate
+          }
+          
+          // First tap: prevent navigation and show label
+          e.preventDefault();
+          
+          // Hide all other sections
           layers.forEach(l => {
             if (l !== layer) {
-              const lLabel = l.getAttribute('data-label');
-              if (label && labelText && labelText.textContent === lLabel) {
-                hideLabel();
-              }
+              (l as any).hasBeenTapped = false;
             }
           });
-          showLabel();
-        });
-        
-        // Auto-hide label after 2 seconds on mobile
-        layer.addEventListener('touchstart', () => {
-          setTimeout(hideLabel, 2000);
+          
+          // Mark this as tapped and show label
+          hasBeenTapped = true;
+          (layer as any).hasBeenTapped = true;
+          hideLabel();
+          
+          // Small delay to ensure clean transition
+          setTimeout(() => {
+            showLabel();
+          }, 50);
         });
       }
     });
     
-    // Hide label when tapping outside on mobile
+    // Hide label when tapping outside on mobile and reset tap states
     if (isMobile) {
       document.addEventListener('touchstart', (e) => {
         const target = e.target as HTMLElement;
@@ -383,6 +380,10 @@ import Layout from "@/layouts/Layout.astro";
           if (label) {
             label.classList.remove('active');
           }
+          // Reset all tap states
+          layers.forEach(l => {
+            (l as any).hasBeenTapped = false;
+          });
         }
       });
     }
