@@ -9,12 +9,19 @@ interface Props {
     secondary: string;
     accent: string;
   };
+  canonicalUrl?: string;
+  structuredData?: Record<string, any>;
 }
 
-const { title, description, theme } = Astro.props;
+const { title, description, theme, canonicalUrl, structuredData } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout 
+  title={title} 
+  description={description}
+  canonicalUrl={canonicalUrl}
+  structuredData={structuredData}
+>
   <main class="min-h-screen">
     <slot />
   </main>

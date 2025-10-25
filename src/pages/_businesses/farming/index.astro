@@ -79,7 +79,34 @@ const testimonials = [
 <BusinessLayout
     title="Farming Services | Expert Agricultural Solutions"
     description="Professional farming services offering expertise in crop management, seasonal produce, and sustainable farming practices."
+    canonicalUrl="/farming"
     theme={theme}
+    structuredData={{
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Farming Services",
+      "description": "Professional farming services offering expertise in crop management, seasonal produce, and sustainable farming practices",
+      "provider": {
+        "@type": "Organization",
+        "name": "JIVISHGY",
+        "url": "https://jivishgy.com"
+      },
+      "serviceType": "Agricultural Services",
+      "areaServed": "Multiple regions",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Farming Services",
+        "itemListElement": services.map((service, index) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": service.title,
+            "description": service.description
+          },
+          "position": index + 1
+        }))
+      }
+    }}
 >
     <BusinessHero
         title="Expert Farming Solutions"

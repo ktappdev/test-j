@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://jivishgy.com/sitemap-index.xml
+Sitemap: https://jivishgy.com/sitemap-0.xml

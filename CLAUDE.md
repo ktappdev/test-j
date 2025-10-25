@@ -81,7 +81,6 @@ src/
 
 ### Styling System
 - **CSS Variables**: Theme customization through CSS custom properties
-- **Dark Mode**: Built-in dark mode support with class-based switching
 - **Animations**: Custom keyframe animations defined in `tailwind.config.mjs`
 - **Tailwind Config**: Extended with business-specific colors and utilities
 
@@ -101,7 +100,6 @@ src/
 - Vite alias configuration
 
 ### Tailwind Configuration
-- Dark mode support via class strategy
 - Custom animations and keyframes
 - Extended color palette with CSS variables
 - Container centering with custom breakpoints

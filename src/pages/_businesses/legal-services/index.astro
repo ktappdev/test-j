@@ -130,7 +130,38 @@ const additionalServices = [
 <BusinessLayout
   title="Auditing & Accounting Services | Jivish & Associates"
   description="Professional auditing and accounting solutions ensuring compliance, accuracy, and efficiency"
+  canonicalUrl="/legal-services"
   theme={theme}
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Jivish & Associates",
+    "description": "Professional auditing and accounting solutions ensuring compliance, accuracy, and efficiency",
+    "url": "https://jivishgy.com/legal-services",
+    "serviceType": "Legal and Accounting Services",
+    "areaServed": "Georgetown, Guyana",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Lot 6 Church Street, Company Path, Cummingsburg",
+      "addressLocality": "Georgetown",
+      "addressCountry": "Guyana"
+    },
+    "telephone": "+592 502 7145",
+    "email": "jpsoffice@jivishgy.com",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Legal and Accounting Services",
+      "itemListElement": [...auditServices, ...accountingServices, ...additionalServices].map((service, index) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": service.title,
+          "description": service.description
+        },
+        "position": index + 1
+      }))
+    }
+  }}
 >
   <BusinessHeroAstro
     title="Auditing & Accounting Services"

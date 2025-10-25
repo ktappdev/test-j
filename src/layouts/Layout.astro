@@ -9,6 +9,8 @@ interface Props {
 	description?: string;
 	ogImage?: string;
 	backgroundImage?: string; // optional page-wide background image
+	canonicalUrl?: string;
+	structuredData?: Record<string, any>;
 }
 
 const {
@@ -16,7 +18,23 @@ const {
 	description = "Multi-business website with Farming, Real Estate, and Legal Services",
 	ogImage = "/images/image_31.jpeg",
 	backgroundImage,
+	canonicalUrl,
+	structuredData,
 } = Astro.props as Props;
+
+const siteUrl = 'https://jivishgy.com';
+const currentUrl = canonicalUrl ? `${siteUrl}${canonicalUrl}` : Astro.url.href;
+
+// Default structured data for the organization
+const defaultStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "JIVISHGY",
+  "url": siteUrl,
+  "logo": `${siteUrl}/logo.svg`,
+  "description": "Multi-business corporation offering Farming, Real Estate, and Legal Services",
+  "sameAs": []
+};
 ---
 
 <!doctype html>
@@ -26,17 +44,33 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={currentUrl} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{propTitle}</title>
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={currentUrl} />
 		<meta property="og:title" content={propTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:site_name" content="JIVISHGY" />
+		
+		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={currentUrl} />
 		<meta name="twitter:title" content={propTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		
+		<!-- Additional Meta Tags -->
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#1e293b" />
+		
 		<ViewTransitions />
+		
+		<!-- Structured Data -->
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData || defaultStructuredData)} />
 	</head>
 	<body class={backgroundImage ? "min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed" : "min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative"} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
 		<!-- Corporate overlay for sophisticated depth -->

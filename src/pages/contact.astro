@@ -5,7 +5,32 @@ import Reveal from "../components/islands/Reveal";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 ---
 
-<Layout title="Contact Us | Javid Site" description="Contact our team for inquiries, quotes, and support. We respond quickly and are here to help." ogImage="/images/image_5.png">
+<Layout 
+  title="Contact Us | JIVISHGY - Get In Touch" 
+  description="Contact JIVISHGY for inquiries about farming, real estate, and legal services. We respond quickly and are here to help with all your business needs." 
+  ogImage="/images/image_5.png"
+  canonicalUrl="/contact"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact JIVISHGY",
+    "description": "Contact JIVISHGY for inquiries about farming, real estate, and legal services",
+    "url": "https://jivishgy.com/contact",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "JIVISHGY",
+      "telephone": "+592 502 7145",
+      "email": "jpsoffice@jivishgy.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lot 6 Church Street, Company Path, Cummingsburg",
+        "addressLocality": "Georgetown",
+        "addressCountry": "Guyana"
+      },
+      "url": "https://jivishgy.com"
+    }
+  }}
+>
     <main>
         <section class="relative overflow-hidden">
             <div class="absolute inset-0">

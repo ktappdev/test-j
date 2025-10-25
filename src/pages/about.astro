@@ -3,7 +3,30 @@ import Layout from "../layouts/Layout.astro";
 import Reveal from "../components/islands/Reveal";
 ---
 
-<Layout title="About | Our Mission & Team" description="We deliver practical, high-quality services across multiple verticals with a client-first approach." ogImage="/images/image_29.jpeg">
+<Layout 
+  title="About Us | JIVISHGY - Our Mission & Team" 
+  description="Learn about JIVISHGY's mission to deliver practical, high-quality services across farming, real estate, and legal services with a client-first approach." 
+  ogImage="/images/image_29.jpeg"
+  canonicalUrl="/about"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About JIVISHGY",
+    "description": "Learn about JIVISHGY's mission to deliver practical, high-quality services across farming, real estate, and legal services with a client-first approach",
+    "url": "https://jivishgy.com/about",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "JIVISHGY",
+      "description": "Multi-business corporation offering Farming, Real Estate, and Legal Services",
+      "url": "https://jivishgy.com",
+      "foundingDate": "2025",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "value": "10+"
+      }
+    }
+  }}
+>
   <section class="relative overflow-hidden">
     <div class="absolute inset-0">
       <img src="/images/image_29.jpeg" alt="Team background" class="w-full h-[320px] md:h-[420px] object-cover" />

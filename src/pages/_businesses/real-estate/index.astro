@@ -117,7 +117,30 @@ const emailjsConfig: EmailJSConfig = {
 <BusinessLayout
     title="Real Estate Services | Expert Property Solutions"
     description="Professional real estate services offering expertise in property listings, market analysis, and property management."
+    canonicalUrl="/real-estate"
     theme={theme}
+    structuredData={{
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "JIVISHGY Real Estate Services",
+      "description": "Professional real estate services offering expertise in property listings, market analysis, and property management",
+      "url": "https://jivishgy.com/real-estate",
+      "serviceType": "Real Estate Services",
+      "areaServed": "Multiple regions",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Real Estate Services",
+        "itemListElement": services.map((service, index) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": service.title,
+            "description": service.description
+          },
+          "position": index + 1
+        }))
+      }
+    }}
 >
     <BusinessHero
         title="Expert Real Estate Solutions"
