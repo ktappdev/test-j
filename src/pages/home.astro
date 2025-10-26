@@ -3,19 +3,31 @@ import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout 
-  title="Home | Corporate Solutions Group"
-  description="JIVISHGY offers comprehensive business solutions across Farming, Real Estate, and Legal Services. Discover our expert team and professional services."
+  title="JIVISHGY | Farming, Real Estate & Accounting Services in Guyana"
+  description="JIVISHGY offers comprehensive business solutions in Guyana: fresh produce farming (bora, okra, callaloo), professional real estate services, and expert auditing & accounting. Serving Georgetown and communities nationwide."
   canonicalUrl="/"
+  keywords="Guyana farming, fresh produce Guyana, real estate Guyana, accounting services Guyana, Georgetown businesses, bora vegetables, professional accounting, property sales Guyana, JIVISHGY"
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "JIVISHGY",
     "url": "https://jivishgy.com",
-    "description": "Multi-business corporation offering Farming, Real Estate, and Legal Services",
+    "description": "Multi-business corporation offering Farming, Real Estate, and Professional Accounting Services in Guyana",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://jivishgy.com/search?q={search_term_string}",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://jivishgy.com/search?q={search_term_string}"
+      },
       "query-input": "required name=search_term_string"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "JIVISHGY",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jivishgy.com/logo.svg"
+      }
     }
   }}
 >

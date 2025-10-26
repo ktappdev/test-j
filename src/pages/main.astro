@@ -8,7 +8,85 @@ import Footer from "../components/Footer.astro";
 import Reveal from "../components/islands/Reveal";
 ---
 
-<Layout title="Corporate Solutions Group | Enterprise Services" description="Multi-business services with polished experiences across Farming, Real Estate, and Professional Services." ogImage="/images/image_31.jpeg">
+<Layout 
+  title="JIVISHGY | Multi-Business Services in Guyana - Farming, Real Estate & Accounting" 
+  description="JIVISHGY provides comprehensive business solutions in Guyana: fresh produce farming, professional real estate services, and expert auditing & accounting. Trusted by communities across Georgetown and beyond." 
+  ogImage="/images/image_31.jpeg"
+  canonicalUrl="/main"
+  keywords="JIVISHGY services, Guyana business solutions, multi-business Guyana, Georgetown services, farming real estate accounting, comprehensive business services, Guyana enterprises"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JIVISHGY",
+    "url": "https://jivishgy.com",
+    "logo": "https://jivishgy.com/logo.svg",
+    "description": "Multi-business corporation offering Farming, Real Estate, and Professional Accounting Services in Guyana",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Georgetown",
+      "addressCountry": "Guyana"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+592 624 2311",
+        "contactType": "Customer Service",
+        "areaServed": "GY",
+        "availableLanguage": "en"
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+592 502 7145",
+        "contactType": "Professional Services",
+        "areaServed": "GY",
+        "availableLanguage": "en"
+      }
+    ],
+    "sameAs": ["http://www.jivishgy.com"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Business Services",
+      "itemListElement": [
+        {
+          "@type": "OfferCatalog",
+          "name": "Farming Services",
+          "itemListElement": {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fresh Produce",
+              "description": "Fresh Guyanese vegetables including bora, okra, callaloo, and eggplant"
+            }
+          }
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Real Estate Services",
+          "itemListElement": {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Real Estate",
+              "description": "Buy, sell, and rent residential and commercial properties in Guyana"
+            }
+          }
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Professional Services",
+          "itemListElement": {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Auditing & Accounting",
+              "description": "Professional auditing and accounting services with 25+ years of expertise"
+            }
+          }
+        }
+      ]
+    }
+  }}
+>
     <main>
         <BusinessHeroCarousel
             client:load

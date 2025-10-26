@@ -11,9 +11,10 @@ interface Props {
   };
   canonicalUrl?: string;
   structuredData?: Record<string, any>;
+  keywords?: string;
 }
 
-const { title, description, theme, canonicalUrl, structuredData } = Astro.props;
+const { title, description, theme, canonicalUrl, structuredData, keywords } = Astro.props;
 ---
 
 <Layout 
@@ -21,6 +22,7 @@ const { title, description, theme, canonicalUrl, structuredData } = Astro.props;
   description={description}
   canonicalUrl={canonicalUrl}
   structuredData={structuredData}
+  keywords={keywords}
 >
   <main class="min-h-screen">
     <slot />

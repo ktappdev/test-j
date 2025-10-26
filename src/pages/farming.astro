@@ -6,7 +6,72 @@ import StatsCounter from "../components/islands/StatsCounter";
 import FarmingGallery from "../components/sections/FarmingGallery";
 ---
 
-<Layout title="Guyanese Farming | Fresh Bora, Cassava, Dairy & Beef" description="Fresh Guyanese produce (bora, cassava) and pasture-raised dairy & beef. Wholesale and retail orders welcome." ogImage="/images/farming.jpg" backgroundImage="/images/farming/farming-bg-lg.jpg">
+<Layout 
+  title="Guyanese Farming | Fresh Bora, Okra, Callaloo & Eggplant" 
+  description="Fresh Guyanese vegetables including bora (long beans), okra, callaloo, and eggplant. Wholesale and retail orders available. Contact us for bulk pricing and delivery." 
+  ogImage="/images/farming.jpg" 
+  backgroundImage="/images/farming/farming-bg-lg.jpg"
+  canonicalUrl="/farming"
+  keywords="Guyana farming, fresh vegetables Guyana, bora long beans, okra Guyana, callaloo, eggplant, wholesale vegetables, Georgetown produce, fresh produce delivery, Guyanese vegetables"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "JIVISHGY Farming",
+    "image": "https://jivishgy.com/images/farming.jpg",
+    "description": "Fresh Guyanese vegetables including bora (long beans), okra, callaloo, and eggplant. Wholesale and retail orders available.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Georgetown",
+      "addressCountry": "Guyana"
+    },
+    "url": "https://jivishgy.com/farming",
+    "telephone": "+592 624 2311",
+    "priceRange": "$$",
+    "openingHours": "Mo-Sa 08:00-17:00",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Guyana"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Fresh Vegetables",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Bora (Long Beans)",
+            "description": "Fresh, long, and crisp. Perfect for stir-fries and traditional Guyanese dishes."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Callaloo",
+            "description": "Nutritious leafy greens packed with vitamins. Ideal for soups and stews."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Okra",
+            "description": "Fresh, tender okra pods perfect for frying, stews, and soups."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Eggplant",
+            "description": "Fresh, glossy eggplants perfect for curries, grilling, and roasting."
+          }
+        }
+      ]
+    }
+  }}
+>
   <main>
     <!-- Hero -->
     <section class="relative overflow-hidden">

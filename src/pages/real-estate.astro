@@ -6,7 +6,36 @@ import ListingGalleryModal from "../components/real-estate/ListingGalleryModal";
 import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.astro";
 ---
 
-<Layout title="Real Estate | Buy • Sell • Rent" description="Local expertise to buy, sell, or rent with confidence. Explore listings, neighborhoods, and contact our team." ogImage="/images/living-room.jpg" backgroundImage="/images/lighthouse.png">
+<Layout 
+  title="Real Estate in Guyana | Buy, Sell & Rent Properties" 
+  description="Professional real estate services in Guyana. Buy, sell, or rent residential and commercial properties with expert guidance. Browse listings and contact our experienced real estate team today." 
+  ogImage="/images/living-room.jpg" 
+  backgroundImage="/images/lighthouse.png"
+  canonicalUrl="/real-estate"
+  keywords="Guyana real estate, property for sale Guyana, Georgetown real estate, houses for rent Guyana, commercial property Guyana, real estate agent, property listings, buy property Guyana, sell property Guyana"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "JIVISHGY Real Estate",
+    "image": "https://jivishgy.com/images/living-room.jpg",
+    "description": "Professional real estate services in Guyana. Buy, sell, or rent residential and commercial properties with expert guidance.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Georgetown",
+      "addressCountry": "Guyana"
+    },
+    "url": "https://jivishgy.com/real-estate",
+    "telephone": "+592 624 2311",
+    "priceRange": "$$$",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Guyana"
+    },
+    "serviceType": ["Residential Real Estate", "Commercial Real Estate", "Property Management", "Real Estate Consultation"],
+    "openingHours": "Mo-Fr 09:00-17:00",
+    "sameAs": []
+  }}
+>
   <main>
     <!-- Hero -->
     <section class="relative overflow-hidden">

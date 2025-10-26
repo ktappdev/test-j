@@ -3,9 +3,32 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-  title="About Us | JIVISHGY"
-  description="Discover the mission that guides JIVISHGY."
+  title="About JIVISHGY | Our Mission & Values in Guyana"
+  description="Learn about JIVISHGY's mission to empower communities in Guyana through dependable services in farming, real estate, and professional accounting. Committed to accessibility, relationships, and meaningful opportunities."
   canonicalUrl="/about"
+  keywords="about JIVISHGY, Guyana business, mission values, community services Guyana, Georgetown businesses, Vishwamint Ramnarine, multi-business corporation"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About JIVISHGY",
+    "description": "JIVISHGY exists to empower communities by delivering dependable, human-centered services across farming, real estate, and legal support.",
+    "url": "https://jivishgy.com/about",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "JIVISHGY",
+      "url": "https://jivishgy.com",
+      "description": "Multi-business corporation serving communities in Guyana through farming, real estate, and professional accounting services.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Georgetown",
+        "addressCountry": "Guyana"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Vishwamint Ramnarine"
+      }
+    }
+  }}
 >
   <main class="container mx-auto px-4 py-24 text-center">
     <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Our Mission</h1>

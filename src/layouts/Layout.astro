@@ -11,6 +11,7 @@ interface Props {
 	backgroundImage?: string; // optional page-wide background image
 	canonicalUrl?: string;
 	structuredData?: Record<string, any>;
+	keywords?: string;
 }
 
 const {
@@ -20,10 +21,13 @@ const {
 	backgroundImage,
 	canonicalUrl,
 	structuredData,
+	keywords,
 } = Astro.props as Props;
 
 const siteUrl = 'https://jivishgy.com';
 const currentUrl = canonicalUrl ? `${siteUrl}${canonicalUrl}` : Astro.url.href;
+// Ensure OG image is absolute URL
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
 // Default structured data for the organization
 const defaultStructuredData = {
@@ -43,9 +47,13 @@ const defaultStructuredData = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
+		{keywords && <meta name="keywords" content={keywords} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={currentUrl} />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="author" content="JIVISHGY" />
+		<meta name="geo.region" content="GY" />
+		<meta name="geo.placename" content="Georgetown, Guyana" />
 		<title>{propTitle}</title>
 		
 		<!-- Open Graph / Facebook -->
@@ -53,15 +61,18 @@ const defaultStructuredData = {
 		<meta property="og:url" content={currentUrl} />
 		<meta property="og:title" content={propTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogImage} />
+		<meta property="og:image" content={absoluteOgImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:site_name" content="JIVISHGY" />
+		<meta property="og:locale" content="en_US" />
 		
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={currentUrl} />
 		<meta name="twitter:title" content={propTitle} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image" content={absoluteOgImage} />
 		
 		<!-- Additional Meta Tags -->
 		<meta name="robots" content="index, follow" />
