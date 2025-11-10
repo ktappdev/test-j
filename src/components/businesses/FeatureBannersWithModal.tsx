@@ -87,7 +87,7 @@ const FeatureBannersWithModal: React.FC = () => {
         </div>
 
         {/* Banner 3 - CSR */}
-        <div className="relative overflow-hidden rounded-xl shadow-xl bg-gradient-to-br from-emerald-700 to-green-800 hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 col-span-1 sm:col-span-2 min-[1920px]:col-span-1">
+        <div className="relative overflow-hidden rounded-xl shadow-xl bg-gradient-to-br from-emerald-700 to-green-800 hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-1 col-span-1 sm:col-span-2 min-[1920px]:col-span-1 sm:hidden">
           <img
             src="/images/csr.jpg"
             alt="Group CSR"
