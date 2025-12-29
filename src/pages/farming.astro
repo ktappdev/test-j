@@ -4,6 +4,7 @@ import ContactForm from "../components/businesses/ContactForm";
 import Reveal from "../components/islands/Reveal";
 import StatsCounter from "../components/islands/StatsCounter";
 import FarmingGallery from "../components/sections/FarmingGallery";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
 ---
 
 <Layout 
@@ -87,9 +88,7 @@ Freshly grown bora, okra, callaloo and eggplant. Wholesale and retail orders wel
           <a href="#produce" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20 transition-colors">
             See What We Grow
           </a>
-          <a href="https://wa.me/5926242311?text=I%20want%20to%20order%20bora%2C%20cassava%2C%20milk%2C%20or%20beef" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold transition-colors">
-            WhatsApp Us
-          </a>
+          <WhatsAppLink message="I want to order bora, cassava, milk, or beef" />
         </div>
       </div>
     </section>

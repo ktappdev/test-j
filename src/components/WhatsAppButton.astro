@@ -1,5 +1,5 @@
 ---
-const phone = '5925027145';
+const phone = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '5925027145';
 const href = `https://wa.me/${phone}?text=${encodeURIComponent('Hello! I would like to learn more.')}`;
 ---
 

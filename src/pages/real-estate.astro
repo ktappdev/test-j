@@ -4,6 +4,7 @@ import ContactForm from "../components/businesses/ContactForm";
 import Reveal from "../components/islands/Reveal";
 import ListingGalleryModal from "../components/real-estate/ListingGalleryModal";
 import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.astro";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
 ---
 
 <Layout 
@@ -51,9 +52,7 @@ import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.ast
           <a href="#featured-video" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20 transition-colors">
             View Featured Properties
           </a>
-          <a href="https://wa.me/5926242311?text=I%20want%20to%20buy%2C%20sell%2C%20or%20rent%20property" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-semibold transition-colors">
-            WhatsApp Us
-          </a>
+          <WhatsAppLink message="I want to buy, sell, or rent property" variant="blue" />
         </div>
       </div>
     </section>
@@ -88,7 +87,7 @@ import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.ast
       <div class="container mx-auto px-4">
         <h2 class="text-3xl font-bold text-center mb-8 text-white drop-shadow-lg">Get in Touch</h2>
         
-        <div class="max-w-2xl mx-auto bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+        <div class="max-w-2xl mx-auto bg-slate-900/70 backdrop-blur-sm rounded-xl p-6 border border-white/10">
           <ContactForm 
             client:load
             serviceType="real-estate" 

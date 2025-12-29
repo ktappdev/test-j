@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
 import Reveal from "../components/islands/Reveal";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
 ---
 
 <Layout 
@@ -44,9 +45,9 @@ import Reveal from "../components/islands/Reveal";
                     We'd love to hear from you. Get in touch for any inquiries or assistance.
                 </p>
                 <div class="mt-8">
-                    <a href="https://wa.me/5925027145?text=Hello%2C%20I%27d%20like%20to%20chat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold transition-colors">
+                    <WhatsAppLink message="Hello, I'd like to chat">
                         Chat on WhatsApp
-                    </a>
+                    </WhatsAppLink>
                 </div>
             </div>
         </section>
