@@ -89,7 +89,14 @@ import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.ast
         <h2 class="text-3xl font-bold text-center mb-8 text-white drop-shadow-lg">Get in Touch</h2>
         
         <div class="max-w-2xl mx-auto bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
-          <ContactForm serviceType="real-estate" theme={{ primary: '#1d4ed8', secondary: '#2563eb', accent: '#3b82f6' }} />
+          <ContactForm 
+            client:load
+            serviceType="real-estate" 
+            serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
+            templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
+            publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
+            theme={{ accent: '#3b82f6' }} 
+          />
         </div>
       </div>
     </section>

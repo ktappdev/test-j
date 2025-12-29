@@ -1,99 +1,29 @@
 ---
-import BusinessLayout from "../layouts/BusinessLayout.astro";
-import BusinessHero from "../components/businesses/BusinessHero";
-import ServiceCard from "../components/businesses/ServiceCard.astro";
+import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
+import Reveal from "../components/islands/Reveal";
 
-const theme = {
-  primary: "#1a1a1a",
-  secondary: "#4a4a4a",
-  accent: "#808080",
-};
-
-const auditServices = [
+const services = [
   {
-    title: "Assurance Services",
-    description: "Comprehensive audits to ensure financial accuracy and regulatory adherence",
-    icon: "shield-check"
+    title: "Auditing",
+    description: "Comprehensive assurance and non-assurance services",
   },
   {
-    title: "Non-Assurance Services",
-    description: "Reviews and advisory to support business objectives",
-    icon: "clipboard-list"
+    title: "Accounting",
+    description: "Financial reporting, budgeting, and system design",
   },
   {
-    title: "Quality Control",
-    description: "Highest standards validated by ACCA reviews for ICAG",
-    icon: "star"
+    title: "Tax Advisory",
+    description: "Compliance and strategic tax planning",
   },
-  {
-    title: "Industry Expertise",
-    description: "Serving manufacturing, trading, construction, medical, schools, extractive industries, and airlines",
-    icon: "building"
-  }
-];
-
-const accountingServices = [
-  {
-    title: "System Design & Implementation",
-    description: "Custom accounting systems to streamline financial processes",
-    icon: "settings"
-  },
-  {
-    title: "Data Entry & Management",
-    description: "Accurate recording of financial transactions",
-    icon: "database"
-  },
-  {
-    title: "Budgeting & MIS Reports",
-    description: "Tools for effective financial planning and decision-making",
-    icon: "trending-up"
-  },
-  {
-    title: "IFRS Financial Reporting",
-    description: "Compliant and transparent financial statements",
-    icon: "file-text"
-  },
-  {
-    title: "Financial Analysis",
-    description: "Detailed insights including ageing reports",
-    icon: "bar-chart"
-  },
-  {
-    title: "Asset Accounting",
-    description: "Fixed Assets Register, depreciation, and amortization",
-    icon: "package"
-  }
-];
-
-const whyChooseUs = [
-  {
-    title: "Experienced Leadership",
-    description: "25+ years expertise from Vishwamint Ramnarine, Chartered Accountant",
-    icon: "award"
-  },
-  {
-    title: "Professional Team",
-    description: "Energetic, trained professionals ensuring prompt service",
-    icon: "users"
-  },
-  {
-    title: "Technology-Driven",
-    description: "Secure networked systems with backups and zero downtime",
-    icon: "cpu"
-  },
-  {
-    title: "Client-Centric Approach",
-    description: "Long-term relationships through personalized solutions",
-    icon: "heart"
-  }
 ];
 ---
 
-<BusinessLayout
-  title="Professional Auditing & Accounting Services | Jivish & Associates - Guyana"
-  description="Expert auditing and accounting services in Guyana with 25+ years of experience. ACCA-reviewed quality assurance, IFRS financial reporting, and comprehensive accounting solutions for businesses. Serving manufacturing, trading, construction, medical, and more."
-  theme={theme}
+<Layout 
+  title="Professional Auditing & Accounting Services | Jivish & Associates - Guyana" 
+  description="Expert auditing and accounting services in Guyana with 25+ years of experience. ACCA-reviewed quality assurance, IFRS financial reporting, and comprehensive accounting solutions for businesses." 
+  ogImage="/images/accounting.webp" 
+  backgroundImage="/images/accounting.webp"
   canonicalUrl="/legal-services"
   keywords="auditing services Guyana, accounting Guyana, chartered accountant, IFRS reporting, financial audits, tax services Guyana, Georgetown accounting, business accounting, professional auditor, ACCA certified"
   structuredData={{
@@ -101,8 +31,8 @@ const whyChooseUs = [
     "@type": "ProfessionalService",
     "name": "Jivish & Associates - Auditing & Accounting Services",
     "alternateName": "JIVISHGY Legal Services",
-    "image": "https://jivishgy.com/images/auditing-hero.jpg",
-    "description": "Professional auditing and accounting services with 25+ years of expertise. Assurance services, IFRS financial reporting, and comprehensive accounting solutions.",
+    "image": "https://jivishgy.com/images/accounting.webp",
+    "description": "Professional auditing and accounting services with 25+ years of expertise.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Lot 6 Church Street, Company Path, Cummingsburg",
@@ -117,89 +47,70 @@ const whyChooseUs = [
       "@type": "Country",
       "name": "Guyana"
     },
-    "serviceType": [
-      "Auditing Services", 
-      "Accounting Services", 
-      "Financial Reporting", 
-      "Tax Consultation",
-      "IFRS Compliance",
-      "Management Information Systems"
-    ],
+    "serviceType": ["Auditing Services", "Accounting Services", "Tax Advisory"],
     "openingHours": "Mo-Fr 09:00-17:00",
-    "founder": {
-      "@type": "Person",
-      "name": "Vishwamint Ramnarine",
-      "jobTitle": "Chartered Accountant"
-    },
     "sameAs": ["http://www.jivishgy.com"]
   }}
 >
-  <BusinessHero
-    title="Auditing & Accounting Services"
-    subtitle="Ensuring compliance, accuracy and efficiency for your business"
-    backgroundImage="/images/auditing-hero.jpg"
-    theme={theme}
-  />
-
-  <section class="business-section">
-    <div class="business-container">
-      <h2 class="business-heading">Audit Services</h2>
-      <p class="mb-6 text-lg">Delivering assurance and non-assurance support backed by 25+ years of expertise</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {auditServices.map((service) => (
-          <ServiceCard
-            title={service.title}
-            description={service.description}
-            icon={service.icon}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="business-section bg-gray-50">
-    <div class="business-container">
-      <h2 class="business-heading">Accounting Services</h2>
-      <p class="mb-6 text-lg">End-to-end accounting solutions from system design to financial reporting</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {accountingServices.map((service) => (
-          <ServiceCard
-            title={service.title}
-            description={service.description}
-            icon={service.icon}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="business-section">
-    <div class="business-container">
-      <h2 class="business-heading">Why Choose Us</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {whyChooseUs.map((feature) => (
-          <ServiceCard
-            title={feature.title}
-            description={feature.description}
-            icon={feature.icon}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="business-section bg-gray-50">
-    <div class="business-container">
-      <h2 class="business-heading">Contact Us</h2>
-      <div class="max-w-2xl mx-auto">
-        <ContactForm serviceType="legal" theme={theme} />
-        <div class="mt-6 text-center">
-          <p>Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
-          <p class="mt-2">Phone: +592 502 7145 | Email: jpsoffice@jivishgy.com</p>
-          <p class="mt-2">Website: <a href="http://www.jivishgy.com" class="text-blue-600">www.jivishgy.com</a></p>
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/50 to-transparent"></div>
+      <div class="relative container mx-auto px-4 py-24 md:py-32 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg">
+          Auditing & Accounting
+        </h1>
+        <p class="mt-4 text-lg md:text-xl text-slate-200 max-w-2xl mx-auto">
+          25+ years of trusted financial expertise in Guyana
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="#services" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20 transition-colors">
+            Our Services
+          </a>
+          <a href="https://wa.me/5925027145?text=I%20need%20auditing%20or%20accounting%20services" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+            WhatsApp Us
+          </a>
         </div>
       </div>
-    </div>
-  </section>
-</BusinessLayout>
-]]>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-16 bg-transparent">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-6">
+          {services.map((service, index) => (
+            <Reveal client:visible delayMs={index * 120}>
+              <div class="group bg-slate-900/70 backdrop-blur-sm border border-white/10 rounded-xl p-8 hover:bg-slate-800/70 transition-all h-full text-center">
+                <h3 class="text-2xl font-bold text-white">{service.title}</h3>
+                <p class="mt-3 text-slate-300">{service.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-transparent">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 text-white drop-shadow-lg">Get in Touch</h2>
+        
+        <div class="max-w-2xl mx-auto bg-slate-900/70 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+          <ContactForm 
+            client:load
+            serviceType="legal" 
+            serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
+            templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
+            publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
+            theme={{ accent: '#6b7280' }} 
+          />
+          
+          <div class="mt-6 text-center text-slate-200">
+            <p>Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
+            <p class="mt-2">Phone: +592 502 7145 | Email: jpsoffice@jivishgy.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

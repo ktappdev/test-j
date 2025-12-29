@@ -84,6 +84,8 @@ const defaultStructuredData = {
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData || defaultStructuredData)} />
 	</head>
 	<body class={backgroundImage ? "min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed" : "min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative"} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
+		<!-- Dark overlay for background images -->
+		<div class={backgroundImage ? "fixed inset-0 bg-black/40 pointer-events-none" : "hidden"}></div>
 		<!-- Corporate overlay for sophisticated depth -->
 		<div class={backgroundImage ? "hidden" : "absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"}></div>
 		<!-- Subtle texture overlay -->
