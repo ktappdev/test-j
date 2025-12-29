@@ -303,8 +303,16 @@ import Layout from "@/layouts/Layout.astro";
     const layers = document.querySelectorAll('.logo-layer');
     const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     
-    // Remove any existing event listeners by cloning elements
+    // Clone layers to remove old event listeners
     layers.forEach(layer => {
+      const clone = layer.cloneNode(true) as Element;
+      layer.parentNode?.replaceChild(clone, layer);
+    });
+    
+    // Re-query after cloning
+    const freshLayers = document.querySelectorAll('.logo-layer');
+    
+    freshLayers.forEach(layer => {
       const color = layer.getAttribute('data-color');
       const hoverArea = layer.querySelector('.hover-area');
       
@@ -386,29 +394,33 @@ import Layout from "@/layouts/Layout.astro";
     
     // Hide label when tapping outside on mobile and reset tap states
     if (isMobile) {
-      document.addEventListener('touchstart', (e) => {
+      // Remove old listener by using a named function stored on window
+      if ((window as any).__outsideTouchHandler) {
+        document.removeEventListener('touchstart', (window as any).__outsideTouchHandler);
+      }
+      
+      (window as any).__outsideTouchHandler = (e: TouchEvent) => {
         const target = e.target as HTMLElement;
         if (!target.closest('.logo-layer')) {
           if (label) {
             label.classList.remove('active');
           }
           // Reset all tap states
-          layers.forEach(l => {
+          freshLayers.forEach(l => {
             (l as any).hasBeenTapped = false;
           });
         }
-      });
+      };
+      
+      document.addEventListener('touchstart', (window as any).__outsideTouchHandler);
     }
   }
   
   // Initialize on page load
   initializeHoverEffects();
   
-  // Re-initialize when navigating back with browser back button (from cache)
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      // Page was restored from cache, re-initialize
-      initializeHoverEffects();
-    }
+  // Re-initialize when navigating with Astro View Transitions
+  document.addEventListener('astro:page-load', () => {
+    initializeHoverEffects();
   });
 </script>
