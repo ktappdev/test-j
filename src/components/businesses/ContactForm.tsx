@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "react-hook-form";
 
 interface ContactFormProps {
-    serviceType: 'farming' | 'real-estate' | 'legal' | 'general';
+    serviceType: 'farming' | 'real-estate' | 'legal' | 'general' | 'tax';
     serviceId: string;
     templateId: string;
     publicKey: string;

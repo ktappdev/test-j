@@ -4,6 +4,7 @@ import ContactForm from "../components/businesses/ContactForm";
 import Reveal from "../components/islands/Reveal";
 import ListingGalleryModal from "../components/real-estate/ListingGalleryModal";
 import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.astro";
+import BusinessHeroCarousel from "../components/businesses/BusinessHeroCarousel.tsx";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
 ---
 
@@ -57,6 +58,17 @@ import WhatsAppLink from "../components/WhatsAppLink.astro";
       </div>
     </section>
 
+        <BusinessHeroCarousel
+            client:load
+            images={[
+                // "/images/image_2.jpeg",
+                "/images/living-room.jpg",
+              "/images/real-estate/bathroom1.jpeg",
+                "/images/real-estate/bathroom2.jpeg",
+                "/images/real-estate/bed1.jpeg",
+                "/images/real-estate/bed2.jpeg",
+            ]}
+        />
 
     <!-- Featured Video -->
     <section id="featured-video" class="py-16 bg-transparent">

@@ -28,7 +28,10 @@ const BusinessDropdown: React.FC<BusinessDropdownProps> = ({ className }) => {
                     <a href="/real-estate">Real Estate</a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                    <a href="/legal-services">Legal Services</a>
+                    <a href="/auditing">Auditing &amp; Accounting</a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <a href="/tax">Tax</a>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

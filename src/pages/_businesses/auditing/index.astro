@@ -130,14 +130,14 @@ const additionalServices = [
 <BusinessLayout
   title="Auditing & Accounting Services | Jivish & Associates"
   description="Professional auditing and accounting solutions ensuring compliance, accuracy, and efficiency"
-  canonicalUrl="/legal-services"
+  canonicalUrl="/auditing"
   theme={theme}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "LegalService",
     "name": "Jivish & Associates",
     "description": "Professional auditing and accounting solutions ensuring compliance, accuracy, and efficiency",
-    "url": "https://jivishgy.com/legal-services",
+    "url": "https://jivishgy.com/auditing",
     "serviceType": "Legal and Accounting Services",
     "areaServed": "Georgetown, Guyana",
     "address": {
@@ -266,7 +266,13 @@ const additionalServices = [
     <div class="business-container">
       <h2 class="business-heading">Contact Us</h2>
       <div class="max-w-2xl mx-auto">
-        <ContactForm serviceType="legal" theme={theme} />
+        <ContactForm
+          serviceType="legal"
+          serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
+          templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
+          publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
+          theme={theme}
+        />
         <div class="mt-6 text-center">
           <p>Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
           <p class="mt-2">Phone: +592 502 7145 | Email: jpsoffice@jivishgy.com</p>

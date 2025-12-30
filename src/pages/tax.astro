@@ -1,0 +1,179 @@
+---
+import BusinessLayout from "../layouts/BusinessLayout.astro";
+import ServiceCard from "../components/businesses/ServiceCard.astro";
+import ContactForm from "../components/businesses/ContactForm";
+
+const theme = {
+  primary: "#1E1B4B", // Indigo
+  secondary: "#312E81", // Deep indigo
+  accent: "#6366F1", // Indigo accent
+};
+
+const taxServices = [
+  {
+    title: "Tax Planning and Consultancy",
+    description: "Tax Planning and Consultancy",
+    icon: "lightbulb",
+  },
+  {
+    title: "Tax Administration",
+    description: "Tax Administration including preparation and submission of Tax Returns for Corporate and individuals.",
+    icon: "file-alt",
+  },
+  {
+    title: "Income Tax Liaison",
+    description: "Liaison with the Income tax department for audits, assessments, objections, obtaining refunds etc.",
+    icon: "comments-dollar",
+  },
+  {
+    title: "VAT Registration, Consulting, and Advisory",
+    description: "VAT registration, Consulting, and Advisory Services",
+    icon: "file-signature",
+  },
+  {
+    title: "Return Filing and Compliance",
+    description: "Return Filing and Compliance Services in VAT, PAYE",
+    icon: "clipboard-check",
+  },
+  {
+    title: "NIS Returns and Compliances",
+    description: "NIS returns and compliances.",
+    icon: "id-card",
+  },
+  {
+    title: "Obtaining Compliance",
+    description: "Obtaining Compliance.",
+    icon: "check-circle",
+  },
+];
+
+const consultingServices = [
+  {
+    title: "Start-up advisory.",
+    description: "Start-up advisory.",
+    icon: "briefcase",
+  },
+  {
+    title: "Design and Implementation of Accounting and Costing.",
+    description: "Design and Implementation of Accounting and Costing.",
+    icon: "cog",
+  },
+  {
+    title: "Management Services and Risk Analysis.",
+    description: "Management Services and Risk Analysis.",
+    icon: "chart-line",
+  },
+  {
+    title: "Tax Planning.",
+    description: "Tax Planning.",
+    icon: "lightbulb",
+  },
+  {
+    title: "Consulting and Advice on PAYE/VAT etc",
+    description: "Consulting and Advice on PAYE/VAT etc",
+    icon: "file-signature",
+  },
+  {
+    title: "Assistance in application for financing.",
+    description: "Assistance in application for financing.",
+    icon: "hand-holding-usd",
+  },
+];
+---
+
+<BusinessLayout
+  title="Tax Services | Planning, Compliance & Advisory"
+  description="Tax Planning and Consultancy; Tax Administration including preparation and submission of Tax Returns for Corporate and individuals; Liaison with the Income tax department for audits, assessments, objections, obtaining refunds; VAT registration, Consulting, and Advisory Services; Return Filing and Compliance Services in VAT, PAYE; NIS returns and compliances; Obtaining Compliance; Consulting and business outsourcing services including Financial Services, Payroll Services, Creditor Payments, Debt Collection, Start-up advisory, Design and Implementation of Accounting and Costing, Management Services and Risk Analysis, Tax Planning, Consulting and Advice on PAYE/VAT, Assistance in application for financing."
+  canonicalUrl="/tax"
+  backgroundImage="/images/image_11.jpeg"
+  theme={theme}
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "JIVISHGY Tax Services",
+    "description": "Tax Planning and Consultancy; Tax Administration including preparation and submission of Tax Returns for Corporate and individuals; Liaison with the Income tax department for audits, assessments, objections, obtaining refunds; VAT registration, Consulting, and Advisory Services; Return Filing and Compliance Services in VAT, PAYE; NIS returns and compliances; Obtaining Compliance; Consulting and business outsourcing services including Financial Services, Payroll Services, Creditor Payments, Debt Collection, Start-up advisory, Design and Implementation of Accounting and Costing, Management Services and Risk Analysis, Tax Planning, Consulting and Advice on PAYE/VAT, Assistance in application for financing.",
+    "url": "https://jivishgy.com/tax",
+    "serviceType": "Tax Services",
+    "areaServed": "Guyana",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Tax Services",
+      "itemListElement": taxServices.map((service, index) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": service.title,
+          "description": service.description,
+        },
+        "position": index + 1,
+      })),
+    },
+  }}
+>
+  <section class="business-section pb-8">
+    <div class="business-container flex justify-center">
+      <div class="inline-block bg-slate-900/80 backdrop-blur-md rounded-2xl px-6 py-5 shadow-xl border border-white/10 text-white text-center">
+        <h1 class="text-4xl md:text-5xl font-bold">Tax Services</h1>
+        <p class="mt-3 text-lg md:text-xl text-white/90">
+          Tax Planning and Consultancy • Tax Administration • VAT • PAYE • NIS • Obtaining Compliance
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Tax Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        {taxServices.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section bg-gray-50">
+    <div class="business-container">
+      <h2 class="business-heading">Consulting &amp; Outsourcing</h2>
+      <p class="business-text text-lg mb-8">
+        We provide consulting which includes Financial Services, Payroll Services, Creditor Payments, and Debt Collection, we provide complete business outsourcing services and accountancy outsourcing services:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {consultingServices.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section">
+    <div class="business-container">
+      <h2 class="business-heading">Contact Us</h2>
+      <div class="max-w-2xl mx-auto bg-slate-900/80 border border-white/10 p-6 rounded-lg shadow-xl">
+        <ContactForm
+          serviceType="tax"
+          serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
+          templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
+          publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
+          theme={theme}
+        />
+      </div>
+    </div>
+  </section>
+</BusinessLayout>
+
+<style>
+  @media (max-width: 767px) {
+    body {
+      background-image: url('/images/accounting.webp') !important;
+    }
+  }
+</style>

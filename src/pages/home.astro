@@ -64,7 +64,7 @@ import Layout from "@/layouts/Layout.astro";
         </defs>
         
         <!-- Layer 1: Start (Top 20%) -->
-        <g class="logo-layer" data-label="Start" data-color="#3b82f6" data-arrow="arrow-start">
+        <g class="logo-layer" data-label="Home" data-color="#3b82f6" data-arrow="arrow-start">
           <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-start)" />
           <a href="/main">
             <rect x="0" y="0" width="2000" height="514" fill="transparent" class="hover-area" />
@@ -72,7 +72,7 @@ import Layout from "@/layouts/Layout.astro";
         </g>
 
         <!-- Layer 2: Farming (20-40%) -->
-        <g class="logo-layer" data-label="Farming" data-color="#22c55e" data-arrow="arrow-farming">
+        <g class="logo-layer" data-label="Agriculture" data-color="#22c55e" data-arrow="arrow-farming">
           <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-farming)" />
           <a href="/farming">
             <rect x="0" y="514" width="2000" height="514" fill="transparent" class="hover-area" />
@@ -88,17 +88,17 @@ import Layout from "@/layouts/Layout.astro";
         </g>
 
         <!-- Layer 4: Legal Services (60-80%) -->
-        <g class="logo-layer" data-label="Legal Services" data-color="#a855f7" data-arrow="arrow-legal-services">
+        <g class="logo-layer" data-label="Auditing & Accounting" data-color="#a855f7" data-arrow="arrow-auditing">
           <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-legal)" />
-          <a href="/legal-services">
+          <a href="/auditing">
             <rect x="0" y="1542" width="2000" height="514" fill="transparent" class="hover-area" />
           </a>
         </g>
 
         <!-- Layer 5: Contact (Bottom 20%) -->
-        <g class="logo-layer" data-label="Contact" data-color="#06b6d4" data-arrow="arrow-contact">
+        <g class="logo-layer" data-label="Tax" data-color="#06b6d4" data-arrow="arrow-contact">
           <image href="/logo.svg" width="2000" height="2570" clip-path="url(#clip-contact)" />
-          <a href="/contact">
+          <a href="/tax">
             <rect x="0" y="2056" width="2000" height="514" fill="transparent" class="hover-area" />
           </a>
         </g>
@@ -154,14 +154,14 @@ import Layout from "@/layouts/Layout.astro";
   .glass-label {
     position: absolute;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.88);
     background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 20px;
-    padding: 1.5rem 3rem;
-    font-size: 2.5rem;
+    border-radius: 14px;
+    padding: 0.85rem 1.75rem;
+    font-size: 1.65rem;
     font-weight: 800;
     color: #1e293b !important;
     text-shadow: none;
@@ -176,7 +176,7 @@ import Layout from "@/layouts/Layout.astro";
 
   .glass-label.active {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(0.92);
   }
 
   /* Logo Layer Hover Effects - Scale on hover */
@@ -200,7 +200,7 @@ import Layout from "@/layouts/Layout.astro";
 
   /* Scale up and brighten the hovered section */
   .logo-layer:hover {
-    transform: scale(1.03);
+    transform: scale(1.08);
     filter: saturate(1.2) brightness(1.1) !important;
     opacity: 1 !important;
   }
@@ -240,8 +240,8 @@ import Layout from "@/layouts/Layout.astro";
     }
 
     .glass-label {
-      padding: 0.875rem 1.75rem;
-      font-size: 1.5rem;
+      padding: 0.65rem 1.25rem;
+      font-size: 1.15rem;
       max-width: 85vw;
     }
 
@@ -266,9 +266,9 @@ import Layout from "@/layouts/Layout.astro";
     }
 
     .glass-label {
-      padding: 0.625rem 1.25rem;
-      font-size: 1.25rem;
-      border-radius: 12px;
+      padding: 0.55rem 0.95rem;
+      font-size: 1rem;
+      border-radius: 10px;
     }
 
     .floating-hint {

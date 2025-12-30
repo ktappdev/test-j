@@ -11,7 +11,8 @@ const businesses = [
     { name: "Home", href: "/main" },
     { name: "Farming", href: "/farming" },
     { name: "Real Estate", href: "/real-estate" },
-    { name: "Legal Services", href: "/legal-services" },
+    { name: "Auditing & Accounting", href: "/auditing" },
+    { name: "Tax", href: "/tax" },
 ]
 
 export function BusinessDropdown() {
