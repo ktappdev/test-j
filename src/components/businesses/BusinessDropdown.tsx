@@ -22,7 +22,7 @@ const BusinessDropdown: React.FC<BusinessDropdownProps> = ({ className }) => {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
-                    <a href="/farming">Farming</a>
+                    <a href="/farming">Agriculture</a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                     <a href="/real-estate">Real Estate</a>

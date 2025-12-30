@@ -9,7 +9,7 @@ import { ChevronDown } from "lucide-react"
 
 const businesses = [
     { name: "Home", href: "/main" },
-    { name: "Farming", href: "/farming" },
+    { name: "Agriculture", href: "/farming" },
     { name: "Real Estate", href: "/real-estate" },
     { name: "Auditing & Accounting", href: "/auditing" },
     { name: "Tax", href: "/tax" },
