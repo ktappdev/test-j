@@ -1,14 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Triptych from "@/components/islands/Triptych.tsx";
-// Self-hosted fonts — no render-blocking Google Fonts <link> in <head>.
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/700.css";
-
 const phone = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "5925027145";
 const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I would like to learn more.")}`;
 ---
@@ -19,9 +11,6 @@ const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I
   canonicalUrl="/2"
   keywords="JIVISHGY, Guyana, Farming, Real Estate, Auditing, Accounting"
 >
-  <!-- Fonts are self-hosted via @fontsource (imported in frontmatter) — no
-       external <link> tags, nothing render-blocking. -->
-
   <!-- Section 1 — the Triptych (the choice itself) -->
   <Triptych client:load />
 
@@ -57,12 +46,6 @@ const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I
   /* Light warm base — overrides Layout's dark slate gradient */
   body {
     background: #f5f5f0 !important;
-    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-
-  /* Display font for bold labels / numbers */
-  .font-display {
-    font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   /* Hide Layout's chrome overlays (blue tint + texture) — flat color only */

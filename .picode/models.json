@@ -1,6 +1,6 @@
 {
   "builder": "openai-codex/gpt-5.6-luna",
-  "reviewer": "opencode-go/minimax-m3",
+  "reviewer": "openai-codex/gpt-5.6-luna",
   "tester": "opencode-go/mimo-v2.5",
   "designer": "windsurf/gpt-5-6-luna-high",
   "bug-hunter": "deepseek/deepseek-v4-pro",

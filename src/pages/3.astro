@@ -1,8 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import VerticalListItem from "@/components/sections/VerticalListItem.astro";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/700.css";
 ---
 
 <Layout
@@ -105,18 +103,6 @@ import "@fontsource/inter/700.css";
 </Layout>
 
 <style is:global>
-	/* 900 weight — self-hosted. Frontmatter css imports unique to this page are dropped
-	   by the build's chunk dedup, so the latin-900 face is declared here with fonts
-	   copied to public/fonts/ (see 3.astro comments). */
-	@font-face {
-		font-family: "Inter";
-		font-style: normal;
-		font-weight: 900;
-		font-display: swap;
-		src: url("/fonts/inter-latin-900-normal.woff2") format("woff2"),
-			url("/fonts/inter-latin-900-normal.woff") format("woff");
-	}
-
 	/* Concept 3 — Minimal / Brutalist.
 	   Layout.astro forces a dark slate gradient body, dark Nav bar, dark footer,
 	   floating WhatsApp bubble and two gradient/texture overlay divs (which have
@@ -127,7 +113,6 @@ import "@fontsource/inter/700.css";
 	body {
 		background: #ffffff !important;
 		color: #111111 !important;
-		font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
 	}
 
 	/* Kill Layout's container chrome so sections control their own padding/grid. */

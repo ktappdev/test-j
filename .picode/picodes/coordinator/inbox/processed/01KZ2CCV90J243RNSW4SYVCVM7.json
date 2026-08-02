@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ2CCV90J243RNSW4SYVCVM7",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Implemented font standardization. Added Tailwind theme fontFamily sans/serif→Inter + mono fallback; Layout.astro imports Inter latin 400/500/600/700 once. Removed all @fontsource imports + page font-family overrides from 1,2,3,4,tax,auditing; removed page 3 custom Inter 900 @font-face (font now only loaded in Layout). Deleted orphan src/styles/global.css (only components.json config ref, no imports). Preserved non-font styles and unrelated pre-existing 4.astro hero image change. `pnpm exec tsc --noEmit` pass; `pnpm build` pass (only existing Browserslist/localStorage warnings). Dist has no Playfair/Space Grotesk; source @fontsource/inter only Layout.",
+  "sentAt": "2026-08-02T23:19:26.241Z",
+  "re": "coordinator/01KZ2C7DKPWBFW6WHVVD3Z9AS0"
+}

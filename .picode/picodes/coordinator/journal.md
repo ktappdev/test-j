@@ -482,3 +482,59 @@ Done: Full revamps of /auditing + /tax — warm dark editorial theme matching /4
 Doing: All requested builds shipped. Workspace clean.
 Next: Run `pnpm dev` for live review, or dispatch reviewer audit of the two revamped pages if desired
 Blockers: none
+
+<!-- 2026-08-02 22:46 -->
+Working on: JIVISHGY site improvements — swapping /4 hero image to Unsplash sunset photo
+Done: Dispatched builder to download Unsplash image + replace farming field hero on /4
+Doing: Waiting on builder to download image, update 4.astro hero path, verify tsc + build
+Next: Confirm /4 hero swap, then offer pnpm dev for live review
+Blockers: none
+
+<!-- 2026-08-02 22:47 -->
+Working on: JIVISHGY site design overhaul — 4 home pages, logo spinner, business page revamps
+Done: /4 hero image swapped from farming field to Unsplash tropical sunset (2500x1667); farming image now only in Farming vertical band. tsc + build pass. Workspace clean.
+Doing: Nothing in flight — all dispatched tasks complete.
+Next: Run pnpm dev for live review, or take new user direction on designs
+Blockers: none
+
+<!-- 2026-08-02 22:50 -->
+Working on: JIVISHGY site polish — /4 hero image swap to business handshake
+Done: Found free Unsplash handshake image (Vitaly Gariev, "Two professionals shaking hands across a table"); dispatched builder to download + swap /4 hero from tropical sunset to handshake
+Doing: Builder downloading image + updating src/pages/4.astro hero path
+Next: Verify tsc + build pass; confirm hero references new image
+Blockers: none
+
+<!-- 2026-08-02 22:50 -->
+Working on: JIVISHGY site — /4 hero image swap to business handshake photo
+Done: Spawned builder to download free Unsplash handshake image (photo-1758518730384-be3d205838e8) to public/images/hero-handshake.jpg + swap /4 hero reference from hero-sunset.jpg
+Doing: Builder mid-task — downloading image, editing src/pages/4.astro hero path, running tsc + build verification
+Next: Confirm builder completed swap + verification; report to user
+Blockers: none
+
+<!-- 2026-08-02 23:11 -->
+Working on: Standardizing fonts across the whole JIVISHGY site to one consistent corporate font
+Done: Dispatched scout to audit font usage on all pages (farming vs tax discrepancy)
+Doing: Scout investigating font inventory per page, tailwind config, @fontsource packages
+Next: Review scout findings → dispatch builder to apply consistent font site-wide
+Blockers: none
+
+<!-- 2026-08-02 23:16 -->
+Working on: Standardizing entire JIVISHGY site on Inter font
+Done: Scout audited fonts (found dual system: /farming = system-ui liked, /tax = Playfair serif disliked); builder dispatched to set Inter as global font
+Doing: Builder editing tailwind.config.mjs + Layout.astro (Inter loaded once) + stripping @fontsource imports/overrides from 1/2/3/4/tax/auditing pages
+Next: Builder reports tsc + build verification; confirm font consistency across all pages
+Blockers: none
+
+<!-- 2026-08-02 23:19 -->
+Working on: JIVISHGY site-wide polish — consistent Inter font, /4 hero image
+Done: Standardized entire site on Inter (Tailwind config + Layout.astro once + stripped per-page font imports from 6 pages, deleted dead global.css); /4 hero swapped to business handshake image; tsc + build pass
+Doing: All tasks complete, workspace clean
+Next: Await user direction — possibly dev server preview or further design feedback
+Blockers: none
+
+<!-- 2026-08-02 23:20 -->
+Working on: JIVISHGY site design overhaul — 4 home page concepts, business page revamps, logo spinner, site-wide font standardization
+Done: Standardized entire site on Inter font — Tailwind config + Layout.astro load once, stripped @fontsource imports/overrides from 6 pages, deleted dead global.css, preserved /4 handshake hero. tsc + build pass.
+Doing: Workspace clean, all workers closed. Waiting on user.
+Next: User direction — possibly `pnpm dev` preview or further design iteration.
+Blockers: none

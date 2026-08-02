@@ -3,13 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
 
-import "@fontsource/playfair-display/latin-400.css";
-import "@fontsource/playfair-display/latin-400-italic.css";
-import "@fontsource/playfair-display/latin-700.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-
 const highlightServices = [
   {
     title: "Statutory Audits",
@@ -316,7 +309,6 @@ const accountingServices = [
   body {
     background: #1A1A1A !important;
     color: #F5F2EC;
-    font-family: "Inter", system-ui, sans-serif;
   }
   body > div.absolute.pointer-events-none { display: none !important; }
   header {
@@ -324,7 +316,6 @@ const accountingServices = [
     backdrop-filter: none !important;
     box-shadow: none !important;
   }
-  .font-serif { font-family: "Playfair Display", Georgia, serif; }
   main {
     width: 100% !important;
     max-width: none !important;

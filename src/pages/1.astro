@@ -6,16 +6,6 @@ import ScrollProgress from "@/components/sections/ScrollProgress.astro";
 import ChapterNav from "@/components/sections/ChapterNav.astro";
 import EditorialChapter from "@/components/sections/EditorialChapter.astro";
 
-// Self-hosted fonts (no render-blocking Google Fonts request).
-// Playfair Display: 400/700 + italics (serif display). Inter: 400/500/600 (body).
-import "@fontsource/playfair-display/latin-400.css";
-import "@fontsource/playfair-display/latin-400-italic.css";
-import "@fontsource/playfair-display/latin-700.css";
-import "@fontsource/playfair-display/latin-700-italic.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "5925027145";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello! I would like to learn more about JIVISHGY."
@@ -192,7 +182,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   /* Override Layout's dark gradient body for the pure #0C0C0C editorial base */
   body {
     background: #0c0c0c !important;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
   }
 
   /* Hide Layout's fixed gradient + texture overlay divs (direct body children,
@@ -206,11 +195,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     width: 100% !important;
     max-width: none !important;
     padding: 0 !important;
-  }
-
-  /* Display serif: Playfair Display, falling back to system serif */
-  .font-serif {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   }
 
   /* Subtle film grain texture (radial noise, no gradients) */

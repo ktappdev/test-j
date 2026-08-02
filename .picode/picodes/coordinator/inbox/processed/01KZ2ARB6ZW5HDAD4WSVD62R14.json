@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ2ARB6ZW5HDAD4WSVD62R14",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Done. Downloaded `public/images/hero-handshake.jpg` (290,274 bytes; JPEG 2500x1407). Updated `src/pages/4.astro` hero src to `/images/hero-handshake.jpg`; dark overlay unchanged. `pnpm exec tsc --noEmit` passed. `pnpm build` passed (only stale Browserslist + Node experimental localStorage warnings). Dist verified: `dist/4/index.html` references hero-handshake.jpg.",
+  "sentAt": "2026-08-02T22:50:45.856Z",
+  "re": "coordinator/01KZ2AQ031PQ3DCTQBS1V95T66"
+}
