@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ1XM540Y5FJVBB4ATJPC19B",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Phase 1 complete. Confirmed: no more CDP/headless testing; tsc --noEmit and pnpm build both pass. User will test visually.\n\nSummary of what was implemented:\n- **gsap 3.15.0** added to package.json (install required `--config.blockExoticSubdeps=false`)\n- **AnimatedLogo.tsx**: load-in (bottom→top growth, 0.9s), idle float (per-layer sine sway ±6px/±0.3°, phase-shifted, pauses on hover), hover set (quickTo parallax tilt ±4°, scale 1.08 + brand-color tint/glow, sheen sweep), reduced-motion fully static path, two-tap mobile preserved. `useLayoutEffect` + `gsap.context` for scoped lifecycle.\n- **AnimatedLogo.css**: GSAP owns transforms (CSS transform transitions removed), sheen + reduced-motion styles added.\n- **astro.config.mjs**: restored `/`→`/home` redirect that had been removed externally.\n\nNo open issues. Files: package.json, pnpm-lock.yaml, src/components/islands/AnimatedLogo.tsx (new), AnimatedLogo.css (new). Ready for Phase 2.",
+  "sentAt": "2026-08-02T19:01:17.056Z",
+  "re": "coordinator/01KZ1WP24B4SBZVTVYR4DHF1N2"
+}

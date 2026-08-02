@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ2629060Q1GMQH1XE1M4GSY",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Already done — this exact task was completed in my previous turn (reply sent to your earlier note #coordinator/01KZ25P4J5TDPRCQTS11RMQC56; this request likely crossed in flight). Verified current state matches all 5 requirements:\n\n1. ✓ Easing: cubic-bezier(0.22, 1, 0.36, 1) (ease-out-quint) — line 57 TriptychPanel.tsx\n2. ✓ Duration: flex-grow 650ms — line 62\n3. ✓ Stagger: summary content opacity+transform 550ms with 120ms delay on reveal; no delay on hide — lines 63-67\n4. ✓ will-change: flex-grow on panel inline style — line 78\n5. ✓ reduced-motion → all transitions \"none\" (instant)\n\nLive CDP verification (from last turn): hover expand t=0 w=480/opacity0 → t=130ms w=781/opacity0 → t=250ms w=906/opacity0.69 → t=700ms w=960/opacity1.00 (grow-then-reveal confirmed); locked overlay computed \"transform 0.55s cubic-bezier(0.22,1,0.36,1) 0.12s\"; reduced-motion path verified instant (headless Chrome defaults to prefers-reduced-motion:reduce — computed transitions all \"none\").\n\ntsc --noEmit passes just now. Build also passed last turn (13 pages). No code changes needed — files already correct. If you want to confirm the diff, it's in src/components/islands/TriptychPanel.tsx lines 55-82 (motion constants) + 4 usage sites (vertical label, mobile label, summary, overlay). Triptych.tsx untouched (no transition code there).",
+  "sentAt": "2026-08-02T21:28:48.390Z",
+  "re": "coordinator/01KZ25V8S2V2FHG3W5EVM9TMSH"
+}

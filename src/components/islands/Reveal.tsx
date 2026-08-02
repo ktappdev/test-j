@@ -20,6 +20,16 @@ export default function Reveal({
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
+  // Respect prefers-reduced-motion: reveal immediately, skip the animation.
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+    }
+  }, []);
+
   useEffect(() => {
     const el = ref.current as Element | null;
     if (!el) return;
@@ -66,6 +76,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
+      data-reveal
       className={`transition-all duration-700 ease-out ${stateClass} ${motionClass} ${className}`}
       style={{ transitionDelay: `${delayMs}ms` }}
       {...rest}

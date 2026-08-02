@@ -1,0 +1,43 @@
+---
+import Reveal from "@/components/islands/Reveal";
+import StatsCounter from "@/components/islands/StatsCounter";
+
+// PLACEHOLDER: stats below are estimates — verify figures before launch.
+const stats = [
+  { value: 15, suffix: '+', label: 'Years in Business' },
+  { value: 50, suffix: '+', label: 'Acres Under Cultivation' },
+  { value: 200, suffix: '+', label: 'Properties Listed' },
+  { value: 500, suffix: '+', label: 'Clients Served' },
+];
+---
+
+<section class="bg-slate-900/80 border-y border-slate-700/30 py-16">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {stats.map((s) => (
+        <StatsCounter client:visible value={s.value} suffix={s.suffix} label={s.label} />
+      ))}
+    </div>
+
+    <Reveal client:visible delayMs={600}>
+      <div class="mt-12 flex items-center justify-center gap-2 text-slate-300">
+        <svg
+          class="w-5 h-5 shrink-0 text-blue-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+          />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <p class="text-center">Serving Georgetown and communities across Guyana</p>
+      </div>
+    </Reveal>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+// Thin fixed top bar showing page scroll progress.
+---
+
+<div
+  class="pointer-events-none fixed left-0 right-0 top-0 z-50 h-1 bg-white/20"
+  aria-hidden="true"
+>
+  <div id="scroll-progress-bar" class="h-full w-0 bg-[#F5F5F0]"></div>
+</div>
+
+<style>
+  #scroll-progress-bar {
+    transition: width 0.15s linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #scroll-progress-bar {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('scroll-progress-bar');
+
+  function updateProgress() {
+    if (!bar) return;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    bar.style.width = `${pct}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+</script>

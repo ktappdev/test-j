@@ -47,3 +47,14 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Reduced-motion: disable reveal + smooth-scroll animations */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up,
+    .animate-fade-in-down {
+        animation: none !important;
+    }
+    .scroll-smooth {
+        scroll-behavior: auto !important;
+    }
+}

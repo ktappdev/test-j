@@ -1,0 +1,231 @@
+---
+// Editorial / Cinematic home page — full-bleed scroll narrative.
+// Each business vertical is a full-viewport "chapter".
+import Layout from "@/layouts/Layout.astro";
+import ScrollProgress from "@/components/sections/ScrollProgress.astro";
+import ChapterNav from "@/components/sections/ChapterNav.astro";
+import EditorialChapter from "@/components/sections/EditorialChapter.astro";
+
+// Self-hosted fonts (no render-blocking Google Fonts request).
+// Playfair Display: 400/700 + italics (serif display). Inter: 400/500/600 (body).
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/playfair-display/latin-700-italic.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "5925027145";
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello! I would like to learn more about JIVISHGY."
+)}`;
+
+// PLACEHOLDER: body copy is draft — replace with finalized marketing copy.
+---
+
+<Layout
+  title="JIVISHGY | Editorial"
+  description="JIVISHGY — one name, three ways to grow. Farming, real estate, and auditing & accounting in Guyana. A cinematic introduction to the corporation."
+  canonicalUrl="/1"
+>
+  <ScrollProgress />
+  <ChapterNav />
+
+  <a
+    href="#chapter-1"
+    class="sr-only rounded-sm border border-white/30 bg-[#0C0C0C] px-4 py-2 text-[#F5F5F0] focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:not-sr-only"
+  >
+    Skip to content
+  </a>
+
+  <!-- Section 1 — Hero / Chapter 0 -->
+  <section
+    aria-label="Introduction"
+    class="editorial-hero relative flex min-h-screen flex-col justify-end overflow-hidden px-6 pb-24 pt-32 md:px-14 md:pb-28"
+  >
+    <img
+      src="/images/image_13.jpeg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <!-- Heavy dark overlay, strongest at the bottom where the text sits -->
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30"
+      aria-hidden="true"
+    ></div>
+    <p
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-10 right-0 select-none font-serif text-[25rem] leading-none text-white/5"
+    >
+      0
+    </p>
+    <!-- Subtle film grain overlay -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-3xl">
+      <p
+        class="animate-fade-in-up font-mono text-xs uppercase tracking-[0.3em] text-white/40"
+      >
+        Introduction
+      </p>
+      <h1
+        class="animate-fade-in-up mt-6 font-serif text-5xl text-[#F5F5F0] md:text-7xl"
+        style="animation-delay: 120ms"
+      >
+        One Name. Three Ways to Grow.
+      </h1>
+      <p
+        class="animate-fade-in-up mt-6 max-w-xl text-lg leading-relaxed text-white/60"
+        style="animation-delay: 240ms"
+      >
+        A Guyana-based multi-business corporation. Fresh produce, professional
+        property services, trusted financial expertise — all under one standard.
+      </p>
+      <a
+        href="#chapter-1"
+        class="animate-fade-in-up mt-10 inline-flex items-center gap-2 border-b border-white/30 pb-1 font-medium text-[#F5F5F0] transition-colors hover:border-white"
+        style="animation-delay: 360ms"
+      >
+        Begin the Story
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
+          />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 2 — Chapter 1: Farming -->
+  <EditorialChapter
+    number="01"
+    title="Farming"
+    color="#1A3A2A"
+    colorDark="#142820"
+    image="/images/farming/farming-bg-lg.jpg"
+    body="Fresh produce grown on our own land — planted, tended, and harvested in Guyana, then delivered across Georgetown and beyond."
+    bullets={["Bora", "Okra", "Callaloo"]}
+    href="/farming"
+  />
+
+  <!-- Section 3 — Chapter 2: Real Estate (mirrored split) -->
+  <EditorialChapter
+    number="02"
+    title="Real Estate"
+    color="#3A1A1A"
+    colorDark="#2A1212"
+    image="/images/living-room.jpg"
+    body="Professional property services handled end to end — from the first viewing to the signed deed, with the same care in every transaction."
+    bullets={["Sales & purchases", "Rentals", "Property management"]}
+    href="/real-estate"
+    mirrored
+  />
+
+  <!-- Section 4 — Chapter 3: Auditing & Accounting -->
+  <EditorialChapter
+    number="03"
+    title="Auditing & Accounting"
+    color="#2A1A3A"
+    colorDark="#1E1228"
+    image="/images/accounting.webp"
+    body="Expert financial services that keep your books accurate and your records audit-ready — so you can run your business with peace of mind."
+    bullets={["Compliance", "Bookkeeping", "Tax services"]}
+    href="/auditing"
+  />
+
+  <!-- Section 5 — Final CTA -->
+  <section
+    aria-label="Contact"
+    class="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden border-t border-white/10 bg-[#0C0C0C] px-6 py-24 text-center"
+  >
+    <!-- Subtle film grain overlay -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center">
+      <p aria-hidden="true" class="font-serif text-6xl text-white/10">
+        &mdash;
+      </p>
+      <h2 class="mt-6 font-serif text-4xl text-[#F5F5F0] md:text-5xl">
+        Ready to begin?
+      </h2>
+      <p class="mt-4 max-w-md text-lg leading-relaxed text-white/60">
+        One conversation is all it takes. Tell us what you need — we'll take it
+        from there.
+      </p>
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-sm bg-[#F5F5F0] px-8 py-4 font-semibold text-[#0C0C0C] transition-opacity hover:opacity-90"
+        >
+          Contact Us
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-sm border border-white/20 px-8 py-4 font-semibold text-[#F5F5F0] transition-colors hover:border-white/50"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  /* Smooth chapter anchor scrolling (Layout doesn't set scroll-behavior) */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Override Layout's dark gradient body for the pure #0C0C0C editorial base */
+  body {
+    background: #0c0c0c !important;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Hide Layout's fixed gradient + texture overlay divs (direct body children,
+     everything else lives inside the .relative z-10 wrapper) */
+  body > div:not(.relative) {
+    display: none !important;
+  }
+
+  /* Strip Layout's container padding for full-bleed chapters */
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* Display serif: Playfair Display, falling back to system serif */
+  .font-serif {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+
+  /* Subtle film grain texture (radial noise, no gradients) */
+  .grain {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>

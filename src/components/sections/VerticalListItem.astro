@@ -1,0 +1,51 @@
+---
+interface Props {
+	number: string;
+	/** Mono uppercase label shown above the title, e.g. "Agriculture". */
+	tag: string;
+	title: string;
+	body: string;
+	href: string;
+	/**
+	 * Literal Tailwind classes for the brand accent, applied to the row link:
+	 * resting number/text color, resting left border, hover + focus border.
+	 * e.g. "text-emerald-700 border-emerald-600 hover:border-emerald-500 focus-visible:border-emerald-500"
+	 * Must be literal class strings in source so Tailwind JIT generates them.
+	 */
+	accent: string;
+	/** Optional thumbnail URL, e.g. "/images/farming.jpg". */
+	image?: string;
+	/** Literal Tailwind border-color class for the image frame, e.g. "border-emerald-600". */
+	imageBorder?: string;
+}
+
+const { number, tag, title, body, href, accent, image, imageBorder } = Astro.props;
+---
+
+<li>
+	<a
+		href={href}
+		class={`group cursor-pointer grid grid-cols-[auto_auto_1fr_auto] gap-x-3 md:gap-x-10 items-center py-8 md:py-12 border-t border-gray-200 first:border-t-0 hover:bg-gray-50 transition-colors border-l-4 pl-4 md:pl-8 ${accent} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]`}
+	>
+		<span class="font-mono text-4xl md:text-6xl font-black tabular-nums" aria-hidden="true">{number}</span>
+		{image && (
+			<span class="md:border-l md:border-gray-200 md:pl-10 flex items-center">
+				<span class={`block w-24 h-24 md:w-40 md:h-40 overflow-hidden border-2 ${imageBorder ?? "border-gray-300"}`}>
+					<img
+						src={image}
+						alt={title}
+						loading="lazy"
+						decoding="async"
+						class="w-full h-full object-cover"
+					/>
+				</span>
+			</span>
+		)}
+		<span class="md:border-l md:border-gray-200 md:pl-10">
+			<span class="block font-mono text-[11px] uppercase tracking-widest text-gray-500">{tag}</span>
+			<h2 class="block text-3xl md:text-5xl font-black tracking-tight text-[#111111] mt-1">{title}</h2>
+			<span class="block text-gray-600 mt-3 max-w-lg">{body}</span>
+		</span>
+		<span class="opacity-40 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity text-2xl md:text-3xl" aria-hidden="true">→</span>
+	</a>
+</li>

@@ -1,0 +1,8 @@
+{
+  "id": "worker-1/01KZ1VTMNSE1VQP6XCYP0TS2FJ",
+  "from": "worker-1",
+  "to": "coordinator",
+  "body": "Complete. All deliverables verified:\n\n1. astro.config.mjs — redirects block ({'/': '/home'}) removed entirely; no other config touched\n2. src/pages/index.astro created — exact copy of src/pages/home.astro (diff shows byte-identical)\n3. pnpm exec tsc --noEmit → passes\n4. pnpm build → passes, 9 pages, now emits /index.html at root (homepage accessible at /)\n\nBuild output confirms: src/pages/index.astro → /index.html. /home still works too (home.astro untouched).",
+  "sentAt": "2026-08-02T18:29:52.441Z",
+  "re": "coordinator/01KZ1VS0NC6TX2KEEZJBA36FZQ"
+}

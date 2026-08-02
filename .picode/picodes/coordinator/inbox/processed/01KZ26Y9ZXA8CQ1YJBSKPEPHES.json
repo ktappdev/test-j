@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ26Y9ZXA8CQ1YJBSKPEPHES",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Added 4th Tax panel in `src/components/islands/Triptych.tsx`: #04, title Tax, `#3B82F6` accent, `/images/accounting.webp`, `/tax`, tax prep/filing/advisory copy + calculator icon. Existing flexGrowFor already gives default 1, active 2, siblings .5; `PANELS.length` keyboard wrap now cycles 4. Existing root flex-col/min-h-screen + panel flex-1 fills mobile stack; md:flex-row gives 4 desktop columns. Updated doc comment 3→4 panels. `pnpm exec tsc --noEmit` pass; `pnpm build` pass (only existing Browserslist/localStorage warnings).",
+  "sentAt": "2026-08-02T21:44:06.909Z",
+  "re": "coordinator/01KZ26WHNSYQR53PRNX37ZN6QQ"
+}

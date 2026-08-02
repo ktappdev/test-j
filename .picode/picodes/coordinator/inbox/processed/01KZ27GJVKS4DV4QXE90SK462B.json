@@ -1,0 +1,7 @@
+{
+  "id": "builder/01KZ27GJVKS4DV4QXE90SK462B",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Checked all pages: direct no-Layout pages (`tax.astro`, `_businesses/*`) import `BusinessLayout`, which wraps `Layout`, so loader integration is site-wide via shared Layout.",
+  "sentAt": "2026-08-02T21:54:05.812Z"
+}

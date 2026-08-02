@@ -1,38 +1,39 @@
 ---
-import BusinessLayout from "../layouts/BusinessLayout.astro";
-import ServiceCard from "../components/businesses/ServiceCard.astro";
-import ContactForm from "../components/businesses/ContactForm";
+import Layout from "@/layouts/Layout.astro";
+import ContactForm from "@/components/businesses/ContactForm";
+import WhatsAppLink from "@/components/WhatsAppLink.astro";
 
-const theme = {
-  primary: "#1E1B4B", // Indigo
-  secondary: "#312E81", // Deep indigo
-  accent: "#6366F1", // Indigo accent
-};
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
 
 const taxServices = [
   {
     title: "Tax Planning and Consultancy",
-    description: "Tax Planning and Consultancy",
+    description: "Practical tax planning and consultancy for compliant, efficient business decisions.",
     icon: "lightbulb",
   },
   {
     title: "Tax Administration",
-    description: "Tax Administration including preparation and submission of Tax Returns for Corporate and individuals.",
+    description: "Preparation and submission of tax returns for corporate and individual clients.",
     icon: "file-alt",
   },
   {
     title: "Income Tax Liaison",
-    description: "Liaison with the Income tax department for audits, assessments, objections, obtaining refunds etc.",
+    description: "Liaison with the Income Tax Department for audits, assessments, objections, and obtaining refunds.",
     icon: "comments-dollar",
   },
   {
     title: "VAT Registration, Consulting, and Advisory",
-    description: "VAT registration, Consulting, and Advisory Services",
+    description: "VAT registration, consulting, and advisory services.",
     icon: "file-signature",
   },
   {
     title: "Return Filing and Compliance",
-    description: "Return Filing and Compliance Services in VAT, PAYE",
+    description: "Return filing and compliance services in VAT and PAYE.",
     icon: "clipboard-check",
   },
   {
@@ -42,51 +43,50 @@ const taxServices = [
   },
   {
     title: "Obtaining Compliance",
-    description: "Obtaining Compliance.",
+    description: "Tax compliance certificates and clearances.",
     icon: "check-circle",
   },
 ];
 
 const consultingServices = [
   {
-    title: "Start-up advisory.",
-    description: "Start-up advisory.",
+    title: "Start-up advisory",
+    description: "Advisory services for new businesses and start-ups.",
     icon: "briefcase",
   },
   {
-    title: "Design and Implementation of Accounting and Costing.",
-    description: "Design and Implementation of Accounting and Costing.",
+    title: "Design and Implementation of Accounting and Costing",
+    description: "Design and implementation of accounting and costing systems.",
     icon: "cog",
   },
   {
-    title: "Management Services and Risk Analysis.",
-    description: "Management Services and Risk Analysis.",
+    title: "Management Services and Risk Analysis",
+    description: "Management services and risk analysis to support informed decisions.",
     icon: "chart-line",
   },
   {
-    title: "Tax Planning.",
-    description: "Tax Planning.",
+    title: "Tax Planning",
+    description: "Tax planning support for efficient, compliant business decisions.",
     icon: "lightbulb",
   },
   {
-    title: "Consulting and Advice on PAYE/VAT etc",
-    description: "Consulting and Advice on PAYE/VAT etc",
+    title: "Consulting and Advice on PAYE/VAT",
+    description: "Consulting and advice on PAYE, VAT, and related obligations.",
     icon: "file-signature",
   },
   {
-    title: "Assistance in application for financing.",
-    description: "Assistance in application for financing.",
+    title: "Assistance in application for financing",
+    description: "Assistance with applications for business financing.",
     icon: "hand-holding-usd",
   },
 ];
 ---
 
-<BusinessLayout
+<Layout
   title="Tax Services | Planning, Compliance & Advisory"
   description="Tax Planning and Consultancy; Tax Administration including preparation and submission of Tax Returns for Corporate and individuals; Liaison with the Income tax department for audits, assessments, objections, obtaining refunds; VAT registration, Consulting, and Advisory Services; Return Filing and Compliance Services in VAT, PAYE; NIS returns and compliances; Obtaining Compliance; Consulting and business outsourcing services including Financial Services, Payroll Services, Creditor Payments, Debt Collection, Start-up advisory, Design and Implementation of Accounting and Costing, Management Services and Risk Analysis, Tax Planning, Consulting and Advice on PAYE/VAT, Assistance in application for financing."
   canonicalUrl="/tax"
-  backgroundImage="/images/image_11.jpeg"
-  theme={theme}
+  ogImage="/images/image_11.jpeg"
   structuredData={{
     "@context": "https://schema.org",
     "@type": "FinancialService",
@@ -110,70 +110,214 @@ const consultingServices = [
     },
   }}
 >
-  <section class="business-section pb-8">
-    <div class="business-container flex justify-center">
-      <div class="inline-block bg-slate-900/80 backdrop-blur-md rounded-2xl px-6 py-5 shadow-xl border border-white/10 text-white text-center">
-        <h1 class="text-4xl md:text-5xl font-bold">Tax Services</h1>
-        <p class="mt-3 text-lg md:text-xl text-white/90">
-          Tax Planning and Consultancy • Tax Administration • VAT • PAYE • NIS • Obtaining Compliance
+  <a
+    href="#services"
+    class="sr-only rounded-sm border border-white/30 bg-[#1A1A1A] px-4 py-2 text-[#F5F2EC] focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:not-sr-only"
+  >
+    Skip to content
+  </a>
+
+  <section class="relative flex min-h-[88svh] items-center overflow-hidden px-6 py-20 md:px-14" aria-labelledby="hero-title">
+    <img
+      src="/images/image_11.jpeg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+    />
+    <div class="absolute inset-0 bg-[#1A1A1A]/[0.70]" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl">
+      <div class="max-w-[560px]">
+        <p class="mb-5 inline-flex flex-col gap-3 font-mono text-xs tracking-[0.2em] text-[#A8A29A]">
+          <span>JIVISHGY / Tax</span>
+          <span class="h-px w-12 bg-[#4A5DB5]" aria-hidden="true"></span>
+        </p>
+        <h1 id="hero-title" class="font-serif text-[clamp(2.75rem,7vw,5rem)] leading-[1.04] tracking-tight text-[#F5F2EC]">
+          Tax work with fewer surprises.
+        </h1>
+        <p class="mt-7 max-w-lg text-base leading-7 text-[#A8A29A] md:text-lg">
+          Tax planning, VAT, PAYE, NIS — filed right, filed on time.
+        </p>
+        <div class="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+          <a
+            href="#services"
+            class="rounded-sm bg-[#F5F2EC] px-7 py-4 font-semibold text-[#1A1A1A] transition-opacity hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-[#F5F2EC] focus:ring-offset-2 focus:ring-offset-[#1A1A1A]"
+          >
+            See what we handle
+          </a>
+          <a
+            href="#contact"
+            class="border-b border-[#F5F2EC]/60 pb-1 text-[#F5F2EC] transition-colors hover:border-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]"
+          >
+            Talk to an adviser
+          </a>
+        </div>
+        <WhatsAppLink
+          class="tax-whatsapp mt-8 rounded-sm px-5 py-3 text-sm"
+          message="I need tax planning or compliance services"
+        >
+          Message us on WhatsApp
+        </WhatsAppLink>
+      </div>
+    </div>
+    <p class="absolute bottom-8 left-6 z-10 font-mono text-xs tracking-wide text-[#A8A29A] md:left-14">
+      Georgetown, Guyana
+    </p>
+  </section>
+
+  <section id="services" class="bg-[#1A1A1A] px-6 py-24 md:px-14 md:py-32" aria-labelledby="compliance-title">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs tracking-[0.18em] text-[#A8A29A]">01 / Compliance &amp; administration</p>
+        <h2 id="compliance-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+          Stay ahead of every filing.
+        </h2>
+        <!-- PLACEHOLDER -->
+        <p class="mt-6 max-w-2xl text-base leading-7 text-[#A8A29A] md:text-lg">
+          From planning and returns to liaison with the Income Tax Department, we keep obligations moving.
         </p>
       </div>
-    </div>
-  </section>
 
-  <section class="business-section">
-    <div class="business-container">
-      <h2 class="business-heading">Tax Services</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-        {taxServices.map((service) => (
-          <ServiceCard
-            title={service.title}
-            description={service.description}
-            icon={service.icon}
-          />
-        ))}
+      <div class="mt-16 grid gap-14 lg:grid-cols-[minmax(0,820px)_1fr] lg:gap-24">
+        <ol class="border-t border-white/20">
+          {taxServices.map((service, index) => (
+            <li class="tax-service-row group grid gap-3 border-b border-white/20 py-6 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-6">
+              <span class="font-mono text-sm text-[#4A5DB5]">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="font-serif text-2xl leading-tight text-[#F5F2EC] transition-colors md:text-3xl">{service.title}</h3>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-[#A8A29A] transition-colors md:text-base">{service.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside class="self-start border-l border-[#4A5DB5] pl-6 lg:mt-8 lg:pl-8">
+          <!-- PLACEHOLDER -->
+          <p class="font-serif text-3xl leading-tight text-[#F5F2EC] md:text-4xl">Plan early. File with confidence.</p>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="business-section bg-gray-50">
-    <div class="business-container">
-      <h2 class="business-heading">Consulting &amp; Outsourcing</h2>
-      <p class="business-text text-lg mb-8">
-        We provide consulting which includes Financial Services, Payroll Services, Creditor Payments, and Debt Collection, we provide complete business outsourcing services and accountancy outsourcing services:
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {consultingServices.map((service) => (
-          <ServiceCard
-            title={service.title}
-            description={service.description}
-            icon={service.icon}
-          />
-        ))}
+  <section class="bg-[#211F1B] px-6 py-24 md:px-14 md:py-32" aria-labelledby="consulting-title">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs tracking-[0.18em] text-[#A8A29A]">02 / Consulting &amp; outsourcing</p>
+        <h2 id="consulting-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+          Practical support beyond the return.
+        </h2>
+        <p class="mt-6 max-w-3xl text-base leading-7 text-[#A8A29A] md:text-lg">
+          Financial Services, Payroll Services, Creditor Payments, and Debt Collection — complete business outsourcing and accountancy outsourcing.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-14 md:grid-cols-7 md:items-start md:gap-16">
+        <div class="overflow-hidden md:col-span-3">
+          <img src="/images/image_13.jpeg" alt="Accountant reviewing business records" class="h-full min-h-[20rem] w-full object-cover md:min-h-[34rem]" loading="lazy" />
+        </div>
+        <ol class="border-t border-white/20 md:col-span-4">
+          {consultingServices.map((service, index) => (
+            <li class="tax-service-row group grid gap-3 border-b border-white/20 py-6 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-6">
+              <span class="font-mono text-sm text-[#4A5DB5]">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="font-serif text-2xl leading-tight text-[#F5F2EC] transition-colors md:text-3xl">{service.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#A8A29A] transition-colors md:text-base">{service.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="business-section">
-    <div class="business-container">
-      <h2 class="business-heading">Contact Us</h2>
-      <div class="max-w-2xl mx-auto bg-slate-900/80 border border-white/10 p-6 rounded-lg shadow-xl">
+  <section class="bg-[#1A1A1A] px-6 py-32 md:px-14 md:py-40" aria-labelledby="manifesto-title">
+    <h2 id="manifesto-title" class="sr-only">Why choose JIVISHGY for tax services</h2>
+    <div class="mx-auto max-w-[820px] text-center">
+      <!-- PROPOSED -->
+      <p data-reveal class="font-serif text-3xl leading-relaxed text-[#F5F2EC] md:text-4xl">Good tax work begins before the deadline.</p>
+      <div class="mx-auto my-16 h-px w-12 bg-[#4A5DB5]" aria-hidden="true"></div>
+      <!-- PROPOSED -->
+      <p data-reveal class="font-serif text-3xl leading-relaxed text-[#F5F2EC] md:text-4xl">Local knowledge, careful records, and advice that fits how your business actually operates.</p>
+      <div class="mx-auto my-16 h-px w-12 bg-[#4A5DB5]" aria-hidden="true"></div>
+      <!-- PROPOSED -->
+      <p data-reveal class="font-serif text-3xl leading-relaxed text-[#F5F2EC] md:text-4xl">From first registration to the next financing application, one team keeps the details connected.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="min-h-[70svh] bg-[#211F1B] px-6 py-24 md:px-14 md:py-32" aria-labelledby="contact-title">
+    <div class="mx-auto grid max-w-7xl gap-14 md:grid-cols-7 md:gap-16">
+      <div class="md:col-span-3">
+        <h2 id="contact-title" class="font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">Let&apos;s put your next filing on solid ground.</h2>
+        <div class="mt-10 space-y-4 text-[#A8A29A]">
+          <WhatsAppLink class="tax-whatsapp w-full rounded-sm px-5 py-3 text-sm sm:w-auto" message="I need tax planning or compliance services">
+            Message us on WhatsApp
+          </WhatsAppLink>
+          <a href="mailto:jpsoffice@jivishgy.com" class="block w-fit border-b border-[#A8A29A]/50 pb-1 transition-colors hover:border-[#F5F2EC] hover:text-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]">jpsoffice@jivishgy.com</a>
+          <a href="tel:+5925027145" class="block w-fit border-b border-[#A8A29A]/50 pb-1 transition-colors hover:border-[#F5F2EC] hover:text-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]">+592 502 7145</a>
+        </div>
+        <p class="mt-12 max-w-xs font-mono text-xs leading-6 text-[#A8A29A]">Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
+      </div>
+
+      <div class="tax-contact-form border border-white/10 bg-[#211F1B] p-6 md:col-span-4 md:p-8">
         <ContactForm
+          client:load
           serviceType="tax"
           serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
           templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
           publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
-          theme={theme}
+          theme={{ accent: "#4A5DB5" }}
         />
       </div>
     </div>
   </section>
-</BusinessLayout>
+</Layout>
 
-<style>
-  @media (max-width: 767px) {
-    body {
-      background-image: url('/images/accounting.webp') !important;
-    }
+<style is:global>
+  html { scroll-behavior: smooth; }
+  body { background: #1A1A1A !important; color: #F5F2EC; font-family: "Inter", system-ui, sans-serif; }
+  .font-serif { font-family: "Playfair Display", Georgia, serif; }
+  main { width: 100% !important; max-width: none !important; padding: 0 !important; }
+  footer { background: #1A1A1A !important; border-top: 1px solid rgba(255,255,255,0.1) !important; }
+  [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* Layout supplies decorative gradients for its default shell; tax page uses solid editorial surfaces. */
+  body > div.absolute.inset-0.pointer-events-none { display: none !important; }
+  .tax-whatsapp { background-color: #2D5F3F !important; }
+  .tax-service-row { transition: border-color 180ms ease; }
+  .tax-service-row:hover { border-color: #4A5DB5; }
+  .tax-service-row:hover h3, .tax-service-row:hover p { color: #4A5DB5; }
+  .tax-contact-form label { color: #A8A29A !important; }
+  .tax-contact-form input,
+  .tax-contact-form textarea { background: #211F1B !important; border-color: rgba(255,255,255,0.2) !important; color: #F5F2EC !important; }
+  .tax-contact-form input::placeholder,
+  .tax-contact-form textarea::placeholder { color: #A8A29A !important; }
+  .tax-contact-form input:focus,
+  .tax-contact-form textarea:focus { border-color: #4A5DB5 !important; box-shadow: 0 0 0 2px rgba(74,93,181,0.45) !important; outline: none !important; }
+  .tax-contact-form button { background-color: #4A5DB5 !important; color: #F5F2EC !important; }
+  .tax-contact-form button:hover { background-color: #5B6CC2 !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
   }
 </style>
+
+<script>
+  const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  }
+</script>

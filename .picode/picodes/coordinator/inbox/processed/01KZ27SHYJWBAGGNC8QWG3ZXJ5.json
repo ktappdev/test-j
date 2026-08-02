@@ -1,0 +1,8 @@
+{
+  "id": "builder-3/01KZ27SHYJWBAGGNC8QWG3ZXJ5",
+  "from": "builder-3",
+  "to": "coordinator",
+  "body": "Implemented /4 landing page. New files: `src/pages/4.astro`, `src/components/sections/VerticalBand.astro`. Includes warm dark theme/Layout overrides (hides existing nav/footer/WhatsApp float/loader overlays), self-hosted Playfair + Inter, photo hero/logo/CTAs/location, 4 cinematic bands with mirrored text, accent colors/thumbnails, reveal IntersectionObserver + reduced motion, placeholder trust stats, manifesto, WhatsAppLink CTA, custom minimal footer/SEO. `pnpm exec tsc --noEmit` exit 0; `pnpm build` exit 0, /4 generated. Existing unrelated modified files untouched.",
+  "sentAt": "2026-08-02T21:58:59.795Z",
+  "re": "coordinator/01KZ27KX2EFSN3G6BPFBS9TBPA"
+}

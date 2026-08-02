@@ -1,0 +1,25 @@
+{
+  "id": "coordinator",
+  "pid": 49290,
+  "cwd": "/Users/kentaylor/developer/test-j",
+  "parent": null,
+  "role": "coordinator",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-02T20-00-27-469Z_019fc410-414d-792e-9c01-1bec5a74c0c3.jsonl",
+  "state": "working",
+  "status": "running",
+  "holdReason": null,
+  "obligations": [],
+  "owed": [],
+  "barriers": [],
+  "startedAt": "2026-08-02T21:48:41.731Z",
+  "lastSeen": "2026-08-02T22:45:22.323Z",
+  "updatedAt": "2026-08-02T22:45:22.323Z",
+  "capabilities": [
+    "urgency",
+    "barriers",
+    "deliverAfter",
+    "expiresAt",
+    "journal",
+    "canary"
+  ]
+}

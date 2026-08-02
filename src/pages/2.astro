@@ -1,0 +1,83 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Triptych from "@/components/islands/Triptych.tsx";
+// Self-hosted fonts — no render-blocking Google Fonts <link> in <head>.
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
+
+const phone = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "5925027145";
+const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I would like to learn more.")}`;
+---
+
+<Layout
+  title="JIVISHGY | Interactive"
+  description="Choose your vertical — Farming, Real Estate, or Auditing & Accounting. JIVISHGY, Georgetown, Guyana."
+  canonicalUrl="/2"
+  keywords="JIVISHGY, Guyana, Farming, Real Estate, Auditing, Accounting"
+>
+  <!-- Fonts are self-hosted via @fontsource (imported in frontmatter) — no
+       external <link> tags, nothing render-blocking. -->
+
+  <!-- Section 1 — the Triptych (the choice itself) -->
+  <Triptych client:load />
+
+  <!-- Section 3 — footer strip -->
+  <footer class="flex flex-col items-center justify-between gap-3 border-t border-white/15 bg-[#111111] px-8 py-5 text-sm text-white sm:flex-row sm:py-6">
+    <p class="font-display text-lg font-bold tracking-wide">JIVISHGY &copy; 2025</p>
+    <p class="text-white/70">Georgetown, Guyana</p>
+    <div class="flex items-center gap-6">
+      <a href="/contact" class="font-semibold text-white underline underline-offset-4 transition-colors hover:text-emerald-400">
+        Contact
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-white underline underline-offset-4 transition-colors hover:text-emerald-400"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </footer>
+  <!-- Light page → override Layout's dark #1e293b theme-color at runtime.
+       Layout owns <head> (constraint: don't touch it), so this inline script
+       retargets the meta tag after paint. Brief dark browser-chrome flash on
+       load is possible but short-lived. -->
+  <script>
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", "#F5F5F0");
+  </script>
+</Layout>
+
+<style is:global>
+  /* Light warm base — overrides Layout's dark slate gradient */
+  body {
+    background: #f5f5f0 !important;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  /* Display font for bold labels / numbers */
+  .font-display {
+    font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Hide Layout's chrome overlays (blue tint + texture) — flat color only */
+  body > div.absolute {
+    display: none;
+  }
+
+  /* Full-bleed triptych: strip Layout main's container padding / max-width */
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* Hide Layout's default dark footer — page has its own footer strip */
+  body > div.z-10 > footer {
+    display: none;
+  }
+</style>

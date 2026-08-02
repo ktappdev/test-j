@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ27NEWBWH781CD7VANSDTYP",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Implemented only `src/pages/auditing.astro`. Added page-local `body::before` fixed rgba(0,0,0,.2) scrim (z-index 1; Layout content wrapper z10), plus dark section treatments (`bg-slate-950/70` / `bg-slate-900/75`), varied md spacing, border-top dividers. Replaced `bg-white/5` card with `bg-slate-900/70 backdrop-blur-sm`. Unified all content-card hovers to `hover:-translate-y-1 hover:bg-slate-800/70 transition-all duration-300`. Changed ContactForm `serviceType` from `legal` to accepted `general` (union has farming/real-estate/legal/general/tax; no auditing). `pnpm exec tsc --noEmit` pass. `pnpm build` pass (only existing Browserslist/localStorage warnings). Dist grep confirms classes/serviceType.",
+  "sentAt": "2026-08-02T21:56:45.580Z",
+  "re": "coordinator/01KZ27H0H4YSZBN64BNRTSNKA9"
+}

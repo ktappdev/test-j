@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ1YZAMX50FJJECWWBTDHKDV",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "All 3 tasks done. Verified.\n\nTASK 1 — home.astro deprecated:\n- Added `<!-- DEPRECATED: Use index.astro instead. This file kept for reference only. -->` as first line, before frontmatter. No functional change.\n\nTASK 2 — /test route created:\n- src/pages/test.astro = exact copy of index.astro, only canonicalUrl changed \"/\" → \"/test\". Verified via diff (identical modulo canonicalUrl).\n- Build confirms /test/index.html generated.\n\nTASK 3 — SSR warning fixed:\n- AnimatedLogo.tsx: imported useEffect, added `const useIsomorphicLayoutEffect = typeof window !== \"undefined\" ? useLayoutEffect : useEffect`, replaced the single useLayoutEffect call. grep shows 2 occurrences (definition + call site).\n\nVerification:\n- `pnpm exec tsc --noEmit` → exit 0\n- `pnpm build` → Complete! 10 pages built, /test/index.html present\n\nConstraints respected: astro.config.mjs untouched, Layout.astro untouched, no tests added. URL for manual test: localhost:4321/test",
+  "sentAt": "2026-08-02T19:24:51.744Z",
+  "re": "coordinator/01KZ1YYFDZYJD4GYZDVK4P4C4H"
+}

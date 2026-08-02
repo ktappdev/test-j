@@ -3,6 +3,7 @@ import "../styles/globals.css";
 import Nav from "../components/Nav.astro";
 import { ViewTransitions } from "astro:transitions";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
+import LogoLoader from "../components/LogoLoader.astro";
 
 interface Props {
 	title: string;
@@ -29,6 +30,34 @@ const currentUrl = canonicalUrl ? `${siteUrl}${canonicalUrl}` : Astro.url.href;
 // Ensure OG image is absolute URL
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
+// Custom premium wipe view transition (replaces default fade).
+// old: page recedes — scale up + blur + fade out (300ms)
+// new: page rises in — clip-path wipe + scale up from 0.96 (350ms)
+// backwards mirrors both. cubic-bezier(0.22, 1, 0.36, 1) = power3.inOut feel.
+const wipeTransition = {
+	forwards: {
+		old: [{ name: 'wipe-out', duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' }],
+		new: [{ name: 'wipe-in', duration: 350, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' }],
+	},
+	backwards: {
+		old: [{ name: 'wipe-out-back', duration: 350, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' }],
+		new: [{ name: 'wipe-in-back', duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' }],
+	},
+};
+
+// Chrome (nav/footer/background) gets a gentle fade while main wipes —
+// avoids compounding scale/blur on html + main.
+const chromeTransition = {
+	forwards: {
+		old: [{ name: 'chrome-fade-out', duration: 300, easing: 'ease-out', fillMode: 'both' }],
+		new: [{ name: 'chrome-fade-in', duration: 300, easing: 'ease-in', fillMode: 'both' }],
+	},
+	backwards: {
+		old: [{ name: 'chrome-fade-out', duration: 300, easing: 'ease-out', fillMode: 'both' }],
+		new: [{ name: 'chrome-fade-in', duration: 300, easing: 'ease-in', fillMode: 'both' }],
+	},
+};
+
 // Default structured data for the organization
 const defaultStructuredData = {
   "@context": "https://schema.org",
@@ -42,7 +71,7 @@ const defaultStructuredData = {
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="fade">
+<html lang="en" transition:animate={chromeTransition}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,8 +111,16 @@ const defaultStructuredData = {
 		
 		<!-- Structured Data -->
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData || defaultStructuredData)} />
+
+		<!-- No-JS fallback: keep Reveal content visible without JavaScript -->
+		<noscript>
+			<style>
+				[data-reveal] { opacity: 1 !important; transform: none !important; }
+			</style>
+		</noscript>
 	</head>
 	<body class={backgroundImage ? "min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed" : "min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative"} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
+		<LogoLoader />
 		<!-- Dark overlay for background images -->
 		<div class={backgroundImage ? "fixed inset-0 bg-black/40 pointer-events-none" : "hidden"}></div>
 		<!-- Corporate overlay for sophisticated depth -->
@@ -94,7 +131,7 @@ const defaultStructuredData = {
 		<Nav />
 		<main
 			class="flex-grow container mx-auto px-4 py-8"
-			transition:animate="fade"
+			transition:animate={wipeTransition}
 		>
 			<slot />
 		</main>
@@ -107,3 +144,80 @@ const defaultStructuredData = {
 		</div>
 	</body>
 </html>
+
+<style is:global>
+	/* Premium wipe view-transition keyframes */
+	@keyframes wipe-out {
+		from {
+			opacity: 1;
+			transform: scale(1);
+			filter: blur(0);
+		}
+		to {
+			opacity: 0;
+			transform: scale(1.06);
+			filter: blur(8px);
+		}
+	}
+	@keyframes wipe-in {
+		from {
+			opacity: 0;
+			transform: scale(0.96);
+			clip-path: inset(100% 0 0 0);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+			clip-path: none;
+		}
+	}
+	/* Back button: mirror the forward wipe (page collapses down, previous page re-enters) */
+	@keyframes wipe-out-back {
+		from {
+			opacity: 1;
+			transform: scale(1);
+			clip-path: inset(0);
+		}
+		to {
+			opacity: 0;
+			transform: scale(0.96);
+			clip-path: inset(100% 0 0 0);
+		}
+	}
+	@keyframes wipe-in-back {
+		from {
+			opacity: 0;
+			transform: scale(1.06);
+			filter: blur(8px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+			filter: none;
+		}
+	}
+	@keyframes chrome-fade-out {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes chrome-fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	/* Reduced motion: instant swap, no blur/scale/wipe */
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-old(*),
+		::view-transition-new(*) {
+			animation: none;
+		}
+		[data-astro-transition-fallback='old'] [data-astro-transition-scope],
+		[data-astro-transition-fallback='old'][data-astro-transition-scope],
+		[data-astro-transition-fallback='new'] [data-astro-transition-scope],
+		[data-astro-transition-fallback='new'][data-astro-transition-scope] {
+			animation: none !important;
+		}
+	}
+</style>

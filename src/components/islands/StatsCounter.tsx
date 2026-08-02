@@ -40,6 +40,14 @@ export default function StatsCounter({
 
   useEffect(() => {
     if (!started) return;
+    // Respect prefers-reduced-motion: jump straight to the final value.
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDisplay(value);
+      return;
+    }
     const start = performance.now();
     const from = 0;
     const to = value;

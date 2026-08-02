@@ -1,0 +1,179 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  color: string;
+  colorDark: string;
+  body: string;
+  bullets?: string[];
+  href: string;
+  mirrored?: boolean;
+  /** Optional full-bleed photo background. When set, replaces the flat color blocks with the image + dark cinematic overlay. */
+  image?: string;
+}
+
+const {
+  number,
+  title,
+  color,
+  colorDark,
+  body,
+  bullets = [],
+  href,
+  mirrored = false,
+  image,
+} = Astro.props;
+---
+
+<section
+  id={`chapter-${parseInt(number)}`}
+  aria-label={`Chapter ${number}: ${title}`}
+  class="editorial-chapter relative min-h-screen overflow-hidden border-t border-white/10"
+>
+  {image && (
+    <>
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      {/* Dark cinematic overlay: heavier on the title side for text contrast */}
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35"
+        aria-hidden="true"
+      ></div>
+    </>
+  )}
+
+  <!-- Subtle film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <div
+    class:list={[
+      "grid min-h-screen",
+      mirrored
+        ? "grid-cols-1 md:grid-cols-[60%_40%]"
+        : "grid-cols-1 md:grid-cols-[40%_60%]",
+    ]}
+  >
+    <!-- Number + vertical name block (left column by default; right when mirrored) -->
+    <div
+      data-editorial-reveal
+      class="editorial-half relative z-10 flex min-h-[55vh] flex-col items-center justify-center gap-5 p-10 text-center md:min-h-screen md:items-start md:p-16 md:text-left"
+      style={image ? undefined : { backgroundColor: color }}
+    >
+      <p
+        aria-hidden="true"
+        class="select-none font-serif text-8xl leading-none text-white/10 md:text-9xl"
+      >
+        {number}
+      </p>
+      <h3 class="font-serif text-4xl italic uppercase leading-[1.05] text-[#F5F5F0] md:text-6xl">
+        {title}
+      </h3>
+    </div>
+
+    <!-- Body copy + CTA block (right column by default; left when mirrored) -->
+    <div
+      data-editorial-reveal
+      class="editorial-half relative z-10 flex min-h-[55vh] flex-col justify-center gap-8 border-t border-white/10 p-10 md:min-h-screen md:border-l md:p-16"
+      style={
+        image
+          ? { backgroundColor: "rgba(12, 12, 12, 0.35)" }
+          : { backgroundColor: colorDark }
+      }
+    >
+      <p class="text-lg leading-relaxed text-white/70">{body}</p>
+
+      {bullets.length > 0 && (
+        <ul class="space-y-3">
+          {bullets.map((item) => (
+            <li class="flex items-baseline gap-3 text-lg leading-relaxed text-white/70">
+              <span class="shrink-0 font-serif text-white/30" aria-hidden="true">
+                &mdash;
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <a
+        href={href}
+        class="inline-flex w-fit items-center gap-2 border-b border-white/30 pb-1 font-medium text-[#F5F5F0] transition-colors hover:border-white"
+      >
+        Explore {title}
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Reveal animation is opt-in: only runs when JS adds the `js` class to <html>.
+     No-JS visitors see the chapter immediately. */
+  .js .editorial-half {
+    opacity: 0;
+    transform: translateX(-3rem);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  .js .editorial-half:nth-child(2) {
+    transform: translateX(3rem);
+  }
+  .js .editorial-half.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .editorial-half {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Slide the two halves in from opposite edges when the chapter scrolls into view.
+  if (!document.documentElement.classList.contains('js')) {
+    document.documentElement.classList.add('js');
+  }
+
+  const halves = document.querySelectorAll<HTMLElement>('[data-editorial-reveal]');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    halves.forEach((el) => io.observe(el));
+  } else {
+    halves.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>

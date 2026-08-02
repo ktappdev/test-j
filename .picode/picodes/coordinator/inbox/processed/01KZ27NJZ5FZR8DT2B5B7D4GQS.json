@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ27NJZ5FZR8DT2B5B7D4GQS",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Implemented tax readability/polish. Option A: removed backgroundImage and mobile accounting background, removed consulting gray band; hero pill now px-8 py-8. Expanded duplicate tax/consulting descriptions, cleaned punctuation. ServiceCard now maps all existing icon names to lucide-react SVGs (backward-compatible optional icon), cards gain border, h-full, hover lift/shadow transition, stronger text. Verified dist/tax/index.html contains 17 SVGs, no tax background image. `pnpm exec tsc --noEmit` PASS; `pnpm build` PASS (only stale Browserslist + Node localStorage warnings). Files: src/pages/tax.astro, src/components/businesses/ServiceCard.astro.",
+  "sentAt": "2026-08-02T21:56:49.765Z",
+  "re": "coordinator/01KZ27H0H5CNTRAYXVQ1MW6YRJ"
+}

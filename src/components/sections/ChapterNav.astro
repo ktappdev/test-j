@@ -1,0 +1,98 @@
+---
+// Fixed bottom-right dot navigation between chapters.
+// Offset above the Layout's fixed WhatsApp button (bottom-4 right-4).
+interface Chapter {
+  id: string;
+  label: string;
+  num: string;
+  name: string;
+}
+
+const chapters: Chapter[] = [
+  { id: 'chapter-1', label: 'Chapter 1: Farming', num: '01', name: 'Farming' },
+  { id: 'chapter-2', label: 'Chapter 2: Real Estate', num: '02', name: 'Real Estate' },
+  { id: 'chapter-3', label: 'Chapter 3: Auditing & Accounting', num: '03', name: 'Auditing' },
+];
+---
+
+<nav aria-label="Chapters" class="fixed bottom-24 right-5 z-50 md:right-6">
+  <ul class="flex flex-col items-end gap-3">
+    {chapters.map((c) => (
+      <li>
+        <a
+          href={`#${c.id}`}
+          data-chapter={c.id}
+          aria-label={c.label}
+          class="chapter-dot group flex items-center gap-3 rounded-sm outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5F5F0]"
+        >
+          <span
+            class="chapter-label font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+            aria-hidden="true"
+          >
+            {c.num} {c.name}
+          </span>
+          <span
+            class="dot-marker block h-2.5 w-2.5 rounded-full border border-white/40 bg-transparent transition-colors duration-200"
+            aria-hidden="true"
+          ></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .chapter-dot.is-active .dot-marker {
+    border-color: #f5f5f0;
+    background-color: #f5f5f0;
+  }
+  .chapter-dot.is-active .chapter-label {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-dot .chapter-label,
+    .chapter-dot .dot-marker {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Highlight the dot for the chapter currently in view (middle band of viewport).
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-chapter]')
+  );
+  const targets = links
+    .map((link) => document.getElementById(link.dataset.chapter ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  function setActive(id: string | null) {
+    for (const link of links) {
+      const isActive = link.dataset.chapter === id;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  if ('IntersectionObserver' in window && targets.length > 0) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+          );
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+</script>

@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ270K7BRR7JJH0ANGAA7P69",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Updated Tax panel per tax.astro: image `/images/image_11.jpeg`, accent `#6366F1`, exact tagline `Tax Planning and Consultancy • Tax Administration • VAT • PAYE • NIS • Compliance`, bullets for Tax Planning & Consultancy, Return Filing & Compliance (VAT, PAYE), NIS Returns, Income Tax Liaison, document/percent SVG icon. Four-panel flex + PANELS.length keyboard behavior remain intact. `pnpm exec tsc --noEmit` pass; `pnpm build` pass (only existing Browserslist/localStorage warnings).",
+  "sentAt": "2026-08-02T21:45:21.899Z",
+  "re": "coordinator/01KZ26XEVR47GW37YC5ZGWBH18"
+}

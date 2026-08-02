@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ22P4CAHVBMCKYA7R633BCA",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Reviewer findings fixed. 3 changes across 2 files, both constraints-respecting (only a11y attrs + prop cleanup, no interaction changes, reduced-motion intact).\n\n1. CRITICAL a11y — `src/components/islands/TriptychPanel.tsx:129`: added `aria-hidden={!showSummary}` to summary content wrapper (icon + body + Explore CTA). Now SR skips summary when not hovered/locked; when locked, summary hidden + detail overlay visible (overlay already had `aria-hidden={!isLocked}` at :162). No double-announce.\n\n2. Prop cleanup — removed `isMobile` from `TriptychPanelProps` interface and destructuring in TriptychPanel.tsx; removed `isMobile={isMobile}` prop pass at Triptych.tsx:201. Note: Triptych.tsx keeps its internal `isMobile` state (line 121) — still required for `activeIndex` computation and desktop/mobile hover gating. Only the panel prop is gone. No TS warning ts(6133) remains.\n\n3. Optional nit done — TriptychPanel.tsx:62: `aria-label={`${title} — ${body.split(\".\")[0]}`}`. SR now hears e.g. \"Farming — Fresh Guyanese produce from our fields, button, collapsed\" instead of bare \"Farming\".\n\nVerification:\n- `pnpm exec tsc --noEmit` → exit 0, zero warnings\n- `pnpm build` → exit 0, 13 pages built\n- rg confirms no remaining `isMobile` reference in TriptychPanel.tsx; aria-hidden on both summary (:129) and detail overlay (:162) states",
+  "sentAt": "2026-08-02T20:29:44.715Z",
+  "re": "coordinator/01KZ22N8ZKJEBMFAV537YN0C0H"
+}

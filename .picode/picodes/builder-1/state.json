@@ -1,0 +1,56 @@
+{
+  "id": "builder-1",
+  "pid": 36692,
+  "cwd": "/Users/kentaylor/developer/test-j",
+  "parent": "coordinator",
+  "role": "builder",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-02T22-08-41-747Z_019fc485-a913-7fdc-a683-76551b12be62.jsonl",
+  "state": "done",
+  "status": "running",
+  "holdReason": null,
+  "obligations": [],
+  "owed": [],
+  "barriers": [
+    {
+      "id": "barrier.builder-1.1785708810416.0",
+      "pending": [
+        "builder-1/01KZ28M1F4YYCAVMA8PBZTTN1W"
+      ],
+      "mode": "all",
+      "createdAt": "2026-08-02T22:13:30.416Z",
+      "deadline": "2026-08-02T22:17:46.416Z",
+      "message": "Await coordinator feedback."
+    },
+    {
+      "id": "barrier.builder-1.1785708835788.1",
+      "pending": [
+        "builder-1/01KZ28MTK1C2XWCC7KW4SZM67M"
+      ],
+      "mode": "all",
+      "createdAt": "2026-08-02T22:13:55.788Z",
+      "deadline": "2026-08-02T22:16:03.787Z",
+      "message": "Await coordinator feedback."
+    },
+    {
+      "id": "barrier.builder-1.1785708878461.2",
+      "pending": [
+        "builder-1/01KZ28NVGWNXWNV4XMG6B0211A"
+      ],
+      "mode": "all",
+      "createdAt": "2026-08-02T22:14:38.461Z",
+      "deadline": "2026-08-02T22:16:46.461Z",
+      "message": "Await coordinator feedback."
+    }
+  ],
+  "startedAt": "2026-08-02T22:08:44.902Z",
+  "lastSeen": "2026-08-02T22:15:04.886Z",
+  "updatedAt": "2026-08-02T22:15:04.886Z",
+  "capabilities": [
+    "urgency",
+    "barriers",
+    "deliverAfter",
+    "expiresAt",
+    "journal",
+    "canary"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ28QBBH3F3PVYDTZFD9QR3H",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Rewrote src/pages/tax.astro fully. Uses Layout (no BusinessLayout/ServiceCard/backgroundImage), preserved taxServices/consultingServices arrays + SEO/structuredData, warm dark editorial sections, hero image_11, consulting image_13, ruled lists, manifesto, asymmetric contact, WhatsApp/direct links, skip-link, reveal observer/reduced motion. ContactForm remains client:load serviceType=tax; page-global overrides force #211F1B inputs, #A8A29A labels/placeholders, white/20 borders, indigo focus ring + submit. `pnpm exec tsc --noEmit` exit 0; `pnpm build` exit 0. Note updated tax array descriptions to exact requested copy and removed periods from consulting titles per spec.",
+  "sentAt": "2026-08-02T22:15:16.082Z",
+  "re": "coordinator/01KZ28DP7MD7HDCT21JNEWP4TV"
+}

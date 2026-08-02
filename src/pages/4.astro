@@ -1,0 +1,217 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import VerticalBand from "@/components/sections/VerticalBand.astro";
+import WhatsAppLink from "@/components/WhatsAppLink.astro";
+
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/playfair-display/latin-700-italic.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+
+---
+
+<Layout
+  title="JIVISHGY | Home"
+  description="JIVISHGY — one name, three ways to grow. Farming, real estate, auditing, and tax services serving Georgetown and communities across Guyana."
+  canonicalUrl="/4"
+>
+  <a
+    href="#verticals"
+    class="sr-only rounded-sm border border-white/30 bg-[#1A1A1A] px-4 py-2 text-[#F5F2EC] focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:not-sr-only"
+  >
+    Skip to content
+  </a>
+
+  <section class="hero relative flex min-h-screen items-center overflow-hidden px-6 py-12 md:px-14" aria-labelledby="hero-title">
+    <img src="/images/farming/farming-bg-lg.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-[#1A1A1A]/[0.65]" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center text-center">
+      <img src="/logo.svg" alt="JIVISHGY" class="mb-16 h-9 w-auto" width="100" height="128" />
+      <h1 id="hero-title" class="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight text-[#F5F2EC] md:text-7xl">
+        One Name. Three Ways to Grow.
+      </h1>
+      <p class="mt-7 max-w-2xl text-base leading-7 text-[#A8A29A] md:text-lg">
+        Farming · Real Estate · Auditing &amp; Tax — serving Georgetown and communities nationwide.
+      </p>
+      <div class="mt-10 flex flex-col items-center gap-6 sm:flex-row">
+        <a
+          href="#verticals"
+          class="rounded-sm bg-[#F5F2EC] px-8 py-4 font-semibold text-[#1A1A1A] transition-opacity hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-[#F5F2EC] focus:ring-offset-2 focus:ring-offset-[#1A1A1A]"
+        >
+          Explore Our Businesses
+        </a>
+        <a href="/contact" class="border-b border-[#F5F2EC]/60 pb-1 text-[#F5F2EC] transition-colors hover:border-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+    <p class="absolute bottom-8 left-6 z-10 flex items-center gap-2 font-mono text-xs tracking-wide text-[#A8A29A] md:left-14">
+      <svg class="h-4 w-4 text-[#F5F2EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" stroke-width="1.5" />
+      </svg>
+      Georgetown, Guyana
+    </p>
+  </section>
+
+  <section id="verticals" aria-labelledby="verticals-title" class="bg-[#1A1A1A]">
+    <h2 id="verticals-title" class="sr-only">Our businesses</h2>
+    <VerticalBand
+      number="01"
+      title="Farming"
+      body="Fresh produce from our own land — bora, okra, callaloo, eggplant. Wholesale and retail, delivered across Georgetown."
+      href="/farming"
+      image="/images/farming/farming-bg-lg.jpg"
+      accentColor="#3A6B4C"
+      thumbnails={["/images/farming/bora.png", "/images/farming/okra.png", "/images/farming/calaloo.png"]}
+    />
+    <VerticalBand
+      number="02"
+      title="Real Estate"
+      body="Homes, land, and commercial spaces. Buy, sell, or rent with a team that knows every neighborhood."
+      href="/real-estate"
+      image="/images/living-room.jpg"
+      accentColor="#B85C3E"
+      mirrored
+    />
+    <VerticalBand
+      number="03"
+      title="Auditing"
+      body="Thorough audits, accurate books, compliance you can rely on."
+      href="/auditing"
+      image="/images/accounting.webp"
+      accentColor="#C4A04A"
+    />
+    <VerticalBand
+      number="04"
+      title="Tax"
+      body="Tax planning, VAT, PAYE, NIS — filed right, filed on time."
+      href="/tax"
+      image="/images/image_11.jpeg"
+      accentColor="#4A5DB5"
+      mirrored
+    />
+  </section>
+
+  <section class="border-y border-white/10 bg-[#1A1A1A] py-16" aria-label="JIVISHGY at a glance">
+    <div data-reveal class="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 md:grid-cols-4 md:px-12">
+      <!-- PLACEHOLDER -->
+      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">15+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Years</p></div>
+      <!-- PLACEHOLDER -->
+      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">50+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Acres</p></div>
+      <!-- PLACEHOLDER -->
+      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">200+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Properties</p></div>
+      <!-- PLACEHOLDER -->
+      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">500+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Clients</p></div>
+    </div>
+    <div class="mx-auto mt-12 flex max-w-7xl items-center justify-center gap-2 px-6 font-mono text-xs text-[#A8A29A] md:px-12">
+      <svg class="h-4 w-4 shrink-0 text-[#F5F2EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" stroke-width="1.5" />
+      </svg>
+      Serving Georgetown and communities across Guyana
+    </div>
+  </section>
+
+  <section class="bg-[#1A1A1A] px-6 py-32 md:px-14" aria-labelledby="manifesto-title">
+    <h2 id="manifesto-title" class="sr-only">Why JIVISHGY</h2>
+    <div class="mx-auto max-w-4xl text-center">
+      <p data-reveal class="font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+        Local roots. Deep expertise. Each division run by specialists who know Guyana's soil, market, and regulations.
+      </p>
+      <p data-reveal class="mt-24 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+        One relationship, three services. Your produce supplier can also handle your property sale and your annual audit.
+      </p>
+      <p data-reveal class="mt-24 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+        Guyana first, always. We live here, work here, and invest in Guyanese communities.
+      </p>
+    </div>
+  </section>
+
+  <section class="flex min-h-[80vh] flex-col items-center justify-center bg-[#1A1A1A] px-6 py-32 text-center" aria-labelledby="cta-title">
+    <div data-reveal>
+      <h2 id="cta-title" class="font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">Ready to work together?</h2>
+      <div class="mt-10 flex flex-col items-center gap-5">
+        <WhatsAppLink class="whatsapp-cta rounded-sm bg-[#2D5F3F] px-8 py-4" message="Hello! I would like to learn more about JIVISHGY.">
+          Message us on WhatsApp
+        </WhatsAppLink>
+        <a href="mailto:info@jivishgy.com" class="text-[#A8A29A] underline decoration-[#A8A29A]/50 underline-offset-4 transition-colors hover:text-[#F5F2EC]">
+          Or email info@jivishgy.com
+        </a>
+        <p class="font-mono text-sm text-[#A8A29A]">+592 502 7145</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 bg-[#1A1A1A] px-6 py-12 md:px-14">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8">
+      <div class="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between">
+        <p class="font-serif text-xl text-[#F5F2EC]">JIVISHGY</p>
+        <p class="font-mono text-xs text-[#A8A29A]">Georgetown, Guyana</p>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#A8A29A]">
+        <a href="/farming" class="transition-colors hover:text-[#F5F2EC]">Farming</a>
+        <a href="/real-estate" class="transition-colors hover:text-[#F5F2EC]">Real Estate</a>
+        <a href="/auditing" class="transition-colors hover:text-[#F5F2EC]">Auditing</a>
+        <a href="/tax" class="transition-colors hover:text-[#F5F2EC]">Tax</a>
+        <a href="/contact" class="transition-colors hover:text-[#F5F2EC]">Contact</a>
+      </nav>
+      <p class="font-mono text-xs text-[#A8A29A]">© 2025 JIVISHGY. All rights reserved.</p>
+    </div>
+  </footer>
+</Layout>
+
+<style is:global>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #1A1A1A !important;
+    color: #F5F2EC;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  body > div:not(.relative) { display: none !important; }
+  body > div.relative > header,
+  body > div.relative > footer,
+  body > div.relative > a.fixed { display: none !important; }
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .font-serif { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+  .whatsapp-cta { border-radius: 0.125rem !important; background-color: #2D5F3F !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  }
+</script>

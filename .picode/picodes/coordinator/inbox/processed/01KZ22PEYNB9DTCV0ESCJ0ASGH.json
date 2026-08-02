@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ22PEYNB9DTCV0ESCJ0ASGH",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Done. All fixes applied, tsc + build pass.\n\n**Files modified:**\n1. `src/components/sections/EditorialChapter.astro` — added `id={`chapter-${parseInt(number)}`}` to `<section>`. parseInt strips leading zero so ids are chapter-1/2/3, matching ChapterNav's `data-chapter` values exactly.\n2. `src/pages/1.astro` — skip link now targets `#chapter-1` directly; removed now-unused `id=\"content\"` from hero section.\n\n**Verification (built dist/1/index.html):**\n- `id=\"chapter-1\"`, `id=\"chapter-2\"`, `id=\"chapter-3\"` all present → ChapterNav `getElementById` resolves all 3, IntersectionObserver active-dot now fires.\n- Hero CTA `href=\"#chapter-1\"` + skip link both resolve → \"Begin the Story\" scrolls to Chapter 1.\n- `id=\"content\"` no longer present (0 matches).\n- `pnpm exec tsc --noEmit` exit 0, `pnpm build` complete (13 pages).\n\n**Deviation from dispatch — finding #3 (grain CSS):** Not a real bug. Grep shows `.grain` rule declared exactly ONCE at `src/pages/1.astro:201` inside the `is:global` block. EditorialChapter.astro:15 (and lines 29-30, 136-137 in 1.astro) are just `<div class=\"grain\">` USAGE, not declarations — the global rule already covers all chapter usages. Nothing to consolidate; left unchanged. Reported stale line numbers rather than touching working CSS.",
+  "sentAt": "2026-08-02T20:29:55.541Z",
+  "re": "coordinator/01KZ22N8ZJQFJ6EN4M7S691K60"
+}

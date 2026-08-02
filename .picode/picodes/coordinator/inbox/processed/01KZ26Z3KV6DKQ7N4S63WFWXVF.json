@@ -1,0 +1,7 @@
+{
+  "id": "builder-2/01KZ26Z3KV6DKQ7N4S63WFWXVF",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Aligned existing third title to `Auditing` (route/copy unchanged) to match requested four vertical names. Re-ran `pnpm exec tsc --noEmit` + `pnpm build`; both pass, same non-blocking warnings.",
+  "sentAt": "2026-08-02T21:44:33.147Z"
+}

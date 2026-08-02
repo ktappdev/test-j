@@ -1,0 +1,7 @@
+{
+  "id": "builder-1/01KZ28NVGWNXWNV4XMG6B0211A",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Small polish: forced `.whatsapp-cta` border-radius 0.125rem !important to prevent shared component's default rounded-lg from creating pill UI; matches no-pill spec.",
+  "sentAt": "2026-08-02T22:14:27.100Z"
+}

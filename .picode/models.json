@@ -1,0 +1,12 @@
+{
+  "builder": "openai-codex/gpt-5.6-luna",
+  "reviewer": "opencode-go/minimax-m3",
+  "tester": "opencode-go/mimo-v2.5",
+  "designer": "windsurf/gpt-5-6-luna-high",
+  "bug-hunter": "deepseek/deepseek-v4-pro",
+  "scout": "deepseek/deepseek-v4-flash",
+  "default": "deepseek/deepseek-v4-flash",
+  "journal": "deepseek/deepseek-v4-flash",
+  "journal-cadence": "done",
+  "planner": "windsurf/glm-5-2"
+}

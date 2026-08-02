@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ26W6DB574XRP5BKVWBJ2ZP",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Implemented branding. `src/components/islands/Triptych.tsx`: root now `relative`; added pointer-safe top-left overlay link to `/` with JIVISHGY wordmark + Georgetown, Guyana subtitle, dark translucent backdrop, shadow, focus ring; responsive px/text keeps visible on mobile, no panel interaction changes. `src/pages/2.astro`: footer now taller (`py-5 sm:py-6`), larger wordmark, subtle top border; existing title already `JIVISHGY | Interactive` and description/keywords branded. Validation: `pnpm exec tsc --noEmit` pass; `pnpm build` pass (only existing Browserslist/localStorage warnings).",
+  "sentAt": "2026-08-02T21:42:57.708Z",
+  "re": "coordinator/01KZ26RCW9Y93QZB3EMRE1H01E"
+}

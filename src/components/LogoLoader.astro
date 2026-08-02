@@ -1,0 +1,211 @@
+---
+---
+
+<div
+	class="logo-loader"
+	data-logo-loader
+	role="status"
+	aria-label="Loading JIVISHGY"
+	aria-live="polite"
+	transition:persist="logo-loader"
+>
+	<div class="logo-loader__stage">
+		<div class="logo-loader__sparks" aria-hidden="true">
+			<span style="--x: 8%; --delay: 0s; --size: 4px"></span>
+			<span style="--x: 22%; --delay: 1.7s; --size: 3px"></span>
+			<span style="--x: 39%; --delay: 3.2s; --size: 5px"></span>
+			<span style="--x: 61%; --delay: 0.9s; --size: 3px"></span>
+			<span style="--x: 79%; --delay: 2.4s; --size: 4px"></span>
+			<span style="--x: 93%; --delay: 4.1s; --size: 3px"></span>
+		</div>
+		<div class="logo-loader__logo-wrap">
+			<div class="logo-loader__crown-glow" aria-hidden="true"></div>
+			<img class="logo-loader__logo" src="/logo.svg" alt="" width="2000" height="2570" decoding="async" />
+			<div class="logo-loader__sheen" aria-hidden="true"></div>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	(() => {
+		const getLoader = () => document.querySelector('[data-logo-loader]');
+		const showLoader = () => getLoader()?.classList.remove('logo-loader--hidden');
+		const hideLoader = () => getLoader()?.classList.add('logo-loader--hidden');
+
+		// View Transitions events cover both forward and back navigation.
+		document.addEventListener('astro:before-preparation', showLoader);
+		document.addEventListener('astro:before-swap', showLoader);
+		document.addEventListener('astro:page-load', hideLoader);
+		window.addEventListener('load', hideLoader, { once: true });
+
+		// Handle cached documents where load fired before this script ran.
+		if (document.readyState === 'complete') hideLoader();
+	})();
+</script>
+
+<style>
+	.logo-loader {
+		--loader-gold: #f4d13a;
+		position: fixed;
+		inset: 0;
+		z-index: 2147483647;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background:
+			radial-gradient(ellipse at 50% 36%, rgba(20, 56, 38, 0.96) 0%, rgba(12, 31, 22, 0.985) 68%),
+			#0c1f16;
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition: opacity 320ms ease, visibility 0s linear 320ms;
+	}
+
+	.logo-loader--hidden {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.logo-loader__stage {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+	}
+
+	.logo-loader__logo-wrap {
+		position: relative;
+		width: min(56vw, 260px);
+		filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.52));
+		transform-origin: 50% 100%;
+		animation: logo-loader-sway 6s ease-in-out infinite;
+	}
+
+	.logo-loader__logo {
+		display: block;
+		width: 100%;
+		height: auto;
+		clip-path: inset(100% 0 0 0);
+		opacity: 0;
+		animation:
+			logo-loader-grow 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards,
+			logo-loader-fade-in 0.6s ease-out 0.1s forwards;
+	}
+
+	.logo-loader__crown-glow {
+		position: absolute;
+		top: 2%;
+		left: 50%;
+		width: 46%;
+		aspect-ratio: 1;
+		transform: translate(-50%, -20%);
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(244, 209, 58, 0.58) 0%, rgba(244, 209, 58, 0) 70%);
+		opacity: 0;
+		pointer-events: none;
+		animation:
+			logo-loader-glow-in 0.8s ease-out 2.2s forwards,
+			logo-loader-pulse 2.8s ease-in-out 3s infinite;
+	}
+
+	.logo-loader__sheen {
+		position: absolute;
+		bottom: 0;
+		left: -30%;
+		width: 60%;
+		height: 26%;
+		background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+		transform: skewX(-20deg);
+		opacity: 0;
+		pointer-events: none;
+		mix-blend-mode: screen;
+		animation: logo-loader-sweep 1.1s ease-out 0.55s infinite;
+	}
+
+	.logo-loader__sparks {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.logo-loader__sparks span {
+		position: absolute;
+		bottom: 15%;
+		left: var(--x);
+		width: var(--size);
+		height: var(--size);
+		border-radius: 50%;
+		background: var(--loader-gold);
+		filter: blur(0.5px);
+		opacity: 0;
+		animation: logo-loader-float-up 6s ease-in var(--delay) infinite;
+	}
+
+	@keyframes logo-loader-grow {
+		from { clip-path: inset(100% 0 0 0); }
+		to { clip-path: inset(0 0 0 0); }
+	}
+
+	@keyframes logo-loader-fade-in {
+		to { opacity: 1; }
+	}
+
+	@keyframes logo-loader-glow-in {
+		to { opacity: 1; }
+	}
+
+	@keyframes logo-loader-pulse {
+		0%, 100% { transform: translate(-50%, -20%) scale(1); opacity: 0.55; }
+		50% { transform: translate(-50%, -20%) scale(1.15); opacity: 0.85; }
+	}
+
+	@keyframes logo-loader-sweep {
+		0% { left: -30%; opacity: 0; }
+		15% { opacity: 0.9; }
+		100% { left: 110%; opacity: 0; }
+	}
+
+	@keyframes logo-loader-sway {
+		0%, 100% { transform: rotate(-0.6deg); }
+		50% { transform: rotate(0.6deg); }
+	}
+
+	@keyframes logo-loader-float-up {
+		0% { transform: translateY(0) scale(0.4); opacity: 0; }
+		10% { opacity: 0.9; }
+		80% { opacity: 0.2; }
+		100% { transform: translateY(-260px) scale(1); opacity: 0; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.logo-loader,
+		.logo-loader--hidden {
+			transition: none;
+		}
+
+		.logo-loader__logo {
+			clip-path: none;
+			opacity: 1;
+			animation: none;
+		}
+
+		.logo-loader__logo-wrap,
+		.logo-loader__crown-glow,
+		.logo-loader__sheen,
+		.logo-loader__sparks span {
+			animation: none;
+		}
+
+		.logo-loader__crown-glow {
+			opacity: 0.55;
+		}
+	}
+</style>
+
+<noscript>
+	<style>
+		[data-logo-loader] { display: none !important; }
+	</style>
+</noscript>

@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ27FY1VKG81BG38PMP91MA1",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Implemented `src/components/LogoLoader.astro` and integrated `<LogoLoader />` in `src/layouts/Layout.astro`. Overlay is fixed full-viewport dark radial bg, persisted across Astro View Transitions, shown on `astro:before-preparation`/`astro:before-swap`, hidden on `astro:page-load`/window load; cached-doc readyState handled. CSS implements bottom→top clip-path grow + fade, crown glow/pulse, repeating sheen sweep, sway, six subtle floating gold particles, responsive `min(56vw, 260px)` logo. `prefers-reduced-motion` disables animations and shows static logo; noscript hides overlay. `node impeccable detect.mjs --json ...` clean. `pnpm exec tsc --noEmit` pass. `pnpm build` pass (only existing Browserslist/localStorage warnings).",
+  "sentAt": "2026-08-02T21:53:44.507Z",
+  "re": "coordinator/01KZ27BS3Q5AS7GAMT5J704XE4"
+}

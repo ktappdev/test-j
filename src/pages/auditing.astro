@@ -1,8 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
-import Reveal from "../components/islands/Reveal";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
+
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
 
 const highlightServices = [
   {
@@ -65,19 +71,10 @@ const accountingServices = [
 ];
 ---
 
-<style>
-  @media (max-width: 767px) {
-    body {
-      background-image: url('/images/accounting.webp') !important;
-    }
-  }
-</style>
-
-<Layout 
-  title="Professional Auditing & Accounting Services | Jivish & Associates - Guyana" 
-  description="Expert auditing and accounting services in Guyana with 25+ years of experience. ACCA-reviewed quality assurance, IFRS financial reporting, and comprehensive accounting solutions for businesses." 
-  ogImage="/images/image_11.jpeg" 
-  backgroundImage="/images/image_11.jpeg"
+<Layout
+  title="Professional Auditing & Accounting Services | Jivish & Associates - Guyana"
+  description="Expert auditing and accounting services in Guyana with 25+ years of experience. ACCA-reviewed quality assurance, IFRS financial reporting, and comprehensive accounting solutions for businesses."
+  ogImage="/images/image_11.jpeg"
   canonicalUrl="/auditing"
   keywords="auditing services Guyana, accounting Guyana, chartered accountant, IFRS reporting, financial audits, tax services Guyana, Georgetown accounting, business accounting, professional auditor, ACCA certified"
   structuredData={{
@@ -106,153 +103,299 @@ const accountingServices = [
     "sameAs": ["http://www.jivishgy.com"]
   }}
 >
-  <main>
-    <!-- Hero -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
-      <div class="relative container mx-auto px-4 py-24 md:py-32 text-center">
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg">
-          Auditing & Accounting
-        </h1>
-        <p class="mt-4 text-lg md:text-xl text-slate-200 max-w-2xl mx-auto">
-          25+ years of trusted statutory audits, tailored agreed-upon procedures, and IFRS-driven accounting.
-        </p>
-        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="#services" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20 transition-colors">
-            Our Services
-          </a>
-          <WhatsAppLink message="I need auditing or accounting services" variant="blue" />
+  <a
+    href="#main-content"
+    class="sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:not-sr-only focus:bg-[#F5F2EC] focus:px-4 focus:py-2 focus:text-[#1A1A1A]"
+  >
+    Skip to content
+  </a>
+
+  <div id="main-content">
+    <section
+      class="relative isolate flex min-h-[88svh] items-center overflow-hidden px-6 py-20 md:min-h-[92svh] md:px-14"
+      aria-labelledby="hero-title"
+    >
+      <img
+        src="/images/accounting.webp"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+      />
+      <div class="absolute inset-0 -z-10 bg-[rgba(26,26,26,0.70)]" aria-hidden="true"></div>
+      <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center">
+        <div class="max-w-[560px]">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#A8A29A]">
+            JIVISHGY <span aria-hidden="true">/</span> Auditing
+          </p>
+          <div class="mt-4 h-px w-14 bg-[#C4A04A]" aria-hidden="true"></div>
+          <h1 id="hero-title" class="mt-7 font-serif text-5xl leading-[1.04] tracking-tight text-[#F5F2EC] md:text-7xl">
+            Audits that stand up to scrutiny.
+          </h1>
+          <!-- PLACEHOLDER: confirm 25+ claim -->
+          <p class="mt-7 max-w-lg text-base leading-7 text-[#A8A29A] md:text-lg">
+            25+ years of trusted statutory audits, tailored agreed-upon procedures, and IFRS-driven accounting.
+          </p>
+          <div class="mt-9 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <a
+              href="#services"
+              class="rounded-sm bg-[#F5F2EC] px-8 py-4 font-semibold text-[#1A1A1A] transition-opacity hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-[#F5F2EC] focus:ring-offset-2 focus:ring-offset-[#1A1A1A]"
+            >
+              Explore services
+            </a>
+            <a
+              href="#contact"
+              class="border-b border-[#A8A29A] pb-1 text-[#A8A29A] transition-colors hover:border-[#F5F2EC] hover:text-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]"
+            >
+              Start a conversation
+            </a>
+          </div>
+          <WhatsAppLink
+            class="whatsapp-cta mt-7 rounded-sm px-6 py-3"
+            message="I need auditing or accounting services"
+          >
+            Message us on WhatsApp
+          </WhatsAppLink>
         </div>
       </div>
+      <p class="absolute bottom-8 left-6 z-10 font-mono text-xs tracking-wide text-[#A8A29A] md:left-14">
+        Georgetown, Guyana
+      </p>
     </section>
 
-    <!-- Services Highlights -->
-    <section id="services" class="py-16 bg-transparent">
-      <div class="container mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-          <p class="text-sm uppercase tracking-[0.25em] text-slate-300">Audit & Assurance</p>
-          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-white drop-shadow-lg">Independent assurance you can rely on</h2>
-          <p class="mt-4 text-slate-200">
-            Experienced and qualified professionals skilled in statutory audits, tailored non-statutory reviews, and focused agreed-upon procedures.
+    <section id="services" class="bg-[#1A1A1A] px-6 py-24 md:px-14 md:py-32" aria-labelledby="services-title">
+      <div class="mx-auto max-w-7xl">
+        <div data-reveal class="max-w-3xl">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#A8A29A]">01 / Audit &amp; assurance</p>
+          <h2 id="services-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+            Independent assurance, clearly delivered.
+          </h2>
+          <p class="mt-6 text-base leading-8 text-[#A8A29A] md:text-lg">
+            Experienced qualified professionals conduct statutory audits for private and public entities, plus non-statutory reviews and focused procedures.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          {highlightServices.map((service, index) => (
-            <Reveal client:visible delayMs={index * 120}>
-              <div class="group h-full bg-slate-900/70 backdrop-blur-sm border border-white/10 rounded-xl p-7 hover:-translate-y-1 hover:bg-slate-800/70 transition-all">
-                <div class="flex items-center justify-between gap-4">
-                  <h3 class="text-xl font-semibold text-white">{service.title}</h3>
-                  <span class="text-sm text-slate-400">{String(index + 1).padStart(2, "0")}</span>
+        <div class="mt-14 grid gap-12 md:grid-cols-12 md:items-start md:gap-10">
+          <ol class="editorial-list md:col-span-7" aria-label="Audit and assurance services">
+            {highlightServices.map((service, index) => (
+              <li data-reveal class="editorial-row group">
+                <span class="editorial-number">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 class="font-serif text-2xl text-[#F5F2EC] transition-colors group-hover:text-[#C4A04A] md:text-3xl">{service.title}</h3>
+                  <p class="mt-3 leading-7 text-[#A8A29A]">{service.description}</p>
                 </div>
-                <p class="mt-3 text-slate-200 leading-relaxed">{service.description}</p>
-              </div>
-            </Reveal>
-          ))}
+              </li>
+            ))}
+          </ol>
+          <img
+            src="/images/image_13.jpeg"
+            alt="Auditing evidence and context"
+            loading="lazy"
+            class="h-auto w-full aspect-[16/10] object-cover md:col-span-5 md:aspect-[4/5]"
+          />
         </div>
       </div>
     </section>
 
-    <!-- Auditing Services Detail -->
-    <section class="py-16 bg-transparent">
-      <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 items-start">
-        <div class="space-y-5">
-          <p class="text-sm uppercase tracking-[0.25em] text-slate-300">Auditing Services</p>
-          <h2 class="text-3xl md:text-4xl font-bold text-white drop-shadow-lg">Statutory and non-statutory assurance</h2>
-          <p class="text-slate-200 leading-relaxed">
-            Our team consists of experienced and qualified professionals skilled in conducting <strong>Statutory Audits</strong> for both small and large entities in the private and public sectors. We also deliver <strong>Non-Statutory Audits</strong> and focused reviews tailored to governance, compliance, and investor needs.
+    <section class="border-t border-white/10 bg-[#211F1B] px-6 py-24 md:px-14 md:py-32" aria-labelledby="procedures-title">
+      <div class="mx-auto max-w-7xl">
+        <div data-reveal class="max-w-3xl">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#A8A29A]">02 / Focused procedures</p>
+          <h2 id="procedures-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+            A closer look when the question is specific.
+          </h2>
+          <!-- PLACEHOLDER: confirm focused procedures intro copy -->
+          <p class="mt-6 text-base leading-8 text-[#A8A29A] md:text-lg">
+            Targeted work for the parts of an operation that need independent eyes.
           </p>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="bg-slate-900/70 border border-white/10 rounded-xl p-5 backdrop-blur-sm">
-              <h3 class="text-lg font-semibold text-white">Agreed-Upon Procedures</h3>
-              <ul class="mt-3 space-y-2 text-slate-200 text-sm list-disc list-inside">
-                {auditProcedures.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="bg-slate-900/70 border border-white/10 rounded-xl p-5 backdrop-blur-sm">
-              <h3 class="text-lg font-semibold text-white">Industries & Entities Served</h3>
-              <ul class="mt-3 space-y-2 text-slate-200 text-sm list-disc list-inside">
-                {auditIndustries.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
 
-        <div class="space-y-4">
-          <div class="bg-slate-900/70 border border-white/10 rounded-xl p-6 backdrop-blur-sm">
-            <h3 class="text-xl font-semibold text-white">Assurance that scales with you</h3>
-            <p class="mt-3 text-slate-200 leading-relaxed">
-              From joint ventures and pension schemes to corporations and non-profits, we bring disciplined audit methodologies, clear communication, and actionable reporting.
-            </p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-6">
-            <h3 class="text-xl font-semibold text-white">Why clients choose us</h3>
-            <ul class="mt-3 space-y-2 text-slate-200 text-sm list-disc list-inside">
-              <li>Evidence-driven approach with transparent findings</li>
-              <li>Practical recommendations aligned to operations</li>
-              <li>Timely delivery and responsive partner involvement</li>
-            </ul>
-          </div>
+        <ol class="editorial-list mt-14 max-w-3xl" aria-label="Focused audit procedures">
+          {auditProcedures.map((procedure, index) => (
+            <li data-reveal class="editorial-row group">
+              <span class="editorial-number">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="font-serif text-2xl text-[#F5F2EC] transition-colors group-hover:text-[#C4A04A] md:text-3xl">{procedure}</h3>
+                <!-- PLACEHOLDER: confirm procedure description copy -->
+                <p class="mt-3 leading-7 text-[#A8A29A]">A defined scope, agreed evidence, and findings your team can act on.</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div data-reveal class="mt-16 max-w-4xl border-t border-[#C4A04A] pt-6">
+          <h3 class="font-mono text-xs tracking-[0.2em] text-[#C4A04A]">Industries &amp; entities served</h3>
+          <p class="mt-5 text-lg leading-9 text-[#F5F2EC] md:text-xl">
+            {auditIndustries.map((industry, index) => (
+              <span>{industry}{index < auditIndustries.length - 1 && <span aria-hidden="true"> <span class="text-[#C4A04A]">·</span> </span>}</span>
+            ))}
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Accounting Services Detail -->
-    <section class="py-16 bg-transparent">
-      <div class="container mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-          <p class="text-sm uppercase tracking-[0.25em] text-slate-300">Accounting Services</p>
-          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-white drop-shadow-lg">IFRS-focused accounting and actionable reporting</h2>
-          <p class="mt-4 text-slate-200">
+    <section class="border-t border-white/10 bg-[#1A1A1A] px-6 py-24 md:px-14 md:py-32" aria-labelledby="accounting-title">
+      <div class="mx-auto max-w-7xl">
+        <div data-reveal class="max-w-3xl">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#A8A29A]">03 / Accounting &amp; reporting</p>
+          <h2 id="accounting-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+            Books built for decisions.
+          </h2>
+          <p class="mt-6 text-base leading-8 text-[#A8A29A] md:text-lg">
             Accounting system design, budgeting and MIS, financial reporting under IFRS, and detailed asset accounting management supported by data-driven analysis.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ol class="editorial-list mt-14 grid md:grid-flow-col md:grid-cols-2 md:grid-rows-3 md:gap-x-12" aria-label="Accounting and reporting services">
           {accountingServices.map((service, index) => (
-            <Reveal client:visible delayMs={index * 90}>
-              <div class="h-full bg-slate-900/70 border border-white/10 rounded-xl p-6 backdrop-blur-sm hover:bg-slate-800/70 transition-colors">
-                <div class="flex items-start justify-between gap-4">
-                  <h3 class="text-lg font-semibold text-white leading-tight">{service.title}</h3>
-                  <span class="text-sm text-slate-400">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <ul class="mt-3 space-y-2 text-slate-200 text-sm list-disc list-inside">
-                  {service.points.map((point) => (
-                    <li>{point}</li>
-                  ))}
-                </ul>
+            <li data-reveal class="editorial-row group">
+              <span class="editorial-number">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="font-serif text-xl leading-tight text-[#F5F2EC] transition-colors group-hover:text-[#C4A04A] md:text-2xl">{service.title}</h3>
+                <p class="mt-3 leading-7 text-[#A8A29A]">Practical support for confident financial decisions.</p>
+                <p class="mt-2 text-sm leading-6 text-[#A8A29A]">{service.points.join("; ")}.</p>
               </div>
-            </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-16 bg-transparent">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8 text-white drop-shadow-lg">Get in Touch</h2>
-        
-        <div class="max-w-2xl mx-auto bg-slate-900/70 backdrop-blur-sm rounded-xl p-6 border border-white/10">
-          <ContactForm 
+    <section class="bg-[#1A1A1A] px-6 py-32 md:px-14 md:py-40" aria-labelledby="manifesto-title">
+      <h2 id="manifesto-title" class="sr-only">Why work with us</h2>
+      <div class="mx-auto max-w-[820px] text-center">
+        <p data-reveal class="font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+          Local roots. Deep expertise. Each division run by specialists who know Guyana's soil, market, and regulations.
+        </p>
+        <div class="mx-auto my-16 h-px w-12 bg-[#C4A04A]" aria-hidden="true"></div>
+        <!-- PROPOSED copy -->
+        <p data-reveal class="font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+          Evidence-driven work, practical recommendations, and responsive partner involvement.
+        </p>
+        <div class="mx-auto my-16 h-px w-12 bg-[#C4A04A]" aria-hidden="true"></div>
+        <!-- PROPOSED copy -->
+        <p data-reveal class="font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+          Clear books make better decisions. We bring disciplined methods and useful reporting to every engagement.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="border-t border-white/10 bg-[#211F1B] px-6 py-24 md:min-h-[75svh] md:px-14 md:py-32" aria-labelledby="contact-title">
+      <div class="mx-auto grid max-w-7xl gap-14 md:grid-cols-12 md:items-start md:gap-12">
+        <div data-reveal class="md:col-span-5">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#A8A29A]">04 / Contact</p>
+          <h2 id="contact-title" class="mt-5 font-serif text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+            Let's make your next audit clear.
+          </h2>
+          <div class="mt-9 space-y-4 text-[#A8A29A]">
+            <WhatsAppLink class="whatsapp-cta rounded-sm px-6 py-3" message="I need auditing or accounting services">
+              WhatsApp us
+            </WhatsAppLink>
+            <a href="mailto:jpsoffice@jivishgy.com" class="block w-fit border-b border-[#A8A29A] pb-1 transition-colors hover:border-[#F5F2EC] hover:text-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]">jpsoffice@jivishgy.com</a>
+            <a href="tel:+5925027145" class="block w-fit border-b border-[#A8A29A] pb-1 transition-colors hover:border-[#F5F2EC] hover:text-[#F5F2EC] focus:outline-none focus:ring-2 focus:ring-[#F5F2EC]">+592 502 7145</a>
+          </div>
+          <p class="mt-10 font-mono text-xs leading-6 text-[#A8A29A]">Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
+        </div>
+
+        <div data-reveal class="audit-contact-form md:col-span-7">
+          <ContactForm
             client:load
-            serviceType="legal" 
+            serviceType="general"
             serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
             templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
             publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
-            theme={{ accent: '#6b7280' }} 
+            theme={{ accent: "#C4A04A" }}
           />
-          
-          <div class="mt-6 text-center text-slate-200">
-            <p>Lot 6 Church Street, Company Path, Cummingsburg, Georgetown, Guyana</p>
-            <p class="mt-2">Phone: +592 502 7145 | Email: jpsoffice@jivishgy.com</p>
-          </div>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </Layout>
+
+<style is="global">
+  html { scroll-behavior: smooth; }
+  body {
+    background: #1A1A1A !important;
+    color: #F5F2EC;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  body > div.absolute.pointer-events-none { display: none !important; }
+  header {
+    background: #1A1A1A !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .font-serif { font-family: "Playfair Display", Georgia, serif; }
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  footer {
+    background: #1A1A1A !important;
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+  }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+  .editorial-list { list-style: none; margin: 0; padding: 0; }
+  .editorial-row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem 0;
+    transition: border-color 0.25s ease;
+  }
+  .editorial-row:hover { border-color: #C4A04A; }
+  .editorial-number { color: #C4A04A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; letter-spacing: 0.08em; }
+  .editorial-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .whatsapp-cta { background-color: #2D5F3F !important; border-radius: 0.125rem !important; }
+  .audit-contact-form input,
+  .audit-contact-form textarea {
+    background: #211F1B !important;
+    border-color: rgba(255,255,255,0.2) !important;
+    color: #F5F2EC !important;
+  }
+  .audit-contact-form input::placeholder,
+  .audit-contact-form textarea::placeholder { color: #A8A29A !important; opacity: 1; }
+  .audit-contact-form label { color: #A8A29A !important; }
+  .audit-contact-form input:focus,
+  .audit-contact-form textarea:focus {
+    border-color: #C4A04A !important;
+    box-shadow: 0 0 0 2px rgba(196,160,74,0.35) !important;
+    outline: none !important;
+  }
+  .audit-contact-form button[type="submit"] { color: #1A1A1A !important; }
+  @media (min-width: 768px) {
+    .editorial-row { padding: 2.5rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  }
+</script>

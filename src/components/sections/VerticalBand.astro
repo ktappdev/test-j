@@ -1,0 +1,74 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  body: string;
+  href: string;
+  image: string;
+  accentColor: string;
+  mirrored?: boolean;
+  thumbnails?: string[];
+}
+
+const {
+  number,
+  title,
+  body,
+  href,
+  image,
+  accentColor,
+  mirrored = false,
+  thumbnails = [],
+} = Astro.props;
+
+const headingId = `vertical-${number}`;
+---
+
+<section
+  aria-labelledby={headingId}
+  class="vertical-band relative isolate flex min-h-[60vh] items-center overflow-hidden border-t border-white/10"
+>
+  <img src={image} alt="" aria-hidden="true" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy" />
+  <div class="absolute inset-0 -z-10 bg-[#1A1A1A]/60" aria-hidden="true"></div>
+  <div class="mx-auto grid w-full max-w-7xl grid-cols-1 px-6 py-24 md:grid-cols-2 md:px-12 lg:px-16">
+    <div
+      data-reveal
+      class:list={[
+        "max-w-xl",
+        mirrored ? "md:col-start-2 md:justify-self-end" : "md:col-start-1",
+      ]}
+    >
+      <p class="font-mono text-xs tracking-[0.22em] text-[#A8A29A]">
+        {number} <span aria-hidden="true">/</span> {title}
+      </p>
+      <h2 id={headingId} class="mt-5 font-serif text-4xl leading-tight tracking-tight text-[#F5F2EC] md:text-6xl">
+        {title}
+      </h2>
+      <p class="mt-6 max-w-lg text-base leading-8 text-[#A8A29A] md:text-lg">
+        {body}
+      </p>
+      <a
+        href={href}
+        class="mt-8 inline-flex items-center border-b border-current pb-1 font-mono text-sm transition-opacity hover:opacity-70 focus:outline-none focus:ring-2 focus:ring-[#F5F2EC] focus:ring-offset-2 focus:ring-offset-[#1A1A1A]"
+        style={`color: ${accentColor}`}
+      >
+        See our {title.toLowerCase()} <span aria-hidden="true" class="ml-2">→</span>
+      </a>
+      {thumbnails.length > 0 && (
+        <div class="mt-10 flex gap-3" aria-label="Featured produce">
+          {thumbnails.map((thumbnail) => (
+            <img
+              src={thumbnail}
+              alt=""
+              aria-hidden="true"
+              class="h-16 w-16 rounded-sm object-cover"
+              loading="lazy"
+              width="64"
+              height="64"
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ28M1F4YYCAVMA8PBZTTN1W",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Rewrote `src/pages/auditing.astro` end-to-end. Preserved all frontmatter arrays + SEO/structuredData; switched to Layout without backgroundImage; added warm dark editorial hero, ruled service lists, focused procedures/industries, accounting split columns, manifesto, asymmetric contact CTA, skip link, responsive image crops, reveal observer, reduced-motion styles. ContactForm remains `client:load serviceType=\"general\"`; page-scoped `.audit-contact-form` overrides inputs/textareas to #211F1B, warm labels/placeholders, gold focus ring, gold submit via theme accent. WhatsApp links use green #2D5F3F. Hidden Layout background gradient/texture overlays only; nav/footer remain visible, footer darkened. Verified dist/auditing output contains all sections/images/fonts. `pnpm exec tsc --noEmit` PASS; `pnpm build` PASS (14 pages). Only target file intentionally edited; pre-existing repo modifications untouched.",
+  "sentAt": "2026-08-02T22:13:27.653Z",
+  "re": "coordinator/01KZ28DP7MD7HDCT21JNEWP4TT"
+}

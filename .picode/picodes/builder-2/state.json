@@ -1,0 +1,25 @@
+{
+  "id": "builder-2",
+  "pid": 36839,
+  "cwd": "/Users/kentaylor/developer/test-j",
+  "parent": "coordinator",
+  "role": "builder",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-02T22-08-42-993Z_019fc485-adf1-70e8-9691-a32797b64c27.jsonl",
+  "state": "thinking",
+  "status": "running",
+  "holdReason": null,
+  "obligations": [],
+  "owed": [],
+  "barriers": [],
+  "startedAt": "2026-08-02T22:08:46.179Z",
+  "lastSeen": "2026-08-02T22:15:16.623Z",
+  "updatedAt": "2026-08-02T22:15:16.623Z",
+  "capabilities": [
+    "urgency",
+    "barriers",
+    "deliverAfter",
+    "expiresAt",
+    "journal",
+    "canary"
+  ]
+}
