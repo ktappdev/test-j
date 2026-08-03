@@ -2,9 +2,6 @@
 interface Item {
   title: string;
   subtitle?: string;
-  image: string;
-  cols?: string; // tailwind col-span
-  rows?: string; // tailwind row-span
 }
 
 interface Props {
@@ -12,28 +9,37 @@ interface Props {
 }
 
 const { items = [
-  { title: 'Waterfront', subtitle: 'Views & breezes', image: '/images/image_31.jpeg', cols: 'md:col-span-2', rows: 'row-span-2' },
-  { title: 'City Center', subtitle: 'Walk to markets', image: '/images/image_18.jpeg' },
-  { title: 'Suburban', subtitle: 'Quiet streets', image: '/images/image_16.jpeg' },
-  { title: 'New Builds', subtitle: 'Modern living', image: '/images/image_20.jpeg' },
-  { title: 'Parks & Schools', subtitle: 'Family friendly', image: '/images/image_25.jpeg' },
+  { title: 'Waterfront', subtitle: 'Views and breezes' },
+  { title: 'City Center', subtitle: 'Walk to markets and services' },
+  { title: 'Suburban', subtitle: 'Quiet streets and more space' },
+  { title: 'New Builds', subtitle: 'Modern living and fresh layouts' },
+  { title: 'Parks & Schools', subtitle: 'Family-friendly surroundings' },
 ] } = Astro.props;
 ---
 
-<section class="py-16 bg-white">
+<section class="border-y border-slate-200 bg-white py-16">
   <div class="container mx-auto px-4">
-    <h2 class="text-3xl font-bold text-center mb-10">Neighborhood Highlights</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-[160px] md:auto-rows-[200px] gap-4">
-      {items.map((item) => (
-        <a href="#featured" class={`relative group overflow-hidden rounded-xl ${item.cols ?? ''} ${item.rows ?? ''}`}>
-          <img src={item.image} alt={item.title} class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-          <div class="absolute bottom-0 left-0 right-0 p-4">
-            <h3 class="text-white text-lg font-semibold drop-shadow">{item.title}</h3>
-            {item.subtitle && <p class="text-white/90 text-sm">{item.subtitle}</p>}
-          </div>
-        </a>
-      ))}
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Areas to consider</p>
+      <h2 class="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">Neighborhood Highlights</h2>
+      <p class="mt-4 text-lg leading-8 text-slate-600">
+        Tell us what matters most — access, space, quiet, or convenience — and we can help narrow the search.
+      </p>
     </div>
+
+    <ul class="mx-auto mt-10 grid max-w-5xl gap-x-12 md:grid-cols-2">
+      {items.map((item, index) => (
+        <li class="border-t border-slate-200 py-5 last:md:border-b-0">
+          <a href="#featured" class="group flex items-start justify-between gap-6">
+            <span>
+              <span class="block font-mono text-xs tracking-[0.18em] text-slate-400">0{index + 1}</span>
+              <span class="mt-2 block text-xl font-semibold text-slate-900 transition-colors group-hover:text-blue-700">{item.title}</span>
+              {item.subtitle && <span class="mt-1 block text-slate-600">{item.subtitle}</span>}
+            </span>
+            <span aria-hidden="true" class="pt-5 text-slate-400 transition-transform group-hover:translate-x-1">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
