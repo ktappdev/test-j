@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/businesses/ContactForm";
-import Reveal from "../components/islands/Reveal";
 import ListingGalleryModal from "../components/real-estate/ListingGalleryModal";
 import NeighborhoodsBento from "../components/real-estate/NeighborhoodsBento.astro";
 import BusinessHeroCarousel from "../components/businesses/BusinessHeroCarousel.tsx";
@@ -69,6 +68,44 @@ import WhatsAppLink from "../components/WhatsAppLink.astro";
                 "/images/real-estate/bed2.jpeg",
             ]}
         />
+
+    <section id="featured" class="bg-slate-50 py-16">
+      <div class="container mx-auto px-4">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured spaces</p>
+          <h2 class="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">A closer look at the possibilities.</h2>
+          <p class="mt-4 text-lg leading-8 text-slate-600">
+            Browse a few of the spaces and property styles our team can help you find, market, or evaluate.
+          </p>
+        </div>
+
+        <div class="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-3">
+          <ListingGalleryModal
+            client:visible
+            title="Bright Georgetown living space"
+            meta="Residential property guidance"
+            cover="/images/living-room.jpg"
+            images={["/images/living-room.jpg", "/images/real-estate/bed1.jpeg", "/images/real-estate/bed2.jpeg"]}
+          />
+          <ListingGalleryModal
+            client:visible
+            title="Modern bathroom details"
+            meta="Property viewing and marketing"
+            cover="/images/real-estate/bathroom1.jpeg"
+            images={["/images/real-estate/bathroom1.jpeg", "/images/real-estate/bathroom2.jpeg"]}
+          />
+          <ListingGalleryModal
+            client:visible
+            title="Comfortable bedroom layouts"
+            meta="Buy, sell, or rent with local guidance"
+            cover="/images/real-estate/bed2.jpeg"
+            images={["/images/real-estate/bed2.jpeg", "/images/real-estate/bed1.jpeg", "/images/living-room.jpg"]}
+          />
+        </div>
+      </div>
+    </section>
+
+    <NeighborhoodsBento />
 
     <!-- Featured Video -->
     <section id="featured-video" class="py-16 bg-transparent">

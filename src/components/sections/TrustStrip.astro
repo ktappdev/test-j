@@ -1,43 +1,43 @@
 ---
 import Reveal from "@/components/islands/Reveal";
-import StatsCounter from "@/components/islands/StatsCounter";
-
-// PLACEHOLDER: stats below are estimates — verify figures before launch.
-const stats = [
-  { value: 15, suffix: '+', label: 'Years in Business' },
-  { value: 50, suffix: '+', label: 'Acres Under Cultivation' },
-  { value: 200, suffix: '+', label: 'Properties Listed' },
-  { value: 500, suffix: '+', label: 'Clients Served' },
-];
 ---
 
-<section class="bg-slate-900/80 border-y border-slate-700/30 py-16">
+<section class="border-y border-slate-700/30 bg-slate-900/80 py-20 md:py-24">
   <div class="container mx-auto px-4">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-      {stats.map((s) => (
-        <StatsCounter client:visible value={s.value} suffix={s.suffix} label={s.label} />
-      ))}
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">A clear starting point</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white md:text-4xl">Bring us the next thing that needs doing.</h2>
+      <p class="mt-4 text-lg leading-8 text-slate-300">
+        We keep the first conversation practical: understand what you need, connect you with the right team, and make the next step easy to see.
+      </p>
     </div>
 
-    <Reveal client:visible delayMs={600}>
-      <div class="mt-12 flex items-center justify-center gap-2 text-slate-300">
-        <svg
-          class="w-5 h-5 shrink-0 text-blue-500"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
-          />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-        <p class="text-center">Serving Georgetown and communities across Guyana</p>
-      </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <Reveal client:visible>
+        <article class="h-full border-t border-slate-600 p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">01 / Produce</p>
+          <h3 class="mt-3 text-xl font-bold text-white">Fresh from the field</h3>
+          <p class="mt-3 leading-7 text-slate-300">Bora, okra, callaloo, eggplant, and seasonal produce for households, restaurants, and wholesale buyers.</p>
+        </article>
+      </Reveal>
+      <Reveal client:visible delayMs={120}>
+        <article class="h-full border-t border-slate-600 p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">02 / Property</p>
+          <h3 class="mt-3 text-xl font-bold text-white">Guidance that moves with you</h3>
+          <p class="mt-3 leading-7 text-slate-300">Buy, sell, or rent with local context, clear communication, and support from viewing through closing.</p>
+        </article>
+      </Reveal>
+      <Reveal client:visible delayMs={240}>
+        <article class="h-full border-t border-slate-600 p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">03 / Finance</p>
+          <h3 class="mt-3 text-xl font-bold text-white">Records you can rely on</h3>
+          <p class="mt-3 leading-7 text-slate-300">Auditing, accounting, tax, and reporting support that turns complex financial work into useful decisions.</p>
+        </article>
+      </Reveal>
+    </div>
+
+    <Reveal client:visible delayMs={360}>
+      <p class="mt-12 text-center text-slate-400">Serving Georgetown and communities across Guyana</p>
     </Reveal>
   </div>
 </section>

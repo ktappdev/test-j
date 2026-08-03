@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import BusinessHeroCarousel from "../components/businesses/BusinessHeroCarousel.tsx";
 import FeatureBanners from "../components/businesses/FeatureBanners.astro";
-import Footer from "../components/Footer.astro";
 import Reveal from "../components/islands/Reveal";
 import ContactForm from "../components/businesses/ContactForm";
 ---
@@ -87,15 +86,25 @@ import ContactForm from "../components/businesses/ContactForm";
   }}
 >
     <main>
+        <section class="bg-white py-12 md:py-16">
+          <div class="container mx-auto max-w-5xl px-4 text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">One team. Three ways to move forward.</p>
+            <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Practical services for life and business in Guyana.</h1>
+            <p class="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-700">
+              Explore fresh produce, property guidance, and professional financial services from a team that knows the local market.
+            </p>
+          </div>
+        </section>
+
         <BusinessHeroCarousel
             client:load
             images={[
                 "/images/image_2.jpeg",
-                // "/images/living-room.jpg",
-                // "/images/image_29.jpeg",
-                // "/images/farming.jpg",
-                // "/images/image_31.jpeg",
-                // "/images/image_11.jpeg",
+                "/images/living-room.jpg",
+                "/images/image_29.jpeg",
+                "/images/farming.jpg",
+                "/images/image_31.jpeg",
+                "/images/image_11.jpeg",
             ]}
         />
 
