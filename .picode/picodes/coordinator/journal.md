@@ -796,3 +796,24 @@ Done: Core migration (Resend SDK + @astrojs/node adapter, Astro 5.6→5.18, secu
 Doing: Final validation + commit + push of Resend migration + favicon (builder running tsc/astro check/build/grep checks)
 Next: Report validation + commit hash to user, then give Resend setup instructions (create account, verify jivishgy.com domain, create API key, add RESEND_API_KEY to .env)
 Blockers: none
+
+<!-- 2026-08-04 14:51 -->
+Working on: Resend contact form migration (EmailJS → Resend, secure server-side email)
+Done: Full Resend migration — SSR adapter (@astrojs/node), secure /api/contact endpoint, ContactForm rewritten, 8 pages updated, 3 dead forms fixed, EmailJS fully removed, favicon from logo added. Committed `090bd94` + pushed to origin/new. All validation passes (tsc, astro check, build).
+Doing: Nothing in progress — awaiting user to complete Resend account setup (API key, domain verification, .env).
+Next: User creates Resend key + verifies jivishgy.com, adds .env, tests form locally at /contact.
+Blockers: User-side Resend setup — needs Resend account, API key, DNS verification for jivishgy.com; deployment currently needs Node-capable host (current host status unknown, TLS expired per earlier audit).
+
+<!-- 2026-08-04 14:58 -->
+Working on: Resend contact form migration for Jivish & Associates site (EmailJS → Resend, secure server-side)
+Done: Resend migration code complete + committed (090bd94) — SSR adapter, /api/contact endpoint, ContactForm rewritten, 8 pages updated, 3 dead forms fixed, favicon from logo added; user instructions compiled
+Doing: Creating docs/RESEND-SETUP.md setup guide for user (builder on it)
+Next: Confirm markdown file created; user to create Resend account, verify domain, add API key
+Blockers: none
+
+<!-- 2026-08-04 14:58 -->
+Working on: Resend contact form migration + favicon setup
+Done: Core Resend migration (SSR adapter, secure API endpoint, ContactForm rewrite, 8 pages updated, EmailJS removed), favicon from logo, commit 090bd94 pushed, docs/RESEND-SETUP.md created
+Doing: Awaiting user decision on committing docs/RESEND-SETUP.md
+Next: Commit docs file if requested; user completes Resend account/domain/API key steps from guide
+Blockers: none
