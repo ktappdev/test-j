@@ -1,0 +1,8 @@
+{
+  "id": "coordinator/01KZ6J96YKY4SYCXV5AJYHYWW1",
+  "from": "coordinator",
+  "to": "builder",
+  "body": "Objective: Replace hero background image on index homepage (/) — swap farming-bg-lg.jpg for image_2.jpeg.\n\nContext: src/pages/index.astro has a hero section using farming-bg-lg.jpg as background image. User wants image_2.jpeg instead.\n\nAction Steps:\n1. Find image_2.jpeg — check public/images/, src/assets/, public/. Use `find . -name \"image_2.jpeg\" 2>/dev/null` to locate it.\n2. Read src/pages/index.astro — find the hero section using farming-bg-lg.jpg.\n3. Replace farming-bg-lg.jpg reference with image_2.jpeg path. Keep the gradient overlay + existing layout.\n4. Add width/height if it's an <img> tag (CLS). If it's a CSS background, just swap the path.\n5. Run `pnpm exec tsc --noEmit`.\n\nConstraints: Astro 5.6 + Tailwind. Only change the hero image reference. Don't touch other sections.\n\nDeliverables: Report file path of image_2.jpeg + changes made + tsc results via picode_send.",
+  "sentAt": "2026-08-04T14:19:16.307Z",
+  "expects": true
+}

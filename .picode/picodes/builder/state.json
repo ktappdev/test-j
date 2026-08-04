@@ -1,26 +1,26 @@
 {
   "id": "builder",
-  "pid": 59813,
+  "pid": 87302,
   "cwd": "/Users/kentaylor/developer/test-j",
   "parent": "coordinator",
   "role": "builder",
-  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-04T14-14-22-086Z_019fcd20-1e86-75fb-b836-1eb2bc151fd3.jsonl",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-04T14-19-12-246Z_019fcd24-8bf6-760a-a749-d85011193a4c.jsonl",
   "state": "working",
   "status": "running",
   "holdReason": null,
   "obligations": [],
   "owed": [
     {
-      "id": "coordinator/01KZ6J2W7VPGGH2XNP8N6135DM",
+      "id": "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM",
       "from": "coordinator",
-      "summary": "Nav links done, tsc passes. Now commit + push: run `git add -A && git commit -m ",
-      "receivedAt": "2026-08-04T14:15:48.731Z"
+      "summary": "After tsc passes, commit + push: `git add -A && git commit -m \"Swap homepage her",
+      "receivedAt": "2026-08-04T14:19:20.173Z"
     }
   ],
   "barriers": [],
-  "startedAt": "2026-08-04T14:14:25.256Z",
-  "lastSeen": "2026-08-04T14:15:56.400Z",
-  "updatedAt": "2026-08-04T14:15:56.400Z",
+  "startedAt": "2026-08-04T14:19:15.331Z",
+  "lastSeen": "2026-08-04T14:19:43.208Z",
+  "updatedAt": "2026-08-04T14:19:43.208Z",
   "capabilities": [
     "urgency",
     "barriers",

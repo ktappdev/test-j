@@ -10,28 +10,28 @@
   "holdReason": null,
   "obligations": [
     {
-      "id": "coordinator/01KZ6J2W7VPGGH2XNP8N6135DM",
+      "id": "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM",
       "to": "builder",
-      "summary": "Nav links done, tsc passes. Now commit + push: run `git add -A && git commit -m ",
-      "sentAt": "2026-08-04T14:15:48.731Z",
-      "deadline": "2026-08-04T14:30:48.731Z"
+      "summary": "After tsc passes, commit + push: `git add -A && git commit -m \"Swap homepage her",
+      "sentAt": "2026-08-04T14:19:20.173Z",
+      "deadline": "2026-08-04T14:34:20.173Z"
     }
   ],
   "owed": [],
   "barriers": [
     {
-      "id": "barrier.coordinator.1785852948731.f",
+      "id": "barrier.coordinator.1785853160173.h",
       "pending": [
-        "coordinator/01KZ6J2W7VPGGH2XNP8N6135DM"
+        "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM"
       ],
       "mode": "all",
-      "createdAt": "2026-08-04T14:15:48.731Z",
-      "deadline": "2026-08-04T14:30:48.731Z"
+      "createdAt": "2026-08-04T14:19:20.173Z",
+      "deadline": "2026-08-04T14:34:20.173Z"
     }
   ],
   "startedAt": "2026-08-04T13:00:06.578Z",
-  "lastSeen": "2026-08-04T14:15:50.135Z",
-  "updatedAt": "2026-08-04T14:15:50.135Z",
+  "lastSeen": "2026-08-04T14:19:39.946Z",
+  "updatedAt": "2026-08-04T14:19:39.946Z",
   "capabilities": [
     "urgency",
     "barriers",

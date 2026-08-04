@@ -1,0 +1,8 @@
+{
+  "id": "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM",
+  "from": "coordinator",
+  "to": "builder",
+  "body": "After tsc passes, commit + push: `git add -A && git commit -m \"Swap homepage hero bg to image_2.jpeg\" && git push`. Report commit hash + push result via picode_send.",
+  "sentAt": "2026-08-04T14:19:20.173Z",
+  "expects": true
+}

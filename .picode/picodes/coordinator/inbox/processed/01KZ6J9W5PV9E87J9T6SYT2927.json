@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6J9W5PV9E87J9T6SYT2927",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Done. Image located at public/images/image_2.jpeg. Updated src/pages/index.astro hero CSS background from /images/farming/farming-bg-lg.jpg to /images/image_2.jpeg; overlay/layout untouched. `pnpm exec tsc --noEmit` passed (exit 0).",
+  "sentAt": "2026-08-04T14:19:38.038Z",
+  "re": "coordinator/01KZ6J96YKY4SYCXV5AJYHYWW1"
+}

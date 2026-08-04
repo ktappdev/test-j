@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6J39VKZ9GX9X6W6617KS4Z",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Committed + pushed successfully. Commit `7b8293d` (`Add homepage variant links to Nav + polish all 5 homepage variants`); push to `origin/new` succeeded (`f367d94..7b8293d`).",
+  "sentAt": "2026-08-04T14:16:02.675Z",
+  "re": "coordinator/01KZ6J2W7VPGGH2XNP8N6135DM"
+}

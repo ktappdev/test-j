@@ -682,3 +682,33 @@ Done: Diagnosed / → /home redirect as browser-cached 301 (code clean); deleted
 Doing: Builder adding variant links to Nav.astro; awaiting completion report
 Next: Verify build passes, then commit & push all changes
 Blockers: none
+
+<!-- 2026-08-04 14:15 -->
+Working on: Nav links to /1 /2 /3 /4 homepage variants + commit/push
+Done: All 5 homepage variants polished + build validated; /home redirect resolved (browser cache, not code); Nav variant links added (ConceptsDropdown desktop + mobile, tsc passes); home.astro deleted, cache cleared
+Doing: Waiting on builder commit + push (git add/commit/push dispatched)
+Next: Verify commit hash + push result, close builder pane
+Blockers: none
+
+<!-- 2026-08-04 14:16 -->
+Working on: Polishing 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Fixed /→/home redirect (browser-cached 301, code clean), deleted deprecated home.astro, added Concepts dropdown to Nav linking /1 /2 /3 /4, committed 7b8293d + pushed to origin/new
+Doing: All variant polish + a11y fixes + build validation complete
+Next: User reviews variants via Concepts dropdown; test dev server
+Blockers: none
+
+<!-- 2026-08-04 14:19 -->
+Tool not found — different context. Journal entry:
+
+Working on: Homepage hero image swap (farming-bg-lg.jpg → image_2.jpeg) on /
+Done: Variant polish (5 homepages), a11y fixes, redirect cache fix, Nav variant links, committed + pushed 7b8293d
+Doing: Builder swapping hero bg image, tsc validation pending
+Next: Commit + push image swap after builder reports
+Blockers: none
+
+<!-- 2026-08-04 14:19 -->
+Working on: Swapping homepage hero bg image to image_2.jpeg + committing/pushing
+Done: Builder dispatched for image swap; commit/push requested
+Doing: Builder replacing farming-bg-lg.jpg → image_2.jpeg in index.astro hero; will commit + push after tsc
+Next: Verify builder report (swap done + commit hash + push success)
+Blockers: none
