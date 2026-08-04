@@ -1,0 +1,7 @@
+{
+  "id": "builder-2/01KZ6EJAXTKK8TKBQ87WNWTKT5",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Inspecting /1. Layout raw currently drops chrome but main still `container mx-auto px-4 py-8`; removing page !important hacks will constrain cinematic chapters. Should I adjust Layout raw main class to `flex-grow` (likely needed), or leave Layout untouched per scope?",
+  "sentAt": "2026-08-04T13:14:20.986Z"
+}

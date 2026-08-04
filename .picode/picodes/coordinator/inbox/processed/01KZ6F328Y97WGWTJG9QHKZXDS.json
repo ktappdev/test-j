@@ -1,0 +1,7 @@
+{
+  "id": "builder-1/01KZ6F328Y97WGWTJG9QHKZXDS",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Triptych fixes underway. For 2.astro, Layout `theme=\"raw\"` is only prop that removes main container/padding without CSS hacks; `theme=\"light\"` retains container classes. I plan switch to `theme=\"raw\"`, remove page style block, retain own footer. Confirm if strict light required.",
+  "sentAt": "2026-08-04T13:23:29.182Z"
+}

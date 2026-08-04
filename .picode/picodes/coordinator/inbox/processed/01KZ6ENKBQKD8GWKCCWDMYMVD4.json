@@ -1,0 +1,7 @@
+{
+  "id": "builder-2/01KZ6ENKBQKD8GWKCCWDMYMVD4",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Final diff clean. Changed /1, EditorialChapter, ChapterNav label font, Layout raw main. No fourth tax chapter; tax integrated CTA as requested. Build + tsc pass.",
+  "sentAt": "2026-08-04T13:16:07.927Z"
+}

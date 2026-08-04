@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ6F24FFS3G0VCCXYCZWZYF8",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Done owned files. 1.astro chapter accents now farming #2D5F3F (emerald), real estate #B85C3E + #8F452F, auditing #C4A04A + #7A5D13; phone refs updated in farming.astro:26, real-estate.astro:29, main.astro:30/136 to +592 502 7145. Grep 4 files: zero stale `624 2311`/`6242311`; only tel is existing +5925027145. `pnpm exec tsc --noEmit` fails pre-existing/out-of-scope `src/components/islands/Triptych.tsx:220`: callback `(el: HTMLButtonElement | null, i: number) => void` not assignable to `(el: HTMLDivElement | null, index: number) => void`.",
+  "sentAt": "2026-08-04T13:22:58.671Z",
+  "re": "coordinator/01KZ6F05FAM832MK5S1JW2DDRZ"
+}

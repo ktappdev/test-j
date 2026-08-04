@@ -11,13 +11,13 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello! I would like to learn more about JIVISHGY."
 )}`;
 
-// PLACEHOLDER: body copy is draft — replace with finalized marketing copy.
 ---
 
 <Layout
   title="JIVISHGY | Editorial"
-  description="JIVISHGY — one name, three ways to grow. Farming, real estate, and auditing & accounting in Guyana. A cinematic introduction to the corporation."
+  description="Jivish & Associates — fresh produce, real estate, auditing, accounting, and tax in Guyana."
   canonicalUrl="/1"
+  theme="raw"
 >
   <ScrollProgress />
   <ChapterNav />
@@ -38,6 +38,8 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       src="/images/image_13.jpeg"
       alt=""
       aria-hidden="true"
+      width={1688}
+      height={1126}
       class="absolute inset-0 h-full w-full object-cover"
     />
     <!-- Heavy dark overlay, strongest at the bottom where the text sits -->
@@ -56,7 +58,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     <div class="relative z-10 max-w-3xl">
       <p
-        class="animate-fade-in-up font-mono text-xs uppercase tracking-[0.3em] text-white/40"
+        class="animate-fade-in-up font-display text-xs uppercase tracking-[0.3em] text-white/40"
       >
         Introduction
       </p>
@@ -70,8 +72,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         class="animate-fade-in-up mt-6 max-w-xl text-lg leading-relaxed text-white/60"
         style="animation-delay: 240ms"
       >
-        A Guyana-based multi-business corporation. Fresh produce, professional
-        property services, trusted financial expertise — all under one standard.
+        Rooted in Georgetown, Jivish & Associates is led by managing partner
+        Vishwamint Ramnarine, whose 25+ years of professional experience guide
+        work across fresh produce, property, auditing, and tax.
       </p>
       <a
         href="#chapter-1"
@@ -101,11 +104,11 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   <EditorialChapter
     number="01"
     title="Farming"
-    color="#1A3A2A"
-    colorDark="#142820"
+    color="#2D5F3F"
+    colorDark="#1B3D2A"
     image="/images/farming/farming-bg-lg.jpg"
-    body="Fresh produce grown on our own land — planted, tended, and harvested in Guyana, then delivered across Georgetown and beyond."
-    bullets={["Bora", "Okra", "Callaloo"]}
+    body="In Georgetown, the season arrives in everyday staples: bora, okra, callaloo, and eggplant. We supply wholesale and retail customers, with delivery that keeps fresh produce close to home."
+    bullets={["Bora, okra, callaloo, eggplant", "Wholesale and retail", "Georgetown delivery"]}
     href="/farming"
   />
 
@@ -113,11 +116,11 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   <EditorialChapter
     number="02"
     title="Real Estate"
-    color="#3A1A1A"
-    colorDark="#2A1212"
+    color="#B85C3E"
+    colorDark="#8F452F"
     image="/images/living-room.jpg"
-    body="Professional property services handled end to end — from the first viewing to the signed deed, with the same care in every transaction."
-    bullets={["Sales & purchases", "Rentals", "Property management"]}
+    body="A property decision carries weight. We help clients buy, sell, and rent residential and commercial property with a clear process from first conversation to next move."
+    bullets={["Residential and commercial", "Buy, sell, rent"]}
     href="/real-estate"
     mirrored
   />
@@ -126,11 +129,11 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   <EditorialChapter
     number="03"
     title="Auditing & Accounting"
-    color="#2A1A3A"
-    colorDark="#1E1228"
+    color="#C4A04A"
+    colorDark="#7A5D13"
     image="/images/accounting.webp"
-    body="Expert financial services that keep your books accurate and your records audit-ready — so you can run your business with peace of mind."
-    bullets={["Compliance", "Bookkeeping", "Tax services"]}
+    body="Good records make room for good decisions. Our statutory audit work follows ACCA and ICAG standards, with experience across manufacturing, trading, construction, and medical businesses."
+    bullets={["Statutory audit", "ACCA and ICAG standards", "Manufacturing, trading, construction, medical"]}
     href="/auditing"
   />
 
@@ -150,9 +153,14 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         Ready to begin?
       </h2>
       <p class="mt-4 max-w-md text-lg leading-relaxed text-white/60">
-        One conversation is all it takes. Tell us what you need — we'll take it
-        from there.
+        From fresh produce and property to audit, accounting, and tax, bring us
+        the next chapter. We are at Lot 6 Church Street, Company Path,
+        Cummingsburg, Georgetown.
       </p>
+      <div class="mt-6 flex flex-col gap-2 font-display text-sm tracking-wide text-white/50 sm:flex-row sm:gap-5">
+        <a href="tel:+5925027145" class="transition-colors hover:text-white">+592 502 7145</a>
+        <a href="mailto:jpsoffice@jivishgy.com" class="transition-colors hover:text-white">jpsoffice@jivishgy.com</a>
+      </div>
       <div class="mt-10 flex flex-col gap-4 sm:flex-row">
         <a
           href="/contact"
@@ -177,24 +185,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   /* Smooth chapter anchor scrolling (Layout doesn't set scroll-behavior) */
   html {
     scroll-behavior: smooth;
-  }
-
-  /* Override Layout's dark gradient body for the pure #0C0C0C editorial base */
-  body {
-    background: #0c0c0c !important;
-  }
-
-  /* Hide Layout's fixed gradient + texture overlay divs (direct body children,
-     everything else lives inside the .relative z-10 wrapper) */
-  body > div:not(.relative) {
-    display: none !important;
-  }
-
-  /* Strip Layout's container padding for full-bleed chapters */
-  main {
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
   }
 
   /* Subtle film grain texture (radial noise, no gradients) */

@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6H3SBSN7NSW0XQZ5BQQ1YQ",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Implemented requested cleanup. Deleted `src/pages/home.astro`; updated `src/pages/404.astro` href `/main` → `/`; removed `.astro/` and `dist/` before build. `pnpm build` passed (only stale Browserslist + Node localStorage warnings). Post-build: `dist/index.html` present, `dist/home/` absent, `.astro/` regenerated. `rg -n '(/home)' src/` no hits. `pnpm exec tsc --noEmit` passed.",
+  "sentAt": "2026-08-04T13:58:49.978Z",
+  "re": "coordinator/01KZ6H0V2F8WS8Y88J9A90S16P"
+}

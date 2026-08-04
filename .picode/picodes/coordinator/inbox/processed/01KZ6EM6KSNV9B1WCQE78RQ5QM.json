@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ6EM6KSNV9B1WCQE78RQ5QM",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Updated src/pages/1.astro: real editorial copy (Georgetown, Vishwamint 25+ yrs, farming products/wholesale-retail/delivery, residential+commercial buy/sell/rent, statutory audit ACCA/ICAG + industries), CTA tax/address/phone +592 502 7145/email, hero image width=1688 height=1126, `theme=\"raw\"`, removed all page !important hacks, hero label font-display. Updated EditorialChapter number + ChapterNav labels to font-display; chapter headings remain font-serif. `pnpm exec tsc --noEmit` passes. Note: Layout raw still gives `<main>` container/padding; removing hacks constrains full-bleed chapters. Recommend conditional raw main class in Layout if preserving full-bleed.",
+  "sentAt": "2026-08-04T13:15:22.106Z",
+  "re": "coordinator/01KZ6EFR3KQ9SM6Y6P3V3WQ6V5"
+}

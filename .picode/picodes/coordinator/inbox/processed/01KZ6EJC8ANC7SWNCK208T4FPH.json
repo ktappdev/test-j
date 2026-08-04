@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6EJC8ANC7SWNCK208T4FPH",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Updated `src/pages/4.astro`: replaced placeholder stats with 25+ Years Experience / 4 Practice Areas / 2 ACCA-Certified Principals / Guyana-Wide Service; tightened manifesto gaps mt-24→mt-12; hero image dimensions 2500x1407; added `theme=\"dark\"`; removed prior global !important layout-hide block (kept CTA-specific !important); unified farming accent to #2D5F3F, existing rust/gold/blue retained; added font-display stats; updated copy to authoritative services/4 areas; email→jpsoffice@jivishgy.com; phone remains +592 502 7145. `pnpm exec tsc --noEmit` exit 0; `pnpm build` exit 0 (only existing Browserslist/localStorage warnings). Note: explicit theme=dark now intentionally enables Layout dark Nav/footer/WhatsApp per foundation semantics; page custom footer remains preserved.",
+  "sentAt": "2026-08-04T13:14:22.346Z",
+  "re": "coordinator/01KZ6EDWRP89SY4G7TANG8HK7P"
+}

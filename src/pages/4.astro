@@ -7,8 +7,10 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
 
 <Layout
   title="JIVISHGY | Home"
-  description="JIVISHGY — one name, three ways to grow. Farming, real estate, auditing, and tax services serving Georgetown and communities across Guyana."
+  description="JIVISHGY — one name, four ways to grow. Farming, real estate, auditing, and tax services serving Georgetown and communities across Guyana."
   canonicalUrl="/4"
+  theme="dark"
+  hideFooter
 >
   <a
     href="#verticals"
@@ -18,12 +20,12 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
   </a>
 
   <section class="hero relative flex min-h-screen items-center overflow-hidden px-6 py-12 md:px-14" aria-labelledby="hero-title">
-    <img src="/images/hero-handshake.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <img src="/images/hero-handshake.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" width="2500" height="1407" />
     <div class="absolute inset-0 bg-[#1A1A1A]/[0.65]" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center text-center">
       <img src="/logo.svg" alt="JIVISHGY" class="mb-16 h-9 w-auto" width="100" height="128" />
       <h1 id="hero-title" class="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight text-[#F5F2EC] md:text-7xl">
-        One Name. Three Ways to Grow.
+        One Name. Four Ways to Grow.
       </h1>
       <p class="mt-7 max-w-2xl text-base leading-7 text-[#A8A29A] md:text-lg">
         Farming · Real Estate · Auditing &amp; Tax — serving Georgetown and communities nationwide.
@@ -54,16 +56,16 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
     <VerticalBand
       number="01"
       title="Farming"
-      body="Fresh produce from our own land — bora, okra, callaloo, eggplant. Wholesale and retail, delivered across Georgetown."
+      body="Fresh bora, okra, callaloo, and eggplant. Wholesale and retail, delivered across Georgetown."
       href="/farming"
       image="/images/farming/farming-bg-lg.jpg"
-      accentColor="#3A6B4C"
+      accentColor="#2D5F3F"
       thumbnails={["/images/farming/bora.png", "/images/farming/okra.png", "/images/farming/calaloo.png"]}
     />
     <VerticalBand
       number="02"
       title="Real Estate"
-      body="Homes, land, and commercial spaces. Buy, sell, or rent with a team that knows every neighborhood."
+      body="Residential and commercial property. Buy, sell, or rent with local expertise."
       href="/real-estate"
       image="/images/living-room.jpg"
       accentColor="#B85C3E"
@@ -72,7 +74,7 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
     <VerticalBand
       number="03"
       title="Auditing"
-      body="Thorough audits, accurate books, compliance you can rely on."
+      body="Statutory audits and accurate books, aligned with ACCA and ICAG standards."
       href="/auditing"
       image="/images/accounting.webp"
       accentColor="#C4A04A"
@@ -80,7 +82,7 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
     <VerticalBand
       number="04"
       title="Tax"
-      body="Tax planning, VAT, PAYE, NIS — filed right, filed on time."
+      body="VAT, PAYE, NIS, compliance, and practical tax planning."
       href="/tax"
       image="/images/image_11.jpeg"
       accentColor="#4A5DB5"
@@ -90,14 +92,10 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
 
   <section class="border-y border-white/10 bg-[#1A1A1A] py-16" aria-label="JIVISHGY at a glance">
     <div data-reveal class="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 md:grid-cols-4 md:px-12">
-      <!-- PLACEHOLDER -->
-      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">15+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Years</p></div>
-      <!-- PLACEHOLDER -->
-      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">50+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Acres</p></div>
-      <!-- PLACEHOLDER -->
-      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">200+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Properties</p></div>
-      <!-- PLACEHOLDER -->
-      <div class="text-center md:text-left"><p class="font-mono text-2xl text-[#F5F2EC]">500+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Clients</p></div>
+      <div class="text-center md:text-left"><p class="font-display text-2xl text-[#F5F2EC]">25+</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Years Experience</p></div>
+      <div class="text-center md:text-left"><p class="font-display text-2xl text-[#F5F2EC]">4</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Practice Areas</p></div>
+      <div class="text-center md:text-left"><p class="font-display text-2xl text-[#F5F2EC]">2</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">ACCA-Certified Principals</p></div>
+      <div class="text-center md:text-left"><p class="font-display text-2xl text-[#F5F2EC]">GY</p><p class="mt-2 font-mono text-xs tracking-wide text-[#A8A29A]">Guyana-Wide Service</p></div>
     </div>
     <div class="mx-auto mt-12 flex max-w-7xl items-center justify-center gap-2 px-6 font-mono text-xs text-[#A8A29A] md:px-12">
       <svg class="h-4 w-4 shrink-0 text-[#F5F2EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -114,11 +112,11 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
       <p data-reveal class="font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
         Local roots. Deep expertise. Each division run by specialists who know Guyana's soil, market, and regulations.
       </p>
-      <p data-reveal class="mt-24 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
-        One relationship, three services. Your produce supplier can also handle your property sale and your annual audit.
+      <p data-reveal class="mt-12 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+        One relationship, four practice areas. Farming, real estate, auditing, and tax support under one name.
       </p>
-      <p data-reveal class="mt-24 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
-        Guyana first, always. We live here, work here, and invest in Guyanese communities.
+      <p data-reveal class="mt-12 font-serif text-2xl leading-relaxed text-[#F5F2EC] md:text-3xl">
+        Guyana first, always. Serving Georgetown and communities across Guyana.
       </p>
     </div>
   </section>
@@ -130,8 +128,8 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
         <WhatsAppLink class="whatsapp-cta rounded-sm bg-[#2D5F3F] px-8 py-4" message="Hello! I would like to learn more about JIVISHGY.">
           Message us on WhatsApp
         </WhatsAppLink>
-        <a href="mailto:info@jivishgy.com" class="text-[#A8A29A] underline decoration-[#A8A29A]/50 underline-offset-4 transition-colors hover:text-[#F5F2EC]">
-          Or email info@jivishgy.com
+        <a href="mailto:jpsoffice@jivishgy.com" class="text-[#A8A29A] underline decoration-[#A8A29A]/50 underline-offset-4 transition-colors hover:text-[#F5F2EC]">
+          Or email jpsoffice@jivishgy.com
         </a>
         <p class="font-mono text-sm text-[#A8A29A]">+592 502 7145</p>
       </div>
@@ -158,18 +156,10 @@ import WhatsAppLink from "@/components/WhatsAppLink.astro";
 
 <style is:global>
   html { scroll-behavior: smooth; }
-  body {
-    background: #1A1A1A !important;
-    color: #F5F2EC;
-  }
-  body > div:not(.relative) { display: none !important; }
-  body > div.relative > header,
-  body > div.relative > footer,
-  body > div.relative > a.fixed { display: none !important; }
   main {
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
+    width: 100%;
+    max-width: none;
+    padding: 0;
   }
   [data-reveal] {
     opacity: 0;

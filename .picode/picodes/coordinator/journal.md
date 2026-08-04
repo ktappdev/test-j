@@ -538,3 +538,147 @@ Done: Standardized entire site on Inter font — Tailwind config + Layout.astro 
 Doing: Workspace clean, all workers closed. Waiting on user.
 Next: User direction — possibly `pnpm dev` preview or further design iteration.
 Blockers: none
+
+<!-- 2026-08-04 13:02 -->
+Working on: Auditing and improving homepage variants in test-j (main + 4 business homepages)
+Done: Created todo task #1 and marked in_progress; read impeccable skill (design audit/craft guidance); checked panes (spawned scout wX:p1M, working workspace test-j wX:t1)
+Doing: Scout worker starting up to inspect project layout, homepage routes, real client data, and current visual patterns
+Next: Review scout findings, audit all 5 homepages against real data, implement polished concise homepage improvements, run build/type checks
+Blockers: none
+
+<!-- 2026-08-04 13:02 -->
+Working on: Auditing and improving all 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Created task tracker, loaded impeccable skill docs, spawned scout worker in test-j workspace, sent audit objective with constraints (no invented data, preserve factual content)
+Doing: Waiting on scout audit of routes, shared components, real data, assets, and design context
+Next: Review scout findings, plan distinct polished homepage variants, delegate build to worker, validate with build/type checks
+Blockers: none
+
+<!-- 2026-08-04 13:07 -->
+Working on: Improving 5 homepage variants for client review
+Done: Scout audit complete — mapped routes, real data, broken font stack, placeholders, phone conflict. Todo list set up with dependencies. Foundation builder spawned and dispatched (font stack fix + Layout theme prop).
+Doing: Waiting on foundation builder (todo #2) — unblocks all 5 variant polish tasks
+Next: Fan out variant polishers in parallel (/ /1 /2 /3 /4) once foundation lands
+Blockers: none
+
+<!-- 2026-08-04 13:14 -->
+Working on: Improving 5 homepage variants (/, /1, /2, /3, /4) for client review with real data
+Done: Scout audit complete; font stack fixed (Playfair serif, Space Grotesk display, Inter 800/900); Layout theme prop added (default|light|raw|dark); foundation validated (tsc + astro check + build pass); 5 variant builders dispatched in parallel
+Doing: All 5 builders polishing variants — /4 (dark editorial, removing fake stats), / (index, real-data hero), /1 (editorial placeholder copy), /2 (triptych copy), /3 (minimal contrast)
+Next: Collect completion reports, review diffs, validate build, summarize for client review
+Blockers: none
+
+<!-- 2026-08-04 13:16 -->
+Working on: Polishing 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Foundation (fonts + Layout theme prop) complete; /1 editorial done (real copy, raw theme, full-bleed Layout fix, tsc+build pass); /2 triptych done (real copy, light theme, contact footer, tsc pass); /4 done (real stats, dark theme, hero dims) + footer dup fix dispatched
+Doing: /4 footer duplication fix (builder), / index polish (builder-1), /3 minimal polish (builder-4)
+Next: Collect remaining replies → dispatch reviewer to audit all 5 variants + validate build
+Blockers: none
+
+<!-- 2026-08-04 13:17 -->
+Working on: Improving 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Foundation (fonts + Layout theme/hideFooter props) landed; all 5 variants polished with real data, placeholders/fake stats removed, !important hacks replaced, unified accents, tsc+build pass; variant builders cleaned up
+Doing: Reviewer auditing all variant diffs — placeholders, phone consistency, a11y, duplicate footers, build validation
+Next: Fix any reviewer-flagged issues, then report final status to user
+Blockers: none
+
+<!-- 2026-08-04 13:22 -->
+Working on: Polishing all 5 homepage variants (/, /1, /2, /3, /4) for client review with real data
+Done: Foundation (fonts + Layout theme prop), all 5 variant polishes, footer duplication fix, reviewer audit of all variants (placeholders, fake stats, fonts, footers all pass)
+Doing: 3 parallel fix builders — a11y (Nav ARIA, img dims, skip links, /3 contrast), /2 triptych (tab order, accents, !important removal), /1 accents + legacy phone 624→502
+Next: Collect 3 fix builder reports, then run final build validation (tsc, astro check, build), then summarize for user
+Blockers: none
+
+<!-- 2026-08-04 13:23 -->
+Working on: Improving 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Foundation (fonts + Layout theme prop), all 5 variants polished with real data, reviewer audit, fix phase 1 of 2 (builder-2: /1 accents + legacy phone fix)
+Doing: Fix builders in parallel — builder (Nav ARIA, img dims, skip links, /3 contrast) and builder-1 (/2 Triptych a11y, accents, !important, skip link) still working
+Next: Wait for builder + builder-1 reports, then final build validation (tsc, astro check, pnpm build)
+Blockers: tsc error in Triptych.tsx:220 (builder-1's file, expected to resolve with its fixes); pending 2 builder reports
+
+<!-- 2026-08-04 13:23 -->
+Working on: Polishing 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Foundation (fonts + Layout theme prop), all 5 variant polishes, reviewer audit, fix phase 1 (a11y Nav/img/skip-link/contrast, /1 accents + legacy phone, /4+2 hideFooter)
+Doing: Builder-1 fixing /2 Triptych — theme="raw" switch, a11y tab order, accent unification, !important removal, skip link
+Next: Final build validation (tsc, astro check, pnpm build) after builder-1 completes
+Blockers: none
+
+<!-- 2026-08-04 13:24 -->
+Working on: Improve 5 homepage variants (/, /1, /2, /3, /4) for client review with real data
+Done: All 5 variants polished (real copy, fonts, theme props, unified accents, a11y fixes, placeholder removal, phone unification to +592 502 7145); reviewer audit passed content checks; all fix-builders closed
+Doing: Final build validation dispatched — tsc, astro check, pnpm build, grep for stale phone/placeholders/!important
+Next: Review build results, fix any errors if needed, then present summary of all 5 variants to user
+Blockers: none
+
+<!-- 2026-08-04 13:26 -->
+Working on: Polishing all 5 homepage variants (/, /1, /2, /3, /4) with real client data for client review
+
+Done: Foundation (fonts: Playfair/serif, Space Grotesk/display, Inter 800/900; Layout theme prop default|light|raw|dark + hideFooter, killed !important hacks). Polished all 5 variants with real data — /4 fake stats → real facts, /1 + /2 placeholder copy → real firm story, /3 label + contrast + mobile fix, / index hero photo + 4 verticals. Unified accent system (emerald/rust/gold/blue) across variants. A11y: Nav ARIA, img dims, skip links, /2 triptych nested-control fix. Phone unified to +592 502 7145 (fixed stale 624 in farming/real-estate/main). Final validation PASS: tsc exit 0, astro check 0 errors, build exit 0, all 5 routes built, no placeholder residue.
+
+Doing: None — all polish + fix tasks complete. Workers cleaned up.
+
+Next: Client reviews 5 variants via `pnpm dev` (localhost:4321); pick preferred direction for production.
+
+Blockers: none
+
+<!-- 2026-08-04 13:44 -->
+Working on: Improving 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: All 5 variants polished with real data, no placeholders; foundation (fonts + Layout theme/hideFooter props) landed; a11y fixes (Nav ARIA, img dims, skip links, contrast); phone unified to +592 502 7145; accents unified (emerald/rust/gold/blue); tsc, astro check, build all pass; all workers closed
+Doing: None — variant work complete
+Next: Client reviews variants; optional cleanup of legacy routes (/home, /test, /main), dead assets (hero-sunset.jpg, unused logo.svg), stale test script PAGES_TO_TEST
+Blockers: none
+
+<!-- 2026-08-04 13:45 -->
+Working on: Polishing 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: All 5 variants polished with real data, foundation (fonts/Layout theme prop), a11y fixes, phone unified, accents unified, build validated (tsc/astro check/build all pass)
+Doing: Nothing — all variant work + review + validation complete
+Next: None — ready for client review; run pnpm dev to view
+Blockers: none
+
+<!-- 2026-08-04 13:54 -->
+Working on: Polishing all 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: All 5 variants polished with real data (no placeholders, unified phone +592 502 7145, unified emerald/rust/gold/blue accents); a11y fixes (Nav ARIA, Triptych tab order, skip links, img dims, contrast); font stack fixed (Playfair serif, Space Grotesk display); Layout theme/hideFooter props killed !important hacks; validation passed (tsc, astro check, build all exit 0)
+Doing: Wrapping up session — all workers closed, phantom barriers/obligations purged
+Next: User reviews 5 variants at pnpm dev → localhost:4321, picks preferred direction
+Blockers: none
+
+<!-- 2026-08-04 13:54 -->
+Working on: Fixing `/` → `/home` redirect on Jivish homepage variants
+Done: Audited + polished all 5 homepage variants (/, /1, /2, /3, /4) with real data, a11y, fonts, accents; all validation passing; scout dispatched to find redirect source
+Doing: Scout investigating redirect root cause (astro config, middleware, client JS)
+Next: Fix redirect source once scout reports, verify `/` serves index.astro directly
+Blockers: none
+
+<!-- 2026-08-04 13:57 -->
+Working on: Homepage variant polish + fix `/` → `/home` redirect
+Done: All 5 homepage variants (/, /1, /2, /3, /4) polished with real data, a11y fixes, unified accents, build validated clean. Redirect root cause found (removed from astro.config.mjs Aug 2, stale cache). Builder dispatched to delete deprecated home.astro, clear cache, fix 404 link, rebuild.
+Doing: Builder cleaning up home.astro + cache + verifying / serves index
+Next: Verify builder report, confirm / no longer redirects to /home
+Blockers: none
+
+<!-- 2026-08-04 13:59 -->
+Working on: Improving 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: All 5 variants polished with real data, fonts fixed, a11y fixed, accents unified; / → /home redirect resolved (home.astro deleted, cache cleared, 404 link fixed); build + tsc + astro check all pass
+Doing: Wrapping up session — waiting for user to verify / route loads index directly
+Next: Confirm redirect fix with user on pnpm dev; offer further variant tweaks if requested
+Blockers: none
+
+<!-- 2026-08-04 14:10 -->
+Working on: Fixing / → /home redirect causing 404 on the Astro site (test-j).
+Done: Root cause investigation round 1 (redirects config already removed from astro.config.mjs); deleted deprecated home.astro; cleared .astro/dist caches; fixed 404.astro link; build + tsc pass.
+Doing: Deep search dispatch to scout for buried /home redirect source (Layout, Nav, index.astro, islands, public dir, service worker, full repo grep) — user still getting redirected to /home → 404.
+Next: Analyze scout findings, dispatch fix, verify no redirect remains on rebuild/dev.
+Blockers: none
+
+<!-- 2026-08-04 14:12 -->
+Working on: Removing `/` → `/home` redirect causing 404 on the Jivish & Associates homepage variants.
+Done: Confirmed code is clean — no redirect exists (scout verified config, layouts, components, full repo grep); root cause is browser-cached 301 from earlier flip-flopping redirects config; verified server returns HTTP 200 on `/`; scout pane closed.
+Doing: Awaiting user to hard-refresh/clear browser cache for localhost:4321 to confirm fix.
+Next: If cache clear doesn't resolve, re-investigate; optionally add `Cache-Control: no-store` middleware as belt-and-braces.
+Blockers: Browser-cached 301 (user must clear site data — no code change required).
+
+<!-- 2026-08-04 14:14 -->
+Working on: Adding /1 /2 /3 /4 homepage variant links to Nav + commit & push
+Done: Diagnosed / → /home redirect as browser-cached 301 (code clean); deleted deprecated home.astro; nav links task dispatched to builder
+Doing: Builder adding variant links to Nav.astro; awaiting completion report
+Next: Verify build passes, then commit & push all changes
+Blockers: none

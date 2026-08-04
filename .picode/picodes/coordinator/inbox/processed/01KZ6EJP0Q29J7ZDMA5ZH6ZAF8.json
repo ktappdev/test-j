@@ -1,0 +1,7 @@
+{
+  "id": "builder/01KZ6EJP0Q29J7ZDMA5ZH6ZAF8",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Build inspection: explicit `theme=\"dark\"` yields Layout Nav + default footer + WhatsApp in addition to /4 custom footer (2 `<footer>`s). This follows foundation semantics (`dark` = dark chrome) and preserves custom footer, but may be visually undesirable. If single footer desired, need decision: use `raw` (contradicts explicit action) or add Layout chrome opt-out prop / remove custom footer.",
+  "sentAt": "2026-08-04T13:14:32.343Z"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ6F427DCT6C9KKTX3MNHB38",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Implemented requested files. TriptychPanel now root noninteractive; separate full-panel button is sole trigger/ref (arrow-key nav updated HTMLButtonElement), so no nested interactive semantics. Summary/detail links use tabIndex 0 only when visible, -1 while aria-hidden. Triptych accents #059669 (emerald), #B85C3E (rust), #C4A04A (gold). 2.astro adds skip link -> #main-content, removes global !important style hacks, uses theme=\"raw\" to get full bleed/no chrome; own footer retained. `pnpm exec tsc --noEmit` passes. Note: switched light→raw because Layout light still applies main container/padding; raw is only theme prop that replaces those hacks.",
+  "sentAt": "2026-08-04T13:24:01.902Z",
+  "re": "coordinator/01KZ6EZTCVM5BB0BMM925ZY8M3"
+}

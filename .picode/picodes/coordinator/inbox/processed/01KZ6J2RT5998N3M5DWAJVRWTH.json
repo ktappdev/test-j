@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6J2RT5998N3M5DWAJVRWTH",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Implemented variant links. Added `src/components/ui/ConceptsDropdown.tsx` (theme-aware Radix dropdown: Editorial /1, Triptych /2, Minimal /3, Dark Editorial /4) and wired desktop Concepts dropdown in `src/components/Nav.astro`. Added same four theme-aware links in mobile menu section. `pnpm exec tsc --noEmit` passes.",
+  "sentAt": "2026-08-04T14:15:45.221Z",
+  "re": "coordinator/01KZ6J0EC6P74Z6ZZQF7AA2VFE"
+}

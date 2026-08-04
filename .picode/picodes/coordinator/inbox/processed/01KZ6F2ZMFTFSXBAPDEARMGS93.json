@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6F2ZMFTFSXBAPDEARMGS93",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Completed assigned a11y fixes. Nav.astro: logo width/height 2000x2570; mobile button type=button, aria-controls/aria-expanded, menu role=region+label; JS now synchronizes aria-expanded on open/close. Added image dimensions: EditorialChapter 2000x1335, VerticalBand 2000x1335, VerticalListItem 160x160. index.astro skip link + main#main-content. 3.astro column header/copyright text-gray-400 → text-gray-600. `pnpm exec tsc --noEmit` exit 0.",
+  "sentAt": "2026-08-04T13:23:26.480Z",
+  "re": "coordinator/01KZ6EZE8VHA8SD6DQA4BDCTSY"
+}

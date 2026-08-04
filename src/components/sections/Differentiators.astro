@@ -3,16 +3,16 @@ import Reveal from "@/components/islands/Reveal";
 
 const items = [
   {
-    title: 'Local Roots',
-    body: 'We are Guyanese, through and through. We know the land, the market, and the people — and we put that knowledge to work for you on every job.',
+    title: 'Local knowledge',
+    body: 'Georgetown-based service with practical context for Guyanese people, property, and businesses.'
   },
   {
-    title: 'One Relationship',
-    body: 'Farming, real estate, accounting, and tax under one roof. One conversation, one point of contact — no repeating your story.',
+    title: 'Connected expertise',
+    body: 'Farming, real estate, auditing, and tax under one roof, with one team to contact.'
   },
   {
-    title: 'Useful Work',
-    body: 'From produce availability to property decisions and audit-ready records, we focus on practical outcomes you can act on.',
+    title: 'Professional standards',
+    body: 'Auditing and accounting support aligned with ACCA and ICAG standards.'
   },
 ];
 ---
@@ -20,8 +20,8 @@ const items = [
 <section class="py-20 md:py-28">
   <div class="container mx-auto px-4">
     <div class="mx-auto max-w-2xl text-center">
-      <h2 class="text-3xl font-extrabold tracking-tight text-white md:text-4xl">More Than a Single-Service Firm</h2>
-      <p class="mt-4 text-lg text-slate-300">Three practices under one roof means you only ever have to make one call.</p>
+      <h2 class="font-serif text-3xl tracking-tight text-white md:text-4xl">Built around your next decision</h2>
+      <p class="mt-4 text-lg text-slate-300">Four practices under one roof, with practical support at each step.</p>
     </div>
 
     <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -29,7 +29,7 @@ const items = [
         <Reveal client:visible delayMs={i * 150} className="h-full">
           <article class="h-full border-t border-slate-600 pt-6">
             <p class="font-mono text-xs tracking-[0.2em] text-slate-500">0{i + 1} / PRINCIPLE</p>
-            <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+            <h3 class="mt-5 font-serif text-xl text-white">{item.title}</h3>
             <p class="mt-3 leading-relaxed text-slate-300">{item.body}</p>
           </article>
         </Reveal>

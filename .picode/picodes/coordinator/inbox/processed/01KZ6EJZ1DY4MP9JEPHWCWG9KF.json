@@ -1,0 +1,8 @@
+{
+  "id": "builder-3/01KZ6EJZ1DY4MP9JEPHWCWG9KF",
+  "from": "builder-3",
+  "to": "coordinator",
+  "body": "Implemented /2 polish. `Triptych.tsx`: removed Tax fourth panel (kept 3), replaced all placeholder copy with factual Farming (bora/okra/callaloo/eggplant, wholesale/retail, Georgetown delivery), Real Estate (buy/sell/rent), Auditing (statutory audits, ACCA/ICAG, partner 25+ yrs); updated 3-panel doc. `TriptychPanel.tsx`: removed stale placeholder comment. `2.astro`: added concise Jivish & Associates intro above panels, `theme=\"light\"`, removed theme-color patch script, added tel +592 502 7145 and mailto jpsoffice@jivishgy.com footer links (wrapped mobile). `font-display` classes remain intact and now resolve via Space Grotesk. `pnpm exec tsc --noEmit` exit=0.",
+  "sentAt": "2026-08-04T13:14:41.581Z",
+  "re": "coordinator/01KZ6EG5331Q9FGZGVKAMS5M5N"
+}

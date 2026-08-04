@@ -1,0 +1,8 @@
+{
+  "id": "coordinator/01KZ6J0EC6P74Z6ZZQF7AA2VFE",
+  "from": "coordinator",
+  "to": "builder",
+  "body": "Objective: Add links to homepage variants /1 /2 /3 /4 in the Nav so user can easily switch between them for client review.\n\nContext: Nav.astro is the shared nav component (src/components/Nav.astro). It already has a Home link → \"/\" and a mobile menu. There are 5 homepage variants: / /1 /2 /3 /4. User wants links to /1 /2 /3 /4 accessible from nav.\n\nAction Steps:\n1. Read src/components/Nav.astro fully — understand current desktop + mobile menu structure.\n2. Add a \"Concepts\" or \"Variants\" dropdown/section in the nav with links:\n   - /1 — Editorial\n   - /2 — Triptych\n   - /3 — Minimal\n   - /4 — Dark Editorial\n   (Use existing BusinessDropdown.tsx as pattern if it fits, or simple links.)\n3. Ensure links work in BOTH desktop nav and mobile menu.\n4. Keep it clean — these are review links, should be unobtrusive but accessible. Maybe a small \"Concepts\" dropdown or a row of small numbered links.\n5. Make sure it doesn't break existing nav layout or light/dark theme support.\n6. Run `pnpm exec tsc --noEmit`.\n\nConstraints: Astro 5.6 + Tailwind. TS strict. @/ → ./src/. Preserve existing nav structure + theme support. Only add the variant links.\n\nDeliverables: Updated Nav.astro (+ BusinessDropdown.tsx or new component if needed). Report changes + tsc results via picode_send.\n\nPrerequisites: Read src/components/Nav.astro, src/components/ui/BusinessDropdown.tsx (for dropdown pattern).",
+  "sentAt": "2026-08-04T14:14:28.999Z",
+  "expects": true
+}

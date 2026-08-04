@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6EC38YD4NQJVR5XC6ERDBJ",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Implemented font/theme foundation. `tailwind.config.mjs`: moved fontFamily into extend, fixed serif→Playfair Display, added display→Space Grotesk, preserved Inter sans/mono. `src/layouts/Layout.astro`: imported Inter 800/900, Playfair 400/500/600/700/900, Space Grotesk 400/500/700; added theme union default|light|raw|dark (default preserves old dark shell), conditional body/overlays/chrome; light body+footer+theme-color and light Nav; raw omits Nav/footer/WhatsApp + overlays; dark explicit. Updated `src/components/Nav.astro` and `src/components/ui/BusinessDropdown.tsx` for light mode. Fontsource packages already installed in package.json/node_modules. Validation: `pnpm exec tsc --noEmit` exit 0; `pnpm astro check` exit 0 (0 errors, 14 pre-existing hints). !important variant hacks untouched.",
+  "sentAt": "2026-08-04T13:10:56.542Z",
+  "re": "coordinator/01KZ6E5K0WHEG2XSVTXWJQM6DR"
+}

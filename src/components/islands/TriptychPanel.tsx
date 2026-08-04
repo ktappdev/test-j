@@ -19,13 +19,14 @@ interface TriptychPanelProps {
   onClose: () => void;
   onHoverStart: (index: number) => void;
   onHoverEnd: () => void;
-  panelRef: (el: HTMLDivElement | null, index: number) => void;
+  panelRef: (el: HTMLButtonElement | null, index: number) => void;
 }
 
 /**
- * One panel of the Interactive Triptych. role="button" panel that expands on
- * hover (desktop) or click (mobile). When click-locked it reveals a detail
- * overlay with bullets + links. Reduced-motion disables all transitions.
+ * One panel of the Interactive Triptych. Hover expands it on desktop, while
+ * the panel trigger handles click and keyboard activation on mobile. When
+ * click-locked it reveals a detail overlay with bullets + links. Reduced-motion
+ * disables all transitions.
  */
 export default function TriptychPanel({
   number,
@@ -85,23 +86,21 @@ export default function TriptychPanel({
 
   return (
     <div
-      ref={(el) => panelRef(el, index)}
-      role="button"
-      tabIndex={0}
-      aria-expanded={isActive}
-      aria-label={`${title} — ${body.split(".")[0]}`}
-      onClick={() => onActivate(index)}
       onMouseEnter={() => onHoverStart(index)}
       onMouseLeave={onHoverEnd}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onActivate(index);
-        }
-      }}
       style={panelStyle}
-      className={`relative flex-1 min-h-[120px] min-w-[64px] cursor-pointer touch-manipulation select-none overflow-hidden focus-visible:outline-4 focus-visible:outline-white/60 focus-visible:outline-offset-[-4px] md:min-h-0 md:basis-auto ${borderClass}`}
+      className={`relative flex-1 min-h-[120px] min-w-[64px] touch-manipulation select-none overflow-hidden md:min-h-0 md:basis-auto ${borderClass}`}
     >
+      {/* Keyboard and pointer trigger stays separate from links/buttons below. */}
+      <button
+        ref={(el) => panelRef(el, index)}
+        type="button"
+        aria-expanded={isActive}
+        aria-label={`${title} — ${body.split(".")[0]}`}
+        onClick={() => onActivate(index)}
+        className="absolute inset-0 z-0 cursor-pointer rounded-none focus-visible:outline-4 focus-visible:outline-white/60 focus-visible:outline-offset-[-4px]"
+      />
+
       {/* Close button — only when click-locked */}
       {isLocked && (
         <button
@@ -168,6 +167,7 @@ export default function TriptychPanel({
         </p>
         <a
           href={href}
+          tabIndex={showSummary ? 0 : -1}
           className="group inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-display text-base font-bold text-black transition-colors hover:bg-black hover:text-white"
         >
           Explore {title}
@@ -203,7 +203,7 @@ export default function TriptychPanel({
         }`}
       >
         <div className="px-6 py-6 md:px-10 md:py-8">
-          {/* Placeholder copy — swap for vertical-page specifics later */}
+          {/* Key details for this vertical */}
           <ul className="space-y-2.5">
             {bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 font-semibold text-white">
@@ -226,12 +226,14 @@ export default function TriptychPanel({
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href={href}
+              tabIndex={isLocked ? 0 : -1}
               className="font-display text-base font-bold uppercase tracking-tight text-white underline underline-offset-4 transition-colors hover:text-black"
             >
               Learn More
             </a>
             <a
               href="/contact"
+              tabIndex={isLocked ? 0 : -1}
               className="rounded-lg bg-white px-5 py-2.5 font-display text-base font-bold text-black transition-colors hover:bg-black hover:text-white"
             >
               Contact

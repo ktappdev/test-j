@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ6EFGVDZ3A89PB16FQSEXSM",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Implementing homepage polish now. Reading index/layout/sections, then editing real-data hero/nav/grid/strip/CTA and running tsc.",
+  "sentAt": "2026-08-04T13:12:48.749Z",
+  "re": "coordinator/01KZ6EF7DPTEAKP5M26SEDC7VN"
+}

@@ -2,6 +2,9 @@
 import Layout from "@/layouts/Layout.astro";
 import Triptych from "@/components/islands/Triptych.tsx";
 const phone = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "5925027145";
+const phoneDisplay = "+592 502 7145";
+const phoneHref = "tel:+5925027145";
+const email = "jpsoffice@jivishgy.com";
 const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I would like to learn more.")}`;
 ---
 
@@ -10,15 +13,40 @@ const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I
   description="Choose your vertical — Farming, Real Estate, or Auditing & Accounting. JIVISHGY, Georgetown, Guyana."
   canonicalUrl="/2"
   keywords="JIVISHGY, Guyana, Farming, Real Estate, Auditing, Accounting"
+  theme="raw"
+  hideFooter
 >
-  <!-- Section 1 — the Triptych (the choice itself) -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline focus:outline-2 focus:outline-black"
+  >
+    Skip to content
+  </a>
+
+  <!-- Section 1 — concise context before the choice itself -->
+  <section id="main-content" aria-labelledby="triptych-intro" class="bg-[#f5f5f0] px-6 py-8 text-center sm:py-10">
+    <h1 id="triptych-intro" class="font-display text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+      Jivish &amp; Associates
+    </h1>
+    <p class="mt-2 text-sm font-medium text-[#111111]/65 sm:text-base">
+      Choose a service: farming, real estate or auditing.
+    </p>
+  </section>
+
+  <!-- Section 2 — the Triptych (the choice itself) -->
   <Triptych client:load />
 
   <!-- Section 3 — footer strip -->
   <footer class="flex flex-col items-center justify-between gap-3 border-t border-white/15 bg-[#111111] px-8 py-5 text-sm text-white sm:flex-row sm:py-6">
     <p class="font-display text-lg font-bold tracking-wide">JIVISHGY &copy; 2025</p>
     <p class="text-white/70">Georgetown, Guyana</p>
-    <div class="flex items-center gap-6">
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <a href={phoneHref} class="font-semibold text-white underline underline-offset-4 transition-colors hover:text-emerald-400">
+        {phoneDisplay}
+      </a>
+      <a href={`mailto:${email}`} class="font-semibold text-white underline underline-offset-4 transition-colors hover:text-emerald-400">
+        {email}
+      </a>
       <a href="/contact" class="font-semibold text-white underline underline-offset-4 transition-colors hover:text-emerald-400">
         Contact
       </a>
@@ -32,35 +60,5 @@ const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent("Hello! I
       </a>
     </div>
   </footer>
-  <!-- Light page → override Layout's dark #1e293b theme-color at runtime.
-       Layout owns <head> (constraint: don't touch it), so this inline script
-       retargets the meta tag after paint. Brief dark browser-chrome flash on
-       load is possible but short-lived. -->
-  <script>
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute("content", "#F5F5F0");
-  </script>
 </Layout>
 
-<style is:global>
-  /* Light warm base — overrides Layout's dark slate gradient */
-  body {
-    background: #f5f5f0 !important;
-  }
-
-  /* Hide Layout's chrome overlays (blue tint + texture) — flat color only */
-  body > div.absolute {
-    display: none;
-  }
-
-  /* Full-bleed triptych: strip Layout main's container padding / max-width */
-  main {
-    max-width: none !important;
-    padding: 0 !important;
-  }
-
-  /* Hide Layout's default dark footer — page has its own footer strip */
-  body > div.z-10 > footer {
-    display: none;
-  }
-</style>

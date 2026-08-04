@@ -22,15 +22,14 @@ const PANELS: TriptychPanelData[] = [
   {
     number: "01",
     title: "Farming",
-    color: "#22C55E",
+    color: "#059669",
     image: "/images/farming.jpg",
     href: "/farming",
-    // Placeholder copy — refine later with real vertical copy
-    body: "Fresh Guyanese produce from our fields — bora, okra, callaloo — straight to your table.",
+    body: "Bora, okra, callaloo and eggplant, available wholesale or retail with Georgetown delivery.",
     bullets: [
-      "Field-to-market fresh produce",
-      "Bora, okra, callaloo & more",
+      "Bora, okra, callaloo and eggplant",
       "Wholesale and retail supply",
+      "Georgetown delivery",
     ],
     icon: (
       <svg
@@ -53,15 +52,14 @@ const PANELS: TriptychPanelData[] = [
   {
     number: "02",
     title: "Real Estate",
-    color: "#EF4444",
+    color: "#B85C3E",
     image: "/images/living-room.jpg",
     href: "/real-estate",
-    // Placeholder copy — refine later with real vertical copy
-    body: "Property sales, rentals and brokerage across Georgetown and the regions of Guyana.",
+    body: "Guidance for buying, selling or renting property in Guyana.",
     bullets: [
-      "Sales & brokerage",
-      "Rentals & property management",
-      "Guidance through every step",
+      "Buy property",
+      "Sell property",
+      "Rent property",
     ],
     icon: (
       <svg
@@ -82,15 +80,14 @@ const PANELS: TriptychPanelData[] = [
   {
     number: "03",
     title: "Auditing",
-    color: "#A855F7",
+    color: "#C4A04A",
     image: "/images/image_11.jpeg",
     href: "/auditing",
-    // Placeholder copy — refine later with real vertical copy
-    body: "Trusted audits, bookkeeping and tax compliance for businesses in Guyana.",
+    body: "Statutory audits aligned with ACCA and ICAG standards, backed by 25+ years of partner experience.",
     bullets: [
-      "Statutory audits & assurance",
-      "Bookkeeping and payroll",
-      "Tax planning and filing",
+      "Statutory audits",
+      "ACCA and ICAG standards",
+      "25+ years of partner experience",
     ],
     icon: (
       <svg
@@ -111,42 +108,10 @@ const PANELS: TriptychPanelData[] = [
       </svg>
     ),
   },
-  {
-    number: "04",
-    title: "Tax",
-    color: "#6366F1",
-    image: "/images/image_11.jpeg",
-    href: "/tax",
-    body: "Tax Planning and Consultancy • Tax Administration • VAT • PAYE • NIS • Compliance",
-    bullets: [
-      "Tax Planning & Consultancy",
-      "Return Filing & Compliance (VAT, PAYE)",
-      "NIS Returns",
-      "Income Tax Liaison",
-    ],
-    icon: (
-      <svg
-        className="h-10 w-10"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="5" y="2" width="14" height="20" rx="2" />
-        <path d="M9 6h6" />
-        <path d="m9 15 6-6" />
-        <circle cx="9" cy="10" r="1" />
-        <circle cx="15" cy="14" r="1" />
-      </svg>
-    ),
-  },
 ];
 
 /**
- * Interactive Triptych — the page IS the choice. Four photo panels in a
+ * Interactive Triptych — the page IS the choice. Three photo panels in a
  * split-screen grid with a dark gradient overlay. Desktop: hover expands a
  * panel (siblings recede). Mobile: tap toggles a locked expansion. Click
  * (either) locks a panel open with a detail overlay. Respects
@@ -158,7 +123,7 @@ export default function Triptych() {
   const [isMobile, setIsMobile] = useState(false);
   const [reduced, setReduced] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const panelRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -184,7 +149,7 @@ export default function Triptych() {
     setHovered(null);
   };
 
-  const setPanelRef = (el: HTMLDivElement | null, i: number) => {
+  const setPanelRef = (el: HTMLButtonElement | null, i: number) => {
     panelRefs.current[i] = el;
   };
 

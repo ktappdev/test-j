@@ -1,0 +1,8 @@
+{
+  "id": "builder-2/01KZ6EMY417VY18FEJ2YNCANZA",
+  "from": "builder-2",
+  "to": "coordinator",
+  "body": "Adjusted Layout.astro raw theme main class: `isRawTheme ? \"flex-grow\" : \"flex-grow container mx-auto px-4 py-8\"`, preserving full-bleed /1 without hacks and defaults elsewhere. `pnpm exec tsc --noEmit` + `pnpm build` pass (only stale Browserslist + Node localStorage warnings).",
+  "sentAt": "2026-08-04T13:15:46.177Z",
+  "re": "coordinator/01KZ6EJPCK0TNEVWK080GD43PF"
+}

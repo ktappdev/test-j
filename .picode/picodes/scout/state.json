@@ -1,0 +1,25 @@
+{
+  "id": "scout",
+  "pid": 37340,
+  "cwd": "/Users/kentaylor/developer/test-j",
+  "parent": "coordinator",
+  "role": "scout",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-04T14-10-21-543Z_019fcd1c-72e6-7d7b-80b7-dc11f58ffe0b.jsonl",
+  "state": "done",
+  "status": "running",
+  "holdReason": null,
+  "obligations": [],
+  "owed": [],
+  "barriers": [],
+  "startedAt": "2026-08-04T14:10:24.673Z",
+  "lastSeen": "2026-08-04T14:12:24.700Z",
+  "updatedAt": "2026-08-04T14:12:24.700Z",
+  "capabilities": [
+    "urgency",
+    "barriers",
+    "deliverAfter",
+    "expiresAt",
+    "journal",
+    "canary"
+  ]
+}

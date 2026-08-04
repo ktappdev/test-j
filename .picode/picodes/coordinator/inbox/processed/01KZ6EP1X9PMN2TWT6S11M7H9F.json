@@ -1,0 +1,8 @@
+{
+  "id": "builder-4/01KZ6EP1X9PMN2TWT6S11M7H9F",
+  "from": "builder-4",
+  "to": "coordinator",
+  "body": "Updated src/pages/3.astro + src/components/sections/VerticalListItem.astro. /3 now theme=\"raw\" (Layout already makes raw main full-bleed), removed page !important hacks; label now “JIVISHGY — Georgetown, Guyana”; header/footer use jpsoffice@jivishgy.com +592 502 7145; four verticals + Tax row; accents emerald/rust #B85C3E/gold #C4A04A/blue; labels use font-display, hero/footer headings font-serif; mobile rows use 3-column grid + hide thumbs. `pnpm exec tsc --noEmit` passes.",
+  "sentAt": "2026-08-04T13:16:22.825Z",
+  "re": "coordinator/01KZ6EGGP259NCS2P4GMTZFNX5"
+}

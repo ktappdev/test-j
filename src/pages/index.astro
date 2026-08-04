@@ -1,6 +1,5 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import AnimatedLogo from "@/components/islands/AnimatedLogo.tsx";
 import Reveal from "@/components/islands/Reveal";
 import VerticalsGrid from "@/components/sections/VerticalsGrid.astro";
 import TrustStrip from "@/components/sections/TrustStrip.astro";
@@ -10,16 +9,16 @@ import FinalCTA from "@/components/sections/FinalCTA.astro";
 ---
 
 <Layout 
-  title="JIVISHGY | Farming, Real Estate & Accounting Services in Guyana"
-  description="JIVISHGY offers comprehensive business solutions in Guyana: fresh produce farming (bora, okra, callaloo), professional real estate services, and expert auditing & accounting. Serving Georgetown and communities nationwide."
+  title="Jivish & Associates | Farming, Real Estate, Auditing & Tax in Guyana"
+  description="Jivish & Associates provides farming, real estate, auditing, and tax services from Georgetown, Guyana."
   canonicalUrl="/"
-  keywords="Guyana farming, fresh produce Guyana, real estate Guyana, accounting services Guyana, Georgetown businesses, bora vegetables, professional accounting, property sales Guyana, JIVISHGY"
+  keywords="Jivish & Associates, Guyana farming, real estate Guyana, auditing Guyana, tax services Guyana, Georgetown businesses"
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "JIVISHGY",
+    "name": "Jivish & Associates",
     "url": "https://jivishgy.com",
-    "description": "Multi-business corporation offering Farming, Real Estate, and Professional Accounting Services in Guyana",
+    "description": "Farming, real estate, auditing, and tax services in Georgetown, Guyana.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
@@ -30,7 +29,7 @@ import FinalCTA from "@/components/sections/FinalCTA.astro";
     },
     "publisher": {
       "@type": "Organization",
-      "name": "JIVISHGY",
+      "name": "Jivish & Associates",
       "logo": {
         "@type": "ImageObject",
         "url": "https://jivishgy.com/logo.svg"
@@ -38,44 +37,42 @@ import FinalCTA from "@/components/sections/FinalCTA.astro";
     }
   }}
 >
-  <main class="flex flex-col items-center justify-start overflow-x-hidden relative">
-    <!-- Animated Gradient Background -->
-    <div class="animated-bg"></div>
-
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:outline focus:outline-2 focus:outline-slate-900">Skip to content</a>
+  <main id="main-content" class="flex flex-col items-center justify-start overflow-x-hidden relative">
     <!-- Hero -->
-    <section class="relative min-h-screen w-full flex flex-col items-center justify-center px-4">
-      <AnimatedLogo client:load />
+    <section class="hero relative isolate flex min-h-[600px] w-full items-center justify-center overflow-hidden px-4 py-24 md:min-h-[680px]">
+      <div class="hero-photo absolute inset-0 -z-20" aria-hidden="true"></div>
+      <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
 
-      <div class="relative z-10 text-center max-w-3xl mx-auto">
-        <Reveal client:visible delayMs={200}>
-          <p class="text-xs md:text-sm uppercase tracking-[0.25em] text-emerald-400 font-semibold">
-            Farming &middot; Real Estate &middot; Auditing &amp; Accounting
+      <div class="relative z-10 mx-auto max-w-3xl text-center">
+        <Reveal client:visible delayMs={100}>
+          <p class="font-display text-xs font-bold uppercase tracking-[0.25em] text-emerald-300 md:text-sm">
+            Jivish &amp; Associates &middot; Georgetown, Guyana
           </p>
         </Reveal>
-        <Reveal client:visible delayMs={300}>
-          <h1 class="mt-5 text-4xl md:text-6xl font-extrabold tracking-tight text-white">
-            One Name, Three Ways to Grow
+        <Reveal client:visible delayMs={200}>
+          <h1 class="mt-5 font-serif text-5xl leading-[1.05] tracking-tight text-white md:text-7xl">
+            Practical work. One trusted relationship.
           </h1>
         </Reveal>
-        <Reveal client:visible delayMs={400}>
-          <p class="mt-6 text-lg md:text-xl text-slate-300 leading-relaxed">
-            JIVISHGY connects practical local services under one roof — fresh Guyanese produce,
-            property guidance, and clear financial support for people and businesses across Guyana.
+        <Reveal client:visible delayMs={300}>
+          <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
+            Farming, real estate, auditing, and tax services for people and businesses in Guyana.
           </p>
         </Reveal>
-        <Reveal client:visible delayMs={500}>
-          <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <Reveal client:visible delayMs={400}>
+          <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <a
               href="#services"
-              class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-colors"
+              class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-400"
             >
-              Explore Our Services
+              Explore services
             </a>
             <a
               href="/contact"
-              class="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/30 hover:bg-white/10 text-white font-semibold transition-colors"
+              class="inline-flex items-center justify-center rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Talk to Our Team
+              Talk to our team
             </a>
           </div>
         </Reveal>
@@ -91,23 +88,15 @@ import FinalCTA from "@/components/sections/FinalCTA.astro";
 </Layout>
 
 <style>
-  /* Animated Gradient Background */
-  .animated-bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, 
-      #064e3b 0%, 
-      #0f172a 50%, 
-      #312e81 100%
-    );
-    background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
-    opacity: 0.10;
-    pointer-events: none;
+  .hero-photo {
+    background-image: url('/images/farming/farming-bg-lg.jpg');
+    background-position: center;
+    background-size: cover;
   }
 
-  @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(2, 44, 34, 0.94) 0%, rgba(15, 23, 42, 0.78) 55%, rgba(15, 23, 42, 0.42) 100%),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.86));
   }
 </style>

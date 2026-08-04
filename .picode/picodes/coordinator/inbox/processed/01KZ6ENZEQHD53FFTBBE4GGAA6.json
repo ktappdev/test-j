@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6ENZEQHD53FFTBBE4GGAA6",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Added `hideFooter?: boolean` (default false) to Layout Props/destructuring; footer now renders only when `!isRawTheme && !hideFooter`. Applied `hideFooter` to /4 (`theme=\"dark\"`) and /2 (`theme=\"light\"`), both retain custom footer. Validation: `pnpm exec tsc --noEmit` exit 0; `pnpm build` exit 0 (existing Browserslist/localStorage warnings). Built dist confirms one `<footer` each for /4 and /2.",
+  "sentAt": "2026-08-04T13:16:20.311Z",
+  "re": "coordinator/01KZ6EMPV94FRFY2CC3TQ9NDNS"
+}

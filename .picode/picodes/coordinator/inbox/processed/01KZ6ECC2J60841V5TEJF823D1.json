@@ -1,0 +1,7 @@
+{
+  "id": "builder/01KZ6ECC2J60841V5TEJF823D1",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Additional validation: `pnpm build` exit 0. Only existing Browserslist stale-data + Node localStorage warnings.",
+  "sentAt": "2026-08-04T13:11:05.554Z"
+}

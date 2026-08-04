@@ -3,6 +3,16 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
+import "@fontsource/inter/latin-800.css";
+import "@fontsource/inter/latin-900.css";
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-500.css";
+import "@fontsource/playfair-display/latin-600.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/playfair-display/latin-900.css";
+import "@fontsource/space-grotesk/latin-400.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/space-grotesk/latin-700.css";
 import "../styles/globals.css";
 import Nav from "../components/Nav.astro";
 import { ViewTransitions } from "astro:transitions";
@@ -12,6 +22,8 @@ import LogoLoader from "../components/LogoLoader.astro";
 interface Props {
 	title: string;
 	description?: string;
+	theme?: 'default' | 'light' | 'raw' | 'dark';
+	hideFooter?: boolean;
 	ogImage?: string;
 	backgroundImage?: string; // optional page-wide background image
 	canonicalUrl?: string;
@@ -22,6 +34,8 @@ interface Props {
 const {
 	title: propTitle,
 	description = "Multi-business website with Farming, Real Estate, and Legal Services",
+	theme = 'default',
+	hideFooter = false,
 	ogImage = "/images/image_31.jpeg",
 	backgroundImage,
 	canonicalUrl,
@@ -33,6 +47,16 @@ const siteUrl = 'https://jivishgy.com';
 const currentUrl = canonicalUrl ? `${siteUrl}${canonicalUrl}` : Astro.url.href;
 // Ensure OG image is absolute URL
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const isRawTheme = theme === 'raw';
+const isLightTheme = theme === 'light';
+const hasDarkChrome = theme === 'default' || theme === 'dark';
+const bodyClass = backgroundImage
+	? 'min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed'
+	: isLightTheme
+		? 'min-h-screen flex flex-col bg-white relative'
+		: isRawTheme
+			? 'min-h-screen flex flex-col relative'
+			: 'min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative';
 
 // Custom premium wipe view transition (replaces default fade).
 // old: page recedes — scale up + blur + fade out (300ms)
@@ -109,7 +133,7 @@ const defaultStructuredData = {
 		
 		<!-- Additional Meta Tags -->
 		<meta name="robots" content="index, follow" />
-		<meta name="theme-color" content="#1e293b" />
+		<meta name="theme-color" content={isLightTheme ? "#ffffff" : "#1e293b"} />
 		
 		<ViewTransitions />
 		
@@ -123,28 +147,28 @@ const defaultStructuredData = {
 			</style>
 		</noscript>
 	</head>
-	<body class={backgroundImage ? "min-h-screen flex flex-col relative bg-no-repeat bg-center bg-cover bg-scroll md:bg-fixed" : "min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 relative"} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
+	<body class={bodyClass} style={backgroundImage ? `background-image: url('${backgroundImage}')` : undefined}>
 		<LogoLoader />
 		<!-- Dark overlay for background images -->
-		<div class={backgroundImage ? "fixed inset-0 bg-black/40 pointer-events-none" : "hidden"}></div>
+		{hasDarkChrome && backgroundImage && <div class="fixed inset-0 bg-black/40 pointer-events-none"></div>}
 		<!-- Corporate overlay for sophisticated depth -->
-		<div class={backgroundImage ? "hidden" : "absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"}></div>
+		{hasDarkChrome && !backgroundImage && <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/8 via-slate-600/5 to-indigo-600/12 pointer-events-none"></div>}
 		<!-- Subtle texture overlay -->
-		<div class={backgroundImage ? "hidden" : "absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px] pointer-events-none"}></div>
+		{hasDarkChrome && !backgroundImage && <div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px] pointer-events-none"></div>}
 		<div class="relative z-10 min-h-screen flex flex-col">
-		<Nav />
+		{!isRawTheme && <Nav theme={isLightTheme ? 'light' : 'dark'} />}
 		<main
-			class="flex-grow container mx-auto px-4 py-8"
+			class={isRawTheme ? "flex-grow" : "flex-grow container mx-auto px-4 py-8"}
 			transition:animate={wipeTransition}
 		>
 			<slot />
 		</main>
-		<footer class="bg-slate-800/80 backdrop-blur-md shadow-2xl py-8 mt-8 border-t border-slate-600/30">
+		{!isRawTheme && !hideFooter && <footer class={isLightTheme ? "bg-white/90 backdrop-blur-md shadow-xl py-8 mt-8 border-t border-slate-200" : "bg-slate-800/80 backdrop-blur-md shadow-2xl py-8 mt-8 border-t border-slate-600/30"}>
 			<div class="container mx-auto px-4 text-center">
-				<p class="text-slate-200 font-medium tracking-wide">© 2025 JIVISHGY. All rights reserved.</p>
+				<p class={isLightTheme ? "text-slate-700 font-medium tracking-wide" : "text-slate-200 font-medium tracking-wide"}>© 2025 JIVISHGY. All rights reserved.</p>
 			</div>
-		</footer>
-		<WhatsAppButton />
+		</footer>}
+		{!isRawTheme && <WhatsAppButton />}
 		</div>
 	</body>
 </html>

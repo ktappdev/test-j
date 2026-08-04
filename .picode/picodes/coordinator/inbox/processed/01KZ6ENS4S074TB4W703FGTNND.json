@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01KZ6ENS4S074TB4W703FGTNND",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Done. Updated src/pages/index.astro: removed full-screen AnimatedLogo, added farming-bg-lg hero with dual gradient overlay, concise real-data metadata/copy, serif/display typography. Updated VerticalsGrid.astro to 4 cards (Farming, Real Estate, Auditing, Tax) with VAT/PAYE/NIS + ACCA/ICAG specifics. TrustStrip now 04 practices / 25+ Managing Partner experience / Georgetown-based. Refined Differentiators + process copy, FinalCTA includes tel:+5925027145, Nav logo inline h-12 + Jivish & Associates label. `pnpm exec tsc --noEmit` PASS; `pnpm build` PASS (only stale Browserslist + localStorage warnings).",
+  "sentAt": "2026-08-04T13:16:13.849Z",
+  "re": "coordinator/01KZ6EF7DPTEAKP5M26SEDC7VN"
+}

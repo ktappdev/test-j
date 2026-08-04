@@ -5,42 +5,46 @@ import VerticalListItem from "@/components/sections/VerticalListItem.astro";
 
 <Layout
 	title="JIVISHGY | Minimal"
-	description="JIVISHGY — one name, three ways to grow. Farming, Real Estate, and Auditing & Accounting in Georgetown, Guyana."
+	description="JIVISHGY — Farming, Real Estate, Auditing, and Tax in Georgetown, Guyana."
 	canonicalUrl="/3"
+	theme="raw"
 >
 	<meta name="theme-color" content="#FFFFFF" />
 
 	<a href="#list" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:outline focus:outline-2 focus:outline-black">Skip to businesses</a>
 
-	<!-- Brand strip — three verticals, one mark. -->
+	<!-- Brand strip — four verticals, one mark. -->
 	<div class="flex h-1.5" aria-hidden="true">
 		<span class="flex-1 bg-emerald-600"></span>
-		<span class="flex-1 bg-red-600"></span>
-		<span class="flex-1 bg-purple-700"></span>
+		<span class="flex-1 bg-[#B85C3E]"></span>
+		<span class="flex-1 bg-[#C4A04A]"></span>
+		<span class="flex-1 bg-blue-600"></span>
 	</div>
 
 	<!-- Section 1 — Header -->
-	<header class="py-8 md:py-12 px-8 md:px-16 flex justify-between items-start border-b border-gray-200">
-		<a href="/" class="font-black text-2xl tracking-tighter text-[#111111] hover:opacity-60 transition-opacity">JIVISHGY</a>
-		<div class="flex items-start gap-8">
-			<span class="font-mono text-xs text-gray-400">Georgetown, GY</span>
-			<a href="/contact" class="font-mono text-xs text-gray-400 hover:text-black transition-colors">Contact</a>
+	<header class="py-8 md:py-12 px-8 md:px-16 flex justify-between items-start gap-6 border-b border-gray-200">
+		<a href="/" class="font-display font-bold text-2xl tracking-tighter text-[#111111] hover:opacity-60 transition-opacity">JIVISHGY</a>
+		<div class="flex flex-col items-end gap-2 md:flex-row md:items-start md:gap-8 font-display text-xs">
+			<span class="text-gray-500">Georgetown, Guyana</span>
+			<a href="mailto:jpsoffice@jivishgy.com" class="text-gray-600 hover:text-black transition-colors">jpsoffice@jivishgy.com</a>
+			<a href="tel:+5925027145" class="text-gray-600 hover:text-black transition-colors">+592 502 7145</a>
 		</div>
 	</header>
 
 	<!-- Section 2 — Hero Statement -->
 	<section class="py-20 md:py-28 px-8 md:px-16">
-		<p class="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">№ 03 — One name, three ways to grow.</p>
-		<h1 class="text-6xl md:text-8xl font-black tracking-tighter leading-[0.85] text-[#111111]">
-			One name,<br />three ways<br />to grow.
+		<p class="font-display text-xs uppercase tracking-widest text-gray-500 mb-6">JIVISHGY — Georgetown, Guyana</p>
+		<h1 class="font-serif text-6xl md:text-8xl font-black tracking-tighter leading-[0.85] text-[#111111]">
+			One name,<br />four ways<br />to grow.
 		</h1>
-		<p class="font-mono text-xs text-gray-500 mt-8 uppercase tracking-widest">
-			Farming &middot; Real Estate &middot; Auditing &amp; Accounting
+		<p class="font-display text-xs text-gray-500 mt-8 uppercase tracking-widest">
+			Farming &middot; Real Estate &middot; Auditing &middot; Tax
 		</p>
 		<div class="flex mt-10" aria-hidden="true">
 			<span class="h-2 w-14 bg-emerald-600"></span>
-			<span class="h-2 w-14 bg-red-600"></span>
-			<span class="h-2 w-14 bg-purple-700"></span>
+			<span class="h-2 w-14 bg-[#B85C3E]"></span>
+			<span class="h-2 w-14 bg-[#C4A04A]"></span>
+			<span class="h-2 w-14 bg-blue-600"></span>
 		</div>
 	</section>
 
@@ -48,7 +52,7 @@ import VerticalListItem from "@/components/sections/VerticalListItem.astro";
 	<section id="list" class="px-8 md:px-16 pb-4" aria-label="Businesses">
 		<div class="border-t-2 border-b-2 border-[#111111]">
 			<!-- Column header -->
-			<div class="hidden md:grid grid-cols-[auto_auto_1fr_auto] gap-x-10 py-3 border-b border-gray-200 font-mono text-[11px] uppercase tracking-widest text-gray-400">
+			<div class="hidden md:grid grid-cols-[auto_auto_1fr_auto] gap-x-10 py-3 border-b border-gray-200 font-display text-[11px] uppercase tracking-widest text-gray-600">
 				<span>№</span>
 				<span class="border-l border-gray-200 pl-10">Image</span>
 				<span class="border-l border-gray-200 pl-10">Business</span>
@@ -71,18 +75,27 @@ import VerticalListItem from "@/components/sections/VerticalListItem.astro";
 					title="Real Estate"
 					body="Property sales and management in Georgetown and beyond — from first viewing to the closing table."
 					href="/real-estate"
-					accent="text-red-700 border-red-600 hover:border-red-500 focus-visible:border-red-500"
-					imageBorder="border-red-600"
+					accent="text-[#8F452F] border-[#B85C3E] hover:border-[#8F452F] focus-visible:border-[#8F452F]"
+					imageBorder="border-[#B85C3E]"
 					image="/images/living-room.jpg"
 				/>
 				<VerticalListItem
 					number="03"
-					tag="Audit &amp; Accounting"
-					title="Auditing &amp; Accounting"
+					tag="Auditing"
+					title="Auditing"
 					body="Precise auditing and bookkeeping for businesses that want their numbers to mean something."
 					href="/auditing"
-					accent="text-purple-700 border-purple-600 hover:border-purple-500 focus-visible:border-purple-500"
-					imageBorder="border-purple-600"
+					accent="text-[#7A5D13] border-[#C4A04A] hover:border-[#7A5D13] focus-visible:border-[#7A5D13]"
+					imageBorder="border-[#C4A04A]"
+				/> 
+				<VerticalListItem
+					number="04"
+					tag="Tax"
+					title="Tax"
+					body="Tax services for businesses and individuals in Guyana."
+					href="/tax"
+					accent="text-blue-700 border-blue-600 hover:border-blue-500 focus-visible:border-blue-500"
+					imageBorder="border-blue-600"
 					image="/images/image_11.jpeg"
 				/>
 			</ul>
@@ -91,60 +104,13 @@ import VerticalListItem from "@/components/sections/VerticalListItem.astro";
 
 	<!-- Section 4 — Footer / Contact -->
 	<footer class="py-20 px-8 md:px-16 border-t-2 border-[#111111] mt-16">
-		<h2 class="text-3xl md:text-4xl font-black tracking-tight mb-10 text-[#111111]">Get in touch.</h2>
-		<div class="font-mono text-sm space-y-2">
-			<a href="mailto:info@jivishgy.com" class="block text-[#111111] hover:underline">info@jivishgy.com</a>
+		<h2 class="font-serif text-3xl md:text-4xl font-black tracking-tight mb-10 text-[#111111]">Get in touch.</h2>
+		<div class="font-display text-sm space-y-2">
+			<a href="mailto:jpsoffice@jivishgy.com" class="block text-[#111111] hover:underline">jpsoffice@jivishgy.com</a>
 			<a href="tel:+5925027145" class="block text-[#111111] hover:underline">+592 502 7145</a>
 			<p class="text-gray-500">Georgetown, Guyana</p>
 		</div>
 		<div aria-hidden="true" class="mt-20 font-black text-6xl md:text-9xl tracking-tighter leading-none select-none text-transparent" style="-webkit-text-stroke: 2px #e5e7eb">JIVISHGY</div>
-		<p class="text-xs text-gray-400 font-mono mt-8">&copy; 2025 JIVISHGY. All rights reserved.</p>
+		<p class="text-xs text-gray-600 font-display mt-8">&copy; 2025 JIVISHGY. All rights reserved.</p>
 	</footer>
 </Layout>
-
-<style is:global>
-	/* Concept 3 — Minimal / Brutalist.
-	   Layout.astro forces a dark slate gradient body, dark Nav bar, dark footer,
-	   floating WhatsApp bubble and two gradient/texture overlay divs (which have
-	   no class names). This page-scoped stylesheet overrides/hides all of that —
-	   the overrides only ship on /3 because page styles are per-page. */
-
-	/* Light theme override: shorthand resets the slate background-image gradient. */
-	body {
-		background: #ffffff !important;
-		color: #111111 !important;
-	}
-
-	/* Kill Layout's container chrome so sections control their own padding/grid. */
-	main.container {
-		max-width: none !important;
-		margin: 0 !important;
-		padding: 0 !important;
-	}
-
-	/* Hide corporate gradient overlay + texture overlay (no class names — target by content). */
-	div[class*="from-blue-600/8"],
-	div[class*="radial-gradient"] {
-		display: none !important;
-	}
-
-	/* Hide Layout's dark Nav bar, dark footer, and WhatsApp bubble. */
-	header[class*="bg-slate-950"] {
-		display: none !important;
-	}
-	footer[class*="bg-slate-800"] {
-		display: none !important;
-	}
-	a[aria-label="Chat on WhatsApp"] {
-		display: none !important;
-	}
-
-	/* Reduced motion: drop all transitions (hover bg, arrow fade, number tint, left border). */
-	@media (prefers-reduced-motion: reduce) {
-		*,
-		*::before,
-		*::after {
-			transition: none !important;
-		}
-	}
-</style>
