@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6JERB2B2J14NJWBWHXNKJE",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Changed only hero gradient direction in `src/pages/index.astro`: `linear-gradient(90deg, ...)` → `linear-gradient(270deg, ...)`; green now starts on right, stops/opacity unchanged. `pnpm exec tsc --noEmit` passes (exit 0).",
+  "sentAt": "2026-08-04T14:22:17.955Z",
+  "re": "coordinator/01KZ6JBCJJNFB1NFEVV7WVKKQ1"
+}

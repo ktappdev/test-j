@@ -1,5 +1,5 @@
 {
-  "builder": "openai-codex/gpt-5.6-luna",
+  "builder": "streamlake/KAT-Coder-Pro-v2.5",
   "reviewer": "openai-codex/gpt-5.6-luna",
   "tester": "opencode-go/mimo-v2.5",
   "designer": "openai-codex/gpt-5.6-terra",

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -8,9 +7,6 @@ import { useForm } from "react-hook-form";
 
 interface ContactFormProps {
     serviceType: 'farming' | 'real-estate' | 'legal' | 'general' | 'tax';
-    serviceId: string;
-    templateId: string;
-    publicKey: string;
     theme?: {
         accent: string;
     };
@@ -25,9 +21,6 @@ interface FormValues {
 
 const ContactForm: React.FC<ContactFormProps> = ({ 
     serviceType, 
-    serviceId, 
-    templateId, 
-    publicKey,
     theme 
 }) => {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -45,22 +38,29 @@ const ContactForm: React.FC<ContactFormProps> = ({
         setStatus('loading');
 
         try {
-            await emailjs.send(
-                serviceId,
-                templateId,
-                {
-                    from_name: data.name,
-                    from_email: data.email,
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: data.name,
+                    email: data.email,
                     phone: data.phone,
                     message: data.message,
-                    service_type: serviceType,
-                },
-                publicKey
-            );
-            setStatus('success');
-            form.reset();
+                    serviceType,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                setStatus('success');
+                form.reset();
+            } else {
+                console.error('Contact API error:', result.error || 'Unknown error');
+                setStatus('error');
+            }
         } catch (error) {
-            console.error('EmailJS error:', error);
+            console.error('Contact form error:', error);
             setStatus('error');
         }
     };

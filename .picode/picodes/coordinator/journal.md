@@ -712,3 +712,87 @@ Done: Builder dispatched for image swap; commit/push requested
 Doing: Builder replacing farming-bg-lg.jpg → image_2.jpeg in index.astro hero; will commit + push after tsc
 Next: Verify builder report (swap done + commit hash + push success)
 Blockers: none
+
+<!-- 2026-08-04 14:19 -->
+Working on: Polishing 5 homepage variants for client review
+Done: Hero bg swapped to image_2.jpeg on /; tsc passed
+Doing: Waiting on builder commit/push of image swap
+Next: Confirm commit hash + push result; close builder pane
+Blockers: none
+
+<!-- 2026-08-04 14:20 -->
+Working on: Polishing 5 homepage variants (/, /1, /2, /3, /4) for client review
+Done: Hero bg on / swapped to image_2.jpeg, committed e328c25, pushed to origin/new
+Doing: All variant polish complete — nav Concepts dropdown live, cache redirect fixed, build + tsc clean
+Next: Client review of variants; user feedback-driven tweaks
+Blockers: none
+
+<!-- 2026-08-04 14:20 -->
+Working on: Homepage variant polish for client review + incremental fixes
+Done: All 5 homepage variants polished (fonts, theme props, real data, a11y); fixed /→/home cached 301; added Concepts nav dropdown (/1-4); swapped hero bg to image_2.jpeg, committed + pushed
+Doing: Flipping green gradient overlay in index.astro hero from left to right (builder working)
+Next: Confirm gradient flip, commit + push if requested
+Blockers: none
+
+<!-- 2026-08-04 14:22 -->
+Working on: Polishing 5 homepage variants (/ /1 /2 /3 /4) for client review with real data
+Done: Flipped green hero gradient to right side in index.astro (tsc pass); all 5 variants polished, a11y fixed, /home redirect resolved (browser cache), nav Concepts dropdown added, hero bg swapped to image_2.jpeg, commits pushed to origin/new
+Doing: Awaiting user decision on committing gradient flip
+Next: Commit + push gradient change if user confirms
+Blockers: none
+
+<!-- 2026-08-04 14:26 -->
+Working on: Contact form email integration — evaluating Resend for the client contact forms
+Done: Dispatched scout to audit current contact form stack (EmailJS wiring, SSR status, env vars); completed Resend + Astro integration research (Resend SDK, Astro Actions, SSR adapter required, free tier 100/day)
+Doing: Waiting on scout audit report of existing form/email setup
+Next: Combine audit + research into setup plan for user (Resend API key, env vars, adapter, action endpoint)
+Blockers: none
+
+<!-- 2026-08-04 14:27 -->
+Working on: Contact form email migration — switching from EmailJS to Resend
+Done: Audited current form stack (ContactForm.tsx uses EmailJS client-side, 8 pages, 3 dead forms, static site, no SSR); researched Resend + Astro integration (SSR adapter, Astro Actions, RESEND_API_KEY); delivered full migration plan; asked user deployment + scope questions
+Doing: Awaiting user answers on deployment target (Node/Vercel/Netlify/Cloudflare) and scope (full EmailJS replacement vs parallel setup)
+Next: Install SSR adapter + resend SDK, create Astro Action endpoint, update ContactForm.tsx, fix 3 dead forms, update .env.example
+Blockers: User must provide RESEND_API_KEY (needs Resend account + domain verification) and confirm deployment target — questionnaire was cancelled
+
+<!-- 2026-08-04 14:31 -->
+Working on: Migrating contact form from EmailJS to Resend (secure server-side email)
+Done: Audited current email stack (EmailJS browser SDK, 8 pages, 3 dead forms, static site, no server); researched Resend + Astro integration; decided @astrojs/node adapter + hybrid output + full EmailJS removal
+Doing: Scout reading exact ContactForm.tsx + 8 page usages + configs to prep migration dispatch; builder standing by
+Next: Dispatch core migration (adapter + resend SDK + secure /api/contact endpoint + ContactForm fetch rewrite + .env.example update), then page updates + dead form fixes + dep removal, then validate + commit
+Blockers: none
+
+<!-- 2026-08-04 14:33 -->
+Working on: Resend contact form migration (replace EmailJS, add SSR)
+Done: Audited current EmailJS setup + full code refs; dispatched core migration builder (adapter + API endpoint + ContactForm rewrite + env update)
+Doing: Builder implementing core Resend pipeline (astro.config hybrid output, @astrojs/node, src/pages/api/contact.ts, ContactForm fetch rewrite)
+Next: Update 8 pages (drop EmailJS props, add client: directives to 3 dead forms), remove @emailjs/browser, then validate build + commit
+Blockers: Waiting on RESEND_API_KEY + domain verification from user — will give instructions at end
+
+<!-- 2026-08-04 14:39 -->
+Working on: Resend email migration for contact form (+ favicon side quest)
+Done: Audited current EmailJS stack; researched Resend+Astro; dispatched core migration builder (SSR adapter, /api/contact endpoint, ContactForm rewrite, env); dispatched favicon builder (logo → ico/png via ImageMagick)
+Doing: Waiting on both builders — Resend pipeline and favicon generation
+Next: After core lands — update 8 pages using ContactForm, fix 3 dead forms, remove EmailJS dep, validate build, commit+push
+Blockers: User must create Resend account, verify jivishgy.com domain, provide RESEND_API_KEY before emails work live
+
+<!-- 2026-08-04 14:45 -->
+Working on: Resend migration for contact form + favicon side quest
+Done: Favicon set from logo (4 files via ImageMagick, Layout.astro links updated, tsc clean); core Resend migration dispatched to builder (SSR adapter, /api/contact endpoint, ContactForm rewrite, env vars)
+Doing: Builder working on core Resend email pipeline; awaiting completion report
+Next: Dispatch page updates (8 pages, remove EmailJS props, fix 3 dead forms), then validate + commit
+Blockers: none
+
+<!-- 2026-08-04 14:49 -->
+Working on: Migrating contact form from EmailJS to Resend (secure server-side email) + favicon side quest
+Done: Core Resend migration (SSR adapter, /api/contact endpoint, ContactForm rewrite, env updates); favicon generated from logo.svg (4 files, Layout.astro updated); Astro upgraded 5.6→5.18
+Doing: Builder updating all 8 pages — removing EmailJS props, adding client:load to 3 dead forms, removing dead EmailJSConfig code
+Next: Validate build (tsc + pnpm build), then commit + push all changes (Resend migration + favicon + earlier hero gradient flip)
+Blockers: none
+
+<!-- 2026-08-04 14:51 -->
+Working on: Resend contact form migration (replace EmailJS, secure server-side email)
+Done: Core migration (Resend SDK + @astrojs/node adapter, Astro 5.6→5.18, secure /api/contact endpoint with Origin check + validation, ContactForm rewritten, .env.example updated); all 8 pages updated (EmailJS props removed, 3 dead forms got client:load, dead code cleaned); favicon generated from logo.svg via ImageMagick + Layout.astro updated
+Doing: Final validation + commit + push of Resend migration + favicon (builder running tsc/astro check/build/grep checks)
+Next: Report validation + commit hash to user, then give Resend setup instructions (create account, verify jivishgy.com domain, create API key, add RESEND_API_KEY to .env)
+Blockers: none

@@ -10,28 +10,28 @@
   "holdReason": null,
   "obligations": [
     {
-      "id": "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM",
+      "id": "coordinator/01KZ6M37VSCTD9Y01E6RS6Q5JV",
       "to": "builder",
-      "summary": "After tsc passes, commit + push: `git add -A && git commit -m \"Swap homepage her",
-      "sentAt": "2026-08-04T14:19:20.173Z",
-      "deadline": "2026-08-04T14:34:20.173Z"
+      "summary": "Objective: Final validation + commit + push for Resend migration + favicon.\n\nAct",
+      "sentAt": "2026-08-04T14:50:57.785Z",
+      "deadline": "2026-08-04T15:05:57.785Z"
     }
   ],
   "owed": [],
   "barriers": [
     {
-      "id": "barrier.coordinator.1785853160173.h",
+      "id": "barrier.coordinator.1785855057787.o",
       "pending": [
-        "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM"
+        "coordinator/01KZ6M37VSCTD9Y01E6RS6Q5JV"
       ],
       "mode": "all",
-      "createdAt": "2026-08-04T14:19:20.173Z",
-      "deadline": "2026-08-04T14:34:20.173Z"
+      "createdAt": "2026-08-04T14:50:57.787Z",
+      "deadline": "2026-08-04T15:05:57.785Z"
     }
   ],
   "startedAt": "2026-08-04T13:00:06.578Z",
-  "lastSeen": "2026-08-04T14:19:39.946Z",
-  "updatedAt": "2026-08-04T14:19:39.946Z",
+  "lastSeen": "2026-08-04T14:51:10.306Z",
+  "updatedAt": "2026-08-04T14:51:10.306Z",
   "capabilities": [
     "urgency",
     "barriers",

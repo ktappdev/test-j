@@ -174,9 +174,6 @@ import WhatsAppLink from "../components/WhatsAppLink.astro";
                             <ContactForm
                                 client:load
                                 serviceType="general"
-                                serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
-                                templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
-                                publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
                                 theme={{ accent: "#3B82F6" }}
                             />
                         </div>

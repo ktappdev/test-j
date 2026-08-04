@@ -31,12 +31,6 @@ interface Testimonial {
     content: string;
 }
 
-interface EmailJSConfig {
-    serviceId: string;
-    templateId: string;
-    publicKey: string;
-}
-
 const theme: Theme = {
     primary: "#1E3A8A", // Deep blue
     secondary: "#475569", // Slate gray
@@ -106,12 +100,6 @@ const testimonials: Testimonial[] = [
     },
 ];
 
-// EmailJS configuration
-const emailjsConfig: EmailJSConfig = {
-    serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || "",
-    templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || "",
-    publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "",
-};
 ---
 
 <BusinessLayout
@@ -196,10 +184,8 @@ const emailjsConfig: EmailJSConfig = {
             <h2 class="business-heading">Contact Us</h2>
             <div class="max-w-2xl mx-auto">
                 <ContactForm
+                    client:load
                     serviceType="real-estate"
-                    serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
-                    templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
-                    publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
                     theme={theme}
                 />
             </div>

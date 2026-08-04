@@ -1,0 +1,8 @@
+{
+  "id": "builder/01KZ6JA73FG1PNV7BQ8ZY6GT2M",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Commit + push succeeded. Commit `e328c25` (`Swap homepage hero bg to image_2.jpeg`); pushed to `origin/new` (`7b8293d..e328c25`).",
+  "sentAt": "2026-08-04T14:19:49.232Z",
+  "re": "coordinator/01KZ6J9AQDZ652A86RZ2XMFGYM"
+}

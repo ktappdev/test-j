@@ -267,10 +267,8 @@ const additionalServices = [
       <h2 class="business-heading">Contact Us</h2>
       <div class="max-w-2xl mx-auto">
         <ContactForm
+          client:load
           serviceType="legal"
-          serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
-          templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
-          publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
           theme={theme}
         />
         <div class="mt-6 text-center">

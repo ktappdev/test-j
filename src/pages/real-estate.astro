@@ -140,9 +140,6 @@ import WhatsAppLink from "../components/WhatsAppLink.astro";
           <ContactForm 
             client:load
             serviceType="real-estate" 
-            serviceId={import.meta.env.PUBLIC_EMAILJS_SERVICE_ID}
-            templateId={import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID}
-            publicKey={import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY}
             theme={{ accent: '#3b82f6' }} 
           />
         </div>

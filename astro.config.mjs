@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import node from '@astrojs/node';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -27,6 +28,7 @@ export default defineConfig({
   integrations: [react(), tailwind(), sitemap()],
 
   output: 'static',
+  adapter: node({ mode: 'standalone' }),
 
   build: {
     assets: '_assets',
