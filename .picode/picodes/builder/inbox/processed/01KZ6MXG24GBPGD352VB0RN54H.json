@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6MXG24GBPGD352VB0RN54H",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Commit + push: `git add -A && git commit -m \"Add Resend setup guide documentation\" && git push`. Report commit hash + push result via picode_send.",
-  "sentAt": "2026-08-04T15:05:18.148Z",
-  "expects": true
-}

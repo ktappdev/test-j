@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6K023W3HMRN5EA2A202B2T",
-  "from": "coordinator",
-  "to": "scout",
-  "body": "Objective: Read current ContactForm.tsx + 8 pages that use it + astro.config.mjs + .env.example + package.json. Report exact current code structure I need for dispatching the migration. Read-only.\n\nContext: Migrating from EmailJS to Resend. Need exact current state of all files that will change.\n\nAction Steps:\n1. Read src/components/businesses/ContactForm.tsx FULLY — report: full props interface, submit handler code, all EmailJS references, import statements, status state machine.\n2. Read astro.config.mjs FULLY — report: current output mode, integrations, any adapter, site config.\n3. Read .env.example FULLY — report all env vars.\n4. Read package.json — report: all email-related deps, scripts, astro version.\n5. For each of these 8 pages, report the EXACT ContactForm usage (props passed, client directive, surrounding code):\n   - src/pages/contact.astro\n   - src/pages/main.astro\n   - src/pages/auditing.astro\n   - src/pages/real-estate.astro\n   - src/pages/tax.astro\n   - src/pages/_businesses/farming/index.astro\n   - src/pages/_businesses/real-estate/index.astro\n   - src/pages/_businesses/auditing/index.astro\n6. For the 3 _businesses pages — confirm they're missing client: directive (dead forms).\n\nDeliverables: Full code audit with exact line refs + code snippets for each file. Reply via picode_send.",
-  "sentAt": "2026-08-04T14:31:45.020Z",
-  "expects": true
-}

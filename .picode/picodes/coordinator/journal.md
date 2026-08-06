@@ -817,3 +817,38 @@ Done: Core Resend migration (SSR adapter, secure API endpoint, ContactForm rewri
 Doing: Awaiting user decision on committing docs/RESEND-SETUP.md
 Next: Commit docs file if requested; user completes Resend account/domain/API key steps from guide
 Blockers: none
+
+<!-- 2026-08-04 15:05 -->
+Working on: Resend contact form migration for Jivish & Associates site
+Done: Core migration (SSR adapter, API endpoint, ContactForm rewrite, env update), 8 page updates + 3 dead form fixes, favicon from logo, docs/RESEND-SETUP.md created — all committed except last doc
+Doing: Waiting on builder to commit + push docs/RESEND-SETUP.md (commit `090bd94` already pushed for migration)
+Next: Confirm commit/push result, then user completes Resend account/domain/API key setup per docs
+Blockers: none
+
+<!-- 2026-08-04 15:05 -->
+Working on: Client website for Jivish & Associates — homepage variants, contact form email migration
+Done: 5 homepage variants polished with real data; favicon from logo; contact form migrated EmailJS→Resend (SSR adapter, secure API endpoint, all 8 pages updated, dead forms fixed); setup guide committed
+Doing: All tasks complete this turn
+Next: User handles Resend account/domain verification per docs/RESEND-SETUP.md; future tasks as requested
+Blockers: none
+
+<!-- 2026-08-06 12:10 -->
+Working on: Diagnosing why app fails to build in Astro project /Users/kentaylor/developer/test-j
+Done: Spawned bug-hunter worker; sent diagnosis objective (run `pnpm build`, capture error, report root cause); armed wait barrier
+Doing: Awaiting bug-hunter reply with build output and root cause
+Next: Review diagnosis, apply fix, re-run build to validate
+Blockers: none
+
+<!-- 2026-08-06 12:12 -->
+Working on: Investigating and fixing Astro build failure in test-j, then commit/push
+Done: Builder diagnosed failure as stale build state — clean `pnpm build` passes; no source changes pending; branch `new` already matches origin/new (commit 2fd7ec0); nothing to commit or push
+Doing: Confirming resolution with user
+Next: Stand by for further instructions
+Blockers: none
+
+<!-- 2026-08-06 12:12 -->
+Working on: Diagnosing why app fails to build in Astro project /Users/kentaylor/developer/test-j
+Done: Confirmed build passes cleanly; `pnpm build` prerenders all routes incl. /1–/4; `tsc --noEmit` and `astro check` pass; branch `new` at 2fd7ec0 matches origin/new — no commit or push needed
+Doing: Awaiting user's deployment target decision; flagging runtime risks found by bug-hunter (missing .env for Resend API, static-output/Node-adapter config mismatch)
+Next: If user confirms target, fix astro.config.mjs output mode and/or document .env setup; consider ViewTransitions→ClientRouter migration
+Blockers: none

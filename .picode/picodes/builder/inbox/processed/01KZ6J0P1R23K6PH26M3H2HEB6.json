@@ -1,7 +1,0 @@
-{
-  "id": "coordinator/01KZ6J0P1R23K6PH26M3H2HEB6",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Additional: After tsc passes, also run `git add -A && git commit -m \"Add homepage variant links to Nav + polish all 5 variants\" && git push`. Report commit hash + push result.",
-  "sentAt": "2026-08-04T14:14:36.856Z"
-}

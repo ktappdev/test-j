@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6GVTDN45QGZ4DC992AKYVF",
-  "from": "coordinator",
-  "to": "scout",
-  "body": "Objective: Find why `/` redirects to `/home`. Report root cause with exact file:line refs. Read-only.\n\nContext: Astro 5.6 site. User reports visiting `/` redirects to `/home`. Known routes: src/pages/index.astro (/), src/pages/home.astro (/home, marked DEPRECATED). Scout audit earlier noted home.astro canonicalUrl=\"/\" (duplicate of index).\n\nAction Steps:\n1. Check astro.config.mjs for redirects, rewrites, or pageExtensions config.\n2. Check src/middleware.ts or src/middleware/ for redirect logic.\n3. Grep for \"redirect\" across src/ and config files.\n4. Grep for \"/home\" references — find anything that sends user to /home.\n5. Check src/pages/index.astro for client-side redirect (window.location, meta refresh).\n6. Check Layout.astro / Nav.astro for redirect logic or links that auto-navigate.\n7. Check if home.astro has any redirect config in frontmatter (Astro `redirect` frontmatter prop).\n\nDeliverables: Root cause + exact file:line. Do NOT fix. Reply via picode_send.",
-  "sentAt": "2026-08-04T13:54:28.917Z",
-  "expects": true
-}

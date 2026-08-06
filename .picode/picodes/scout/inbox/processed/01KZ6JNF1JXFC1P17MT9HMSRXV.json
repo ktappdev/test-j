@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6JNF1JXFC1P17MT9HMSRXV",
-  "from": "coordinator",
-  "to": "scout",
-  "body": "Objective: Audit current contact form + email setup in repo. Report what exists, what's wired, what's missing. Read-only.\n\nContext: Astro 5.6 + React 18 site. AGENTS.md mentions \"React Hook Form for forms, EmailJS for email integration\". User wants to switch to Resend. Need to know current state before planning.\n\nAction Steps:\n1. Find all contact forms: grep for \"ContactForm\", \"contact\", \"form\" in src/pages/ and src/components/.\n2. Read src/components/businesses/ContactForm.tsx (scout noted this earlier) — check: React Hook Form usage, EmailJS integration, field names, validation, submission handler.\n3. Check for EmailJS config: grep for \"emailjs\", \"EMAILJS\", \"EMAIL_JS\" in src/, .env, .env.example, astro.config.mjs.\n4. Check .env.example — what env vars are defined? What's email-related?\n5. Check if any server-side email handling exists: src/actions/, src/pages/api/, server endpoints.\n6. Check astro.config.mjs — is SSR adapter configured? (Resend needs SSR). Look for `@astrojs/node` or other adapter.\n7. Check package.json — is `resend` already installed? Is `@emailjs/browser` or similar installed?\n8. Check which pages use the contact form (auditing.astro, contact.astro, etc.).\n\nDeliverables: Full audit — current form stack, EmailJS wiring, env vars, SSR status, package deps, pages using form. File:line refs. Reply via picode_send.",
-  "sentAt": "2026-08-04T14:25:57.810Z",
-  "expects": true
-}

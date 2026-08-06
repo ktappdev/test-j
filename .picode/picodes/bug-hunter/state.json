@@ -1,0 +1,38 @@
+{
+  "id": "bug-hunter",
+  "pid": 72314,
+  "cwd": "/Users/kentaylor/developer/test-j",
+  "parent": "coordinator",
+  "role": "bug-hunter",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-06T12-09-39-812Z_019fd6fa-aae4-7bb8-b9c0-c0684c02a4a7.jsonl",
+  "state": "working",
+  "status": "running",
+  "holdReason": null,
+  "obligations": [],
+  "owed": [
+    {
+      "id": "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK",
+      "from": "coordinator",
+      "summary": "Objective: Investigate reported Astro build failure. Context: `pnpm run build` s",
+      "receivedAt": "2026-08-06T12:10:17.763Z"
+    },
+    {
+      "id": "coordinator/01KZBFQB3YHEP51605075SQV7V",
+      "from": "coordinator",
+      "summary": "Urgent: pane appears not running/responding. Inspect repo now and send findings ",
+      "receivedAt": "2026-08-06T12:10:45.758Z"
+    }
+  ],
+  "barriers": [],
+  "startedAt": "2026-08-06T12:09:43.024Z",
+  "lastSeen": "2026-08-06T12:13:40.694Z",
+  "updatedAt": "2026-08-06T12:13:40.694Z",
+  "capabilities": [
+    "urgency",
+    "barriers",
+    "deliverAfter",
+    "expiresAt",
+    "journal",
+    "canary"
+  ]
+}

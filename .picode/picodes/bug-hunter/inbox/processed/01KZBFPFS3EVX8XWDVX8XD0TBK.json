@@ -1,0 +1,8 @@
+{
+  "id": "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK",
+  "from": "coordinator",
+  "to": "bug-hunter",
+  "body": "Objective: Investigate reported Astro build failure. Context: `pnpm run build` succeeds through Vite, fails during prerender: `Unable to find the module for src/pages/1.astro`. This likely involves generated/stray route or config. Constraints: Read-only; no edits. Action steps: inspect route files, git status/history if useful, Astro config, identify why route `src/pages/1.astro` is expected; run targeted checks. Deliverables: root cause with exact file refs and recommended fix.",
+  "sentAt": "2026-08-06T12:10:17.763Z",
+  "expects": true
+}

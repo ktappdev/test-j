@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6M37VSCTD9Y01E6RS6Q5JV",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Objective: Final validation + commit + push for Resend migration + favicon.\n\nAction Steps:\n1. Run `pnpm exec tsc --noEmit` — report exit code.\n2. Run `pnpm astro check` — report errors/warnings.\n3. Run `pnpm build` — report exit code.\n4. Grep entire src/ for any remaining EmailJS references: `rg -i \"emailjs|EMAILJS\" src/` — should be zero.\n5. Confirm no PUBLIC_ env vars for Resend: `rg \"PUBLIC_RESEND\" .env.example src/` — should be zero (key is server-side only).\n6. Confirm favicon files exist: `ls public/favicon.ico public/favicon-32.png public/favicon-16.png public/apple-touch-icon.png`\n7. Commit + push: `git add -A && git commit -m \"Migrate contact form from EmailJS to Resend (secure server-side) + add favicon from logo\" && git push`\n8. Report commit hash + push result.\n\nConstraints: Read-only validation. If build fails, report exact error — do not fix.\n\nDeliverables: Full validation report + commit hash + push result via picode_send.",
-  "sentAt": "2026-08-04T14:50:57.785Z",
-  "expects": true
-}

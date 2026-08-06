@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6JBCJJNFB1NFEVV7WVKKQ1",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Objective: Flip the green gradient overlay direction in the index homepage hero section. Green currently starts from the left. Move it to start from the right instead. Everything else stays the same.\n\nContext: src/pages/index.astro hero section has a gradient overlay (faded green) that goes from left. User wants it flipped to go from right.\n\nAction Steps:\n1. Read src/pages/index.astro — find the hero gradient overlay (likely a `bg-gradient-to-r` or `bg-gradient-to-l` class, or inline style with `linear-gradient`).\n2. Flip the direction:\n   - If Tailwind class: `bg-gradient-to-r` → `bg-gradient-to-l` (or reverse the from/to stops)\n   - If inline `linear-gradient(to right, ...)` → `linear-gradient(to left, ...)`\n   - The green color should now be on the RIGHT side, fading toward left.\n3. Keep everything else identical — image, text, layout, opacity.\n4. Run `pnpm exec tsc --noEmit`.\n\nConstraints: Astro 5.6 + Tailwind. Only change gradient direction. Don't touch anything else.\n\nDeliverables: Report exact change (before/after) + tsc results via picode_send.\n\nPrerequisites: Read src/pages/index.astro.",
-  "sentAt": "2026-08-04T14:20:27.602Z",
-  "expects": true
-}

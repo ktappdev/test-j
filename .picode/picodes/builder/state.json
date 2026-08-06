@@ -1,26 +1,19 @@
 {
   "id": "builder",
-  "pid": 77193,
+  "pid": 79891,
   "cwd": "/Users/kentaylor/developer/test-j",
   "parent": "coordinator",
   "role": "builder",
-  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-04T15-05-17-450Z_019fcd4e-bd8a-7027-abc2-00ad7ad3edef.jsonl",
-  "state": "working",
+  "sessionFile": "/Users/kentaylor/.pi/agent/sessions/--Users-kentaylor-developer-test-j--/2026-08-06T12-10-54-121Z_019fd6fb-cd29-7903-b2ab-b23009b4a0ce.jsonl",
+  "state": "done",
   "status": "running",
   "holdReason": null,
   "obligations": [],
-  "owed": [
-    {
-      "id": "coordinator/01KZ6MXG24GBPGD352VB0RN54H",
-      "from": "coordinator",
-      "summary": "Commit + push: `git add -A && git commit -m \"Add Resend setup guide documentatio",
-      "receivedAt": "2026-08-04T15:05:18.148Z"
-    }
-  ],
+  "owed": [],
   "barriers": [],
-  "startedAt": "2026-08-04T15:05:20.552Z",
-  "lastSeen": "2026-08-04T15:05:23.436Z",
-  "updatedAt": "2026-08-04T15:05:23.436Z",
+  "startedAt": "2026-08-06T12:10:57.370Z",
+  "lastSeen": "2026-08-06T12:13:37.393Z",
+  "updatedAt": "2026-08-06T12:13:37.393Z",
   "capabilities": [
     "urgency",
     "barriers",

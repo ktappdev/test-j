@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6H0V2F8WS8Y88J9A90S16P",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Objective: Fix / → /home redirect issue. Redirect already removed from astro.config.mjs (confirmed by scout). Likely stale cache. Clean cache + remove deprecated home.astro + verify.\n\nContext (from scout):\n- astro.config.mjs: NO redirects block (removed in commit 4668380). Current source clean.\n- home.astro: DEPRECATED (line 1 comment), canonicalUrl=\"/\" (line 10) duplicates index.astro:14. Still builds to dist/home/index.html, listed in sitemap.\n- No middleware, no client-side redirect in index.astro.\n- Redirect was from old astro.config.mjs `redirects: {'/':'/home'}` — removed Aug 2.\n\nAction Steps:\n1. Delete src/pages/home.astro (deprecated, duplicate canonical, causes SEO confusion).\n2. Clear Astro cache: delete .astro/ directory (regenerated on next build/dev).\n3. Clear dist/ directory (stale built redirect pages may persist).\n4. Check 404.astro:17 — scout noted it links to /main. Update to link to / instead.\n5. Run `pnpm build` — verify dist/index.html builds correctly, no dist/home/ directory.\n6. Grep for any remaining \"/home\" references in src/: `rg \"/home\" src/` — report hits.\n7. Run `pnpm exec tsc --noEmit`.\n\nConstraints: Astro 5.6. TS strict. @/ → ./src/. Only delete home.astro + clear cache + fix 404 link. Don't touch other pages.\n\nDeliverables: Report changes + build results + grep results via picode_send.",
-  "sentAt": "2026-08-04T13:57:13.424Z",
-  "expects": true
-}

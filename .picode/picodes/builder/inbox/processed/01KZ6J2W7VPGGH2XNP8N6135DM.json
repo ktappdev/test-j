@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZ6J2W7VPGGH2XNP8N6135DM",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Nav links done, tsc passes. Now commit + push: run `git add -A && git commit -m \"Add homepage variant links to Nav + polish all 5 homepage variants\" && git push`. Report commit hash + push result via picode_send.",
-  "sentAt": "2026-08-04T14:15:48.731Z",
-  "expects": true
-}
