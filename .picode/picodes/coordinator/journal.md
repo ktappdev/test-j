@@ -852,3 +852,66 @@ Done: Confirmed build passes cleanly; `pnpm build` prerenders all routes incl. /
 Doing: Awaiting user's deployment target decision; flagging runtime risks found by bug-hunter (missing .env for Resend API, static-output/Node-adapter config mismatch)
 Next: If user confirms target, fix astro.config.mjs output mode and/or document .env setup; consider ViewTransitions→ClientRouter migration
 Blockers: none
+
+<!-- 2026-08-06 12:14 -->
+Working on: Diagnosing and resolving Astro build failure in test-j
+Done: Confirmed build passes; root cause was stale build state, not source; git clean, branch pushed; no new commit needed
+Doing: Following up with bug-hunter on stale overdue request; awaiting any final findings
+Next: Close out remaining worker obligations, report final status to user
+Blockers: none
+
+<!-- 2026-08-06 12:14 -->
+Working on: Diagnosing and fixing Astro build failure in test-j
+Done: Confirmed root cause — stale `.astro`/`dist` cache caused phantom `1.astro` prerender error; clean rebuild passes; no source fix or commit needed; branch `new` already pushed
+Doing: Awaiting user decision on config mismatch (`output: 'static'` + node adapter + server API route)
+Next: Apply config fix (`output: 'server'`/`'hybrid'`) or document static-host alternative; verify Resend env vars for production
+Blockers: none
+
+<!-- 2026-08-06 12:14 -->
+Working on: Diagnosing and fixing Astro build failure in /Users/kentaylor/developer/test-j
+Done: Diagnosed failure (stale .astro/dist cache, phantom content.config.mjs ref); verified `rm -rf .astro dist && pnpm build` passes with 13 routes; collected bug-hunter and builder findings
+Doing: Awaiting user decision on deployment target (Node server vs static) to resolve output/adapter config mismatch
+Next: Apply pending production fixes (output 'server' or remove adapter, .env Resend vars, ViewTransitions→ClientRouter) per user direction
+Blockers: User decision needed on hosting/deployment target; no source changes committed yet
+
+<!-- 2026-08-06 12:35 -->
+Working on: Making test-j site live on Vercel by fixing NOT_FOUND deployment error
+Done: Diagnosed adapter mismatch (@astrojs/node standalone incompatible with Vercel); switched to @astrojs/vercel@9.0.5, updated astro.config.mjs, .gitignore, package.json, lockfile; build + tsc pass; committed 4ab436b and pushed branch `new` to origin
+Doing: Awaiting Vercel auto-redeploy from pushed branch; verifying deployment goes live
+Next: Confirm site is live; set RESEND_API_KEY / RESEND_FROM_EMAIL / RESEND_TO_EMAIL in Vercel env vars; add *.vercel.app origin to ALLOWED_ORIGINS if needed for form
+Blockers: RESEND env vars not yet set in Vercel; Vercel redeploy status unverified
+
+<!-- 2026-08-06 13:55 -->
+Working on: Using homepage hero image (`/images/image_2.jpeg`) on `/4` page.
+Done: Scout identified hero sources — `/` uses local `public/images/image_2.jpeg` (CSS background), `/4` uses `/images/hero-handshake.jpg` (line 23).
+Doing: Awaiting user go-ahead to dispatch builder for single-line src swap.
+Next: Dispatch builder to edit `src/pages/4.astro:23`, build, commit, push.
+Blockers: none.
+
+<!-- 2026-08-06 14:00 -->
+Working on: Making test-j site live on Vercel and applying homepage hero image to `/4`
+Done: Fixed Vercel NOT_FOUND via @astrojs/vercel adapter, committed `4ab436b`, pushed branch `new`; identified `/` hero as local asset `/images/image_2.jpeg`
+Doing: Builder swapping `/4` hero src from `hero-handshake.jpg` to `image_2.jpeg`, then build/typecheck/commit/push
+Next: Confirm builder result, report commit hash and push status
+Blockers: none
+
+<!-- 2026-08-06 14:01 -->
+Working on: Making test-j site live on Vercel (fix NOT_FOUND error, swap /4 hero image)
+Done: Swapped /4 hero image to /images/image_2.jpeg (commit c36ce7c, pushed to origin/new); switched adapter to @astrojs/vercel earlier (commit 4ab436b); cleaned up worker panes
+Doing: Awaiting Vercel automatic redeploy; no active tasks
+Next: Verify site live on Vercel once redeploy completes
+Blockers: none
+
+<!-- 2026-08-06 14:15 -->
+Working on: Making test-j live on Vercel and applying /4 hero image swap
+Done: Swapped /4 hero to homepage image (image_2.jpeg), build + typecheck passed, committed c36ce7c, pushed to origin/new, cleaned up worker panes
+Doing: Waiting for Vercel to redeploy from branch new
+Next: Verify /4 shows new hero image on live site
+Blockers: none
+
+<!-- 2026-08-06 14:15 -->
+Working on: Vercel deployment fix and `/4` hero image swap for test-j site
+Done: Swapped `/4` hero image to homepage's `image_2.jpeg`, committed `c36ce7c`, pushed to `origin/new`; cleaned up worker panes
+Doing: Waiting for Vercel to redeploy with new hero image
+Next: Verify `/4` shows new hero image on live site once Vercel deploy completes
+Blockers: none

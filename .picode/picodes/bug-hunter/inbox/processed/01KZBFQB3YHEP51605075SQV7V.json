@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZBFQB3YHEP51605075SQV7V",
-  "from": "coordinator",
-  "to": "bug-hunter",
-  "body": "Urgent: pane appears not running/responding. Inspect repo now and send findings via picode_send reply. Focus on why Astro prerender resolves `src/pages/1.astro` despite no obvious route. No edits.",
-  "sentAt": "2026-08-06T12:10:45.758Z",
-  "expects": true
-}

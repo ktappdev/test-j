@@ -8,65 +8,12 @@
   "state": "done",
   "status": "running",
   "holdReason": null,
-  "obligations": [
-    {
-      "id": "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK",
-      "to": "bug-hunter",
-      "summary": "Objective: Investigate reported Astro build failure. Context: `pnpm run build` s",
-      "sentAt": "2026-08-06T12:10:17.763Z",
-      "deadline": "2026-08-06T12:15:17.763Z"
-    },
-    {
-      "id": "coordinator/01KZBFQB3YHEP51605075SQV7V",
-      "to": "bug-hunter",
-      "summary": "Urgent: pane appears not running/responding. Inspect repo now and send findings ",
-      "sentAt": "2026-08-06T12:10:45.758Z",
-      "deadline": "2026-08-06T12:13:45.758Z"
-    }
-  ],
+  "obligations": [],
   "owed": [],
-  "barriers": [
-    {
-      "id": "barrier.coordinator.1786018217764.3",
-      "pending": [
-        "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK"
-      ],
-      "mode": "all",
-      "createdAt": "2026-08-06T12:10:17.764Z",
-      "deadline": "2026-08-06T12:15:17.763Z"
-    },
-    {
-      "id": "barrier.coordinator.1786018220403.4",
-      "pending": [
-        "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK"
-      ],
-      "mode": "all",
-      "createdAt": "2026-08-06T12:10:20.403Z",
-      "deadline": "2026-08-06T12:15:20.403Z"
-    },
-    {
-      "id": "barrier.coordinator.1786018224438.5",
-      "pending": [
-        "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK"
-      ],
-      "mode": "all",
-      "createdAt": "2026-08-06T12:10:24.438Z",
-      "deadline": "2026-08-06T12:15:24.438Z",
-      "message": "Need route/config diagnosis from build output."
-    },
-    {
-      "id": "barrier.coordinator.1786018231096.6",
-      "pending": [
-        "coordinator/01KZBFPFS3EVX8XWDVX8XD0TBK"
-      ],
-      "mode": "all",
-      "createdAt": "2026-08-06T12:10:31.096Z",
-      "deadline": "2026-08-06T12:15:31.096Z"
-    }
-  ],
+  "barriers": [],
   "startedAt": "2026-08-06T12:09:07.848Z",
-  "lastSeen": "2026-08-06T12:13:28.099Z",
-  "updatedAt": "2026-08-06T12:13:28.099Z",
+  "lastSeen": "2026-08-06T16:24:02.081Z",
+  "updatedAt": "2026-08-06T16:24:02.081Z",
   "capabilities": [
     "urgency",
     "barriers",

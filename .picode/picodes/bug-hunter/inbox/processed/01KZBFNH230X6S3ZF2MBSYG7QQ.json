@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZBFNH230X6S3ZF2MBSYG7QQ",
-  "from": "coordinator",
-  "to": "bug-hunter",
-  "body": "Objective: Diagnose why app fails to build and report root cause with exact file/line refs. Context: Astro 5.6 + React 18 project at /Users/kentaylor/developer/test-j; user reports app not building, no error supplied. Constraints: Read-only investigation; do not edit files. Action steps: 1) inspect project steering files/config as needed; 2) run `pnpm build`; 3) capture exact error; 4) identify likely fix and affected files. Deliverables: exact build output, root cause, recommended fix, validation notes.",
-  "sentAt": "2026-08-06T12:09:46.307Z",
-  "expects": true
-}

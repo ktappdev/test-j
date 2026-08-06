@@ -1,8 +1,0 @@
-{
-  "id": "coordinator/01KZBFS9HDYDQJDBXH1X2X84KZ",
-  "from": "coordinator",
-  "to": "builder",
-  "body": "Pane shows clean build succeeds but no reply landed. Send required status via picode_send now. Also run git status and `git log -1`; determine whether source fix needed. If no changes, state why; do not fabricate commit/push.",
-  "sentAt": "2026-08-06T12:11:49.677Z",
-  "expects": true
-}
