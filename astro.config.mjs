@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import node from '@astrojs/node';
-
+import vercel from '@astrojs/vercel';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
@@ -28,8 +27,7 @@ export default defineConfig({
   integrations: [react(), tailwind(), sitemap()],
 
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
-
+  adapter: vercel(),
   build: {
     assets: '_assets',
   },
